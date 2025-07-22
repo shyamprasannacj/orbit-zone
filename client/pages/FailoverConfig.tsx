@@ -1234,7 +1234,7 @@ export default function FailoverConfig() {
             </div>
           </div>
           <p className="text-center text-sm text-gray-600 mt-4">
-            All servers connect to shared database and remote repository for consistent data and updates
+            Each server has direct connections to shared database and remote repository for consistent data and updates
           </p>
         </div>
 
