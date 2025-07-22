@@ -19,7 +19,15 @@ import {
   XCircle,
   RotateCcw,
 } from "lucide-react";
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogClose, DialogFooter } from "../components/ui/dialog";
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogClose,
+  DialogFooter,
+} from "../components/ui/dialog";
 import { Switch } from "../components/ui/switch";
 
 interface PrerequisiteItem {
@@ -32,7 +40,7 @@ interface PrerequisiteItem {
 
 export default function FailoverConfig() {
   const [currentStep, setCurrentStep] = useState(1);
-    const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState({
     primaryServerIP: "",
     secondaryServerIP: "",
     virtualIP: "",
@@ -41,10 +49,20 @@ export default function FailoverConfig() {
     secondaryFQDN: "",
   });
 
-  const [subnetConfiguration, setSubnetConfiguration] = useState<"same" | "different">("same");
-  const [autoSwitchMessage, setAutoSwitchMessage] = useState<string | null>(null);
-  const [usedIPs] = useState<string[]>(["172.24.132.104", "192.168.1.50", "10.0.0.100"]); // Mock used IPs
-  const [ipAvailabilityMessage, setIpAvailabilityMessage] = useState<string | null>(null);
+  const [subnetConfiguration, setSubnetConfiguration] = useState<
+    "same" | "different"
+  >("same");
+  const [autoSwitchMessage, setAutoSwitchMessage] = useState<string | null>(
+    null,
+  );
+  const [usedIPs] = useState<string[]>([
+    "172.24.132.104",
+    "192.168.1.50",
+    "10.0.0.100",
+  ]); // Mock used IPs
+  const [ipAvailabilityMessage, setIpAvailabilityMessage] = useState<
+    string | null
+  >(null);
   const [mailDialogOpen, setMailDialogOpen] = useState(false);
   const [repoDialogOpen, setRepoDialogOpen] = useState(false);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
@@ -100,14 +118,23 @@ export default function FailoverConfig() {
   useEffect(() => {
     setHasChecked(false);
     setPrerequisites((prev) =>
-      prev.map((item) => ({ ...item, status: "pending", details: undefined, children: item.children?.map(child => ({ ...child, status: "pending", details: undefined })) }))
+      prev.map((item) => ({
+        ...item,
+        status: "pending",
+        details: undefined,
+        children: item.children?.map((child) => ({
+          ...child,
+          status: "pending",
+          details: undefined,
+        })),
+      })),
     );
   }, []);
 
   // When opening the edit dialog, copy prerequisites to prereqDraft
   useEffect(() => {
     if (editDialogOpen) {
-      setPrereqDraft(prerequisites.map(item => ({ ...item })));
+      setPrereqDraft(prerequisites.map((item) => ({ ...item })));
     }
   }, [editDialogOpen]);
 
@@ -120,50 +147,69 @@ export default function FailoverConfig() {
       setChecking(false);
       setHasChecked(true);
       // Set all prerequisites and their children to 'success' for demo/testing
-      setPrerequisites(prev => prev.map(item => ({
-        ...item,
-        status: 'success',
-        children: item.children ? item.children.map(child => ({ ...child, status: 'success' })) : undefined
-      })));
+      setPrerequisites((prev) =>
+        prev.map((item) => ({
+          ...item,
+          status: "success",
+          children: item.children
+            ? item.children.map((child) => ({ ...child, status: "success" }))
+            : undefined,
+        })),
+      );
     }, 3500);
   };
 
   const getSuccessMessage = (id: string) => {
     const messages: Record<string, string> = {
-      'failover-license': 'Valid Enterprise license with failover capabilities',
-      'remote-db': 'Database server accessible and ready for replication',
-      'mail-server': 'Mail server configured and reachable',
-      'patch-store': 'Patch repository synchronized and accessible',
-      'software-repository': 'Software packages repository connected',
-      'static-ip': 'Static IP configuration validated'
+      "failover-license": "Valid Enterprise license with failover capabilities",
+      "remote-db": "Database server accessible and ready for replication",
+      "mail-server": "Mail server configured and reachable",
+      "patch-store": "Patch repository synchronized and accessible",
+      "software-repository": "Software packages repository connected",
+      "static-ip": "Static IP configuration validated",
     };
-    return messages[id] || 'Check completed successfully';
+    return messages[id] || "Check completed successfully";
   };
 
-  const allCompleted = prerequisites.every(item =>
-    item.status === "success" &&
-    (!item.children || item.children.every(child => child.status === "success"))
+  const allCompleted = prerequisites.every(
+    (item) =>
+      item.status === "success" &&
+      (!item.children ||
+        item.children.every((child) => child.status === "success")),
   );
 
-  const anyChecking = prerequisites.some(item =>
-    item.status === "checking" ||
-    (item.children && item.children.some(child => child.status === "checking"))
+  const anyChecking = prerequisites.some(
+    (item) =>
+      item.status === "checking" ||
+      (item.children &&
+        item.children.some((child) => child.status === "checking")),
   );
 
-
-
-    // Function to check if two IPs are in the same subnet
-  const areIPsInSameSubnet = (ip1: string, ip2: string, subnetMask: string = "255.255.255.0") => {
+  // Function to check if two IPs are in the same subnet
+  const areIPsInSameSubnet = (
+    ip1: string,
+    ip2: string,
+    subnetMask: string = "255.255.255.0",
+  ) => {
     if (!ip1 || !ip2) return false;
 
     try {
-      const ip1Parts = ip1.split('.').map(Number);
-      const ip2Parts = ip2.split('.').map(Number);
-      const maskParts = subnetMask.split('.').map(Number);
+      const ip1Parts = ip1.split(".").map(Number);
+      const ip2Parts = ip2.split(".").map(Number);
+      const maskParts = subnetMask.split(".").map(Number);
 
       // Check if IPs are valid
-      if (ip1Parts.length !== 4 || ip2Parts.length !== 4 || maskParts.length !== 4) return false;
-      if (ip1Parts.some(part => part < 0 || part > 255) || ip2Parts.some(part => part < 0 || part > 255)) return false;
+      if (
+        ip1Parts.length !== 4 ||
+        ip2Parts.length !== 4 ||
+        maskParts.length !== 4
+      )
+        return false;
+      if (
+        ip1Parts.some((part) => part < 0 || part > 255) ||
+        ip2Parts.some((part) => part < 0 || part > 255)
+      )
+        return false;
 
       // Apply subnet mask to both IPs
       for (let i = 0; i < 4; i++) {
@@ -177,7 +223,10 @@ export default function FailoverConfig() {
     }
   };
 
-  const detectSubnet = areIPsInSameSubnet(formData.primaryServerIP, formData.secondaryServerIP);
+  const detectSubnet = areIPsInSameSubnet(
+    formData.primaryServerIP,
+    formData.secondaryServerIP,
+  );
   const hasValidIPs = formData.primaryServerIP && formData.secondaryServerIP;
 
   // Auto-detection and forced switching logic
@@ -188,15 +237,19 @@ export default function FailoverConfig() {
       if (subnetConfiguration === "different" && actuallyInSameSubnet) {
         // Force switch to same subnet
         setSubnetConfiguration("same");
-        setAutoSwitchMessage("Auto-switched to 'Same Subnet' - IPs are in the same subnet (192.168.1.x)");
+        setAutoSwitchMessage(
+          "Auto-switched to 'Same Subnet' - IPs are in the same subnet (192.168.1.x)",
+        );
         setTimeout(() => setAutoSwitchMessage(null), 5000);
       } else if (subnetConfiguration === "same" && !actuallyInSameSubnet) {
         // Force switch to different subnet
         setSubnetConfiguration("different");
-        setAutoSwitchMessage("Auto-switched to 'Different Subnet' - IPs are in different subnets");
+        setAutoSwitchMessage(
+          "Auto-switched to 'Different Subnet' - IPs are in different subnets",
+        );
         setTimeout(() => setAutoSwitchMessage(null), 5000);
         // Clear virtual IP when switching to different subnet
-        setFormData(prev => ({ ...prev, virtualIP: "" }));
+        setFormData((prev) => ({ ...prev, virtualIP: "" }));
       } else {
         setAutoSwitchMessage(null);
       }
@@ -205,7 +258,9 @@ export default function FailoverConfig() {
 
   const checkIPAvailability = (ip: string) => {
     if (ip && usedIPs.includes(ip)) {
-      setIpAvailabilityMessage(`IP ${ip} is already used. Kindly input another IP.`);
+      setIpAvailabilityMessage(
+        `IP ${ip} is already used. Kindly input another IP.`,
+      );
       return false;
     }
     setIpAvailabilityMessage(null);
@@ -232,23 +287,32 @@ export default function FailoverConfig() {
     setAutoSwitchMessage(null);
     // Clear virtual IP when switching to different subnet
     if (config === "different") {
-      setFormData(prev => ({ ...prev, virtualIP: "" }));
+      setFormData((prev) => ({ ...prev, virtualIP: "" }));
       setIpAvailabilityMessage(null);
     }
   };
 
-  const isNetworkConfigLocked = formData.primaryServerIP && formData.secondaryServerIP;
+  const isNetworkConfigLocked =
+    formData.primaryServerIP && formData.secondaryServerIP;
 
   // Update steps array to place Validate Architecture before Configure Failover
   const steps = [
     { id: 1, title: "Prerequisites", icon: <Info className="w-5 h-5" /> },
-    { id: 2, title: "Validate Architecture", icon: <Network className="w-5 h-5" /> },
-    { id: 3, title: "Configure Failover", icon: <Settings className="w-5 h-5" /> },
+    {
+      id: 2,
+      title: "Validate Architecture",
+      icon: <Network className="w-5 h-5" />,
+    },
+    {
+      id: 3,
+      title: "Configure Failover",
+      icon: <Settings className="w-5 h-5" />,
+    },
     { id: 4, title: "Activate Failover", icon: <Play className="w-5 h-5" /> },
   ];
 
   const renderStepIndicator = () => (
-    <div className="bg-gradient-to-r from-slate-50 to-gray-100 px-6 py-6 border-b border-gray-200">
+    <div className="bg-gradient-to-r from-slate-50 to-blue-50 px-6 py-8 border-b border-blue-100 shadow-sm">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between">
           {steps.map((step, index) => (
@@ -256,20 +320,24 @@ export default function FailoverConfig() {
               <div className="flex items-center relative">
                 <div className="flex flex-col items-center">
                   <div
-                    className={`w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold shadow-lg transition-all duration-300 ${
+                    className={`w-14 h-14 rounded-full flex items-center justify-center text-sm font-bold shadow-xl transition-all duration-300 ${
                       currentStep === step.id
-                        ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white ring-4 ring-blue-200 transform scale-110"
+                        ? "bg-gradient-to-br from-blue-500 to-blue-600 text-white ring-4 ring-blue-200/50 transform scale-110 shadow-blue-300/50"
                         : currentStep > step.id
-                          ? "bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-green-200"
-                          : "bg-white text-gray-400 border-2 border-gray-300"
+                          ? "bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-emerald-300/50"
+                          : "bg-white text-gray-400 border-2 border-gray-300 shadow-gray-200/50"
                     }`}
                   >
                     {currentStep > step.id ? (
                       <CheckCircle className="w-6 h-6" />
                     ) : (
-                      <div className={`flex items-center justify-center w-6 h-6 rounded-full ${
-                        currentStep === step.id ? "bg-white text-blue-600" : ""
-                      }`}>
+                      <div
+                        className={`flex items-center justify-center w-6 h-6 rounded-full ${
+                          currentStep === step.id
+                            ? "bg-white text-blue-600"
+                            : ""
+                        }`}
+                      >
                         {step.id}
                       </div>
                     )}
@@ -277,7 +345,9 @@ export default function FailoverConfig() {
                   <div className="mt-3 text-center">
                     <span
                       className={`text-sm font-semibold block ${
-                        currentStep >= step.id ? "text-gray-900" : "text-gray-500"
+                        currentStep >= step.id
+                          ? "text-gray-900"
+                          : "text-gray-500"
                       }`}
                     >
                       {step.title}
@@ -312,177 +382,225 @@ export default function FailoverConfig() {
         {/* Step Description */}
         <div className="mt-6 text-center">
           <p className="text-gray-600 text-sm max-w-2xl mx-auto">
-            {currentStep === 1 && "Verify all system requirements before proceeding with failover configuration"}
-            {currentStep === 2 && "Review the failover architecture below to ensure your setup matches the recommended design."}
-            {currentStep === 3 && "Configure network settings and server parameters for failover setup"}
-            {currentStep === 4 && "Complete the activation process to enable failover functionality"}
+            {currentStep === 1 &&
+              "Verify all system requirements before proceeding with failover configuration"}
+            {currentStep === 2 &&
+              "Review the failover architecture below to ensure your setup matches the recommended design."}
+            {currentStep === 3 &&
+              "Configure network settings and server parameters for failover setup"}
+            {currentStep === 4 &&
+              "Complete the activation process to enable failover functionality"}
           </p>
         </div>
       </div>
     </div>
   );
 
-    const renderPrerequisitesStep = () => (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] w-full">
-        <div className="w-full max-w-2xl"> {/* Increased max width for wider cards */}
-            <div className="grid gap-4 mb-6"> {/* Reduced gap between cards */}
-              {prerequisites.map((item) => {
-                const isMailServer = item.id === "mail-server";
-                const isRemoteDb = item.id === "remote-db";
-                const isRemoteRepos = item.id === "remote-repositories";
-                const isStaticIp = item.id === "static-ip";
-                const isPatchRepo = item.id === "patch-store";
-                const isSoftwareRepo = item.id === "software-repository";
-                const isFailed = hasChecked && item.status === "pending";
-                const isSuccess = item.status === "success";
-                const isChecking = item.status === "checking";
-                const isPending = !isSuccess && !isFailed && !isChecking;
-                let borderColor = "border-gray-200";
-                if (isSuccess) borderColor = "border-l-4 border-green-500";
-                else if (isFailed) borderColor = "border-l-4 border-red-500";
-                else if (isChecking) borderColor = "border-l-4 border-blue-400";
-                else borderColor = "border-l-4 border-gray-300";
-                if (checking) {
-                  return (
-                    <div key={item.id} className="bg-white rounded-lg p-3 shadow flex items-center gap-3 border-l-4 border-blue-400 mb-2 animate-pulse min-w-[420px] max-w-full">
-                      <div className="w-7 h-7 rounded-full flex items-center justify-center bg-blue-100 text-blue-600">
-                        <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-          </div>
-                      <div className="flex-1">
-                        <h4 className="font-semibold text-base text-blue-700">{item.text}</h4>
-                        <span className="text-xs text-blue-500">Checking...</span>
-        </div>
-            </div>
-                  );
-                }
-                return (
-                  <div
-                    key={item.id}
-                    className={`bg-white rounded-lg p-3 shadow transition-shadow duration-200 ${borderColor} hover:shadow-md flex flex-col gap-1 min-w-[420px] max-w-full`}
-                    style={{ borderLeftWidth: 4 }}
-                  >
-                    <div className="flex items-center gap-3 mb-1">
-                      <div
-                        className={`w-7 h-7 rounded-full flex items-center justify-center text-base ${
-                          isSuccess
-                      ? "bg-green-100 text-green-600"
-                            : isChecking
-                              ? "bg-blue-100 text-blue-600 animate-pulse"
-                              : isFailed
-                                ? "bg-red-100 text-red-600"
-                        : "bg-gray-100 text-gray-400"
-                        }`}
-                      >
-                        {isSuccess && <CheckCircle className="w-4 h-4" />}
-                        {isChecking && (
-                          <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                        )}
-                        {isFailed && <XCircle className="w-4 h-4" />}
-                        {isPending && (
-                          <div className="w-4 h-4 border-2 border-gray-300 rounded-full" />
-                        )}
+  const renderPrerequisitesStep = () => (
+    <div className="flex flex-col items-center justify-center min-h-[60vh] w-full">
+      <div className="w-full max-w-2xl">
+        {" "}
+        {/* Increased max width for wider cards */}
+        <div className="grid gap-4 mb-6">
+          {" "}
+          {/* Reduced gap between cards */}
+          {prerequisites.map((item) => {
+            const isMailServer = item.id === "mail-server";
+            const isRemoteDb = item.id === "remote-db";
+            const isRemoteRepos = item.id === "remote-repositories";
+            const isStaticIp = item.id === "static-ip";
+            const isPatchRepo = item.id === "patch-store";
+            const isSoftwareRepo = item.id === "software-repository";
+            const isFailed = hasChecked && item.status === "pending";
+            const isSuccess = item.status === "success";
+            const isChecking = item.status === "checking";
+            const isPending = !isSuccess && !isFailed && !isChecking;
+            let borderColor = "border-gray-200";
+            if (isSuccess) borderColor = "border-l-4 border-green-500";
+            else if (isFailed) borderColor = "border-l-4 border-red-500";
+            else if (isChecking) borderColor = "border-l-4 border-blue-400";
+            else borderColor = "border-l-4 border-gray-300";
+            if (checking) {
+              return (
+                <div
+                  key={item.id}
+                  className="bg-white rounded-lg p-3 shadow flex items-center gap-3 border-l-4 border-blue-400 mb-2 animate-pulse min-w-[420px] max-w-full"
+                >
+                  <div className="w-7 h-7 rounded-full flex items-center justify-center bg-blue-100 text-blue-600">
+                    <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
                   </div>
                   <div className="flex-1">
-                        <h4 className={`font-semibold text-base ${isFailed ? "text-red-700" : "text-gray-900"}`}>{item.text}
-                        </h4>
-                        {/* Only show the animated Configure Now button for any failed prerequisite, once per card */}
-             
-                        {/* Only render custom children for remote-repositories, not as separate cards */}
-                        {item.id === "remote-repositories" && item.children && (
-                          <div className="ml-8 mt-2 space-y-2">
-                            {item.children.map((child) => {
-                              const childFailed = hasChecked && child.status === "pending";
-                              const isPatchRepoChild = child.id === "patch-store";
-                              const isSoftwareRepoChild = child.id === "software-repository";
-                              return (
-                                <div key={child.id} className="flex items-center gap-2 p-2 rounded-lg border-l-2 border-gray-200 bg-gray-50" style={{ borderLeftWidth: 3 }}>
-                                  <span className={`text-xs flex-1 ${childFailed ? "text-red-700 font-semibold" : "text-gray-700"}`}>{child.text}</span>
-                                  {isPatchRepoChild && childFailed && (
-                                    <span className="text-blue-600 text-xs">Kindly show the patch repository location.</span>
-                                  )}
-                                  {isSoftwareRepoChild && childFailed && (
-                                    <span className="text-blue-600 text-xs">Kindly show the short repository location.</span>
-                                  )}
-                        {child.status === "success" && (
-                          <CheckCircle className="w-4 h-4 text-green-500" />
-                        )}
-                      </div>
-                              );
-                            })}
+                    <h4 className="font-semibold text-base text-blue-700">
+                      {item.text}
+                    </h4>
+                    <span className="text-xs text-blue-500">Checking...</span>
                   </div>
-                )}
-                        {/* Custom details for failover license */}
-                        {item.id === "failover-license" && isFailed && (
-                          <span className="text-red-600 text-xs ml-2">License is not valid for failover.</span>
-                        )}
-                        {item.details && !isMailServer && !isRemoteDb && !isRemoteRepos && !isStaticIp && item.id !== "failover-license" && (
-                          <p className={`text-sm mt-0.5 ${isFailed ? "text-red-600 font-semibold" : isSuccess ? "text-green-600" : "text-gray-600"}`}>{item.details}</p>
-                )}
-              </div>
-                      {isSuccess && (
-                        <div className="px-3 py-0.5 bg-green-100 text-green-800 rounded-full text-xs font-medium">
-                          Verified
-          </div>
-                      )}
-                      {isChecking && (
-                        <div className="px-3 py-0.5 bg-blue-100 text-blue-800 rounded-full text-xs font-medium animate-pulse">
-                          Checking...
-              </div>
-            )}
-                      {isFailed && (
-              <button
-                          className="group relative flex items-center overflow-hidden bg-blue-600 text-white rounded-full transition-all duration-300 h-9 w-9 hover:w-40 shadow-md"
-                          onClick={() => {
-                            if (item.id === 'mail-server') setMailDialogOpen(true);
-                            else if (item.id === 'remote-repositories') setRepoDialogOpen(true);
-                          }}
-                        >
-                          <span className="flex items-center justify-center w-9 h-9">
-                            <ChevronRight className="w-5 h-5" />
-                          </span>
-                          <span className="absolute left-10 opacity-0 group-hover:opacity-100 group-hover:relative group-hover:left-0 transition-all duration-300 whitespace-nowrap font-semibold text-sm">
-                            Configure Now
-                          </span>
-              </button>
-            )}
-              </div>
                 </div>
-                );
-              })}
-              </div>
-          {/* Single Check Button and Success Banner Row */}
-          <div className="flex items-center justify-end gap-2 mt-4 flex-nowrap"> {/* align right, minimal gap, no wrap */}
-            {allCompleted && (
-              <>
-                <div
-                  className="flex items-center justify-center bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl shadow-lg min-w-0 font-semibold text-base"
-                  style={{ height: 44, width: 240 }}
-                >
-                  <span className="flex items-center justify-center mr-3"><CheckCircle className="w-5 h-5 shrink-0" /></span>
-                  <span className="truncate">All prerequisites passed</span>
-                </div>
-                <button
-                  onClick={() => setCurrentStep(currentStep + 1)}
-                  className="bg-blue-600 text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg hover:bg-blue-700 transition-all duration-200 flex items-center gap-2"
-                  style={{ height: 44, minWidth: 110 }}
-                >
-                  Next
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </>
-            )}
-            {!allCompleted && (
-              <button
-                onClick={fetchPrereqStatus}
-                className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg hover:from-blue-600 hover:to-blue-700 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
-                style={{ height: 44, minWidth: 110 }}
-                disabled={checking}
+              );
+            }
+            return (
+              <div
+                key={item.id}
+                className={`bg-white rounded-lg p-3 shadow transition-shadow duration-200 ${borderColor} hover:shadow-md flex flex-col gap-1 min-w-[420px] max-w-full`}
+                style={{ borderLeftWidth: 4 }}
               >
-                {checking && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />}
-                <Play className="w-4 h-4" />
-                Check All
+                <div className="flex items-center gap-3 mb-1">
+                  <div
+                    className={`w-7 h-7 rounded-full flex items-center justify-center text-base ${
+                      isSuccess
+                        ? "bg-green-100 text-green-600"
+                        : isChecking
+                          ? "bg-blue-100 text-blue-600 animate-pulse"
+                          : isFailed
+                            ? "bg-red-100 text-red-600"
+                            : "bg-gray-100 text-gray-400"
+                    }`}
+                  >
+                    {isSuccess && <CheckCircle className="w-4 h-4" />}
+                    {isChecking && (
+                      <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                    )}
+                    {isFailed && <XCircle className="w-4 h-4" />}
+                    {isPending && (
+                      <div className="w-4 h-4 border-2 border-gray-300 rounded-full" />
+                    )}
+                  </div>
+                  <div className="flex-1">
+                    <h4
+                      className={`font-semibold text-base ${isFailed ? "text-red-700" : "text-gray-900"}`}
+                    >
+                      {item.text}
+                    </h4>
+                    {/* Only show the animated Configure Now button for any failed prerequisite, once per card */}
+
+                    {/* Only render custom children for remote-repositories, not as separate cards */}
+                    {item.id === "remote-repositories" && item.children && (
+                      <div className="ml-8 mt-2 space-y-2">
+                        {item.children.map((child) => {
+                          const childFailed =
+                            hasChecked && child.status === "pending";
+                          const isPatchRepoChild = child.id === "patch-store";
+                          const isSoftwareRepoChild =
+                            child.id === "software-repository";
+                          return (
+                            <div
+                              key={child.id}
+                              className="flex items-center gap-2 p-2 rounded-lg border-l-2 border-gray-200 bg-gray-50"
+                              style={{ borderLeftWidth: 3 }}
+                            >
+                              <span
+                                className={`text-xs flex-1 ${childFailed ? "text-red-700 font-semibold" : "text-gray-700"}`}
+                              >
+                                {child.text}
+                              </span>
+                              {isPatchRepoChild && childFailed && (
+                                <span className="text-blue-600 text-xs">
+                                  Kindly show the patch repository location.
+                                </span>
+                              )}
+                              {isSoftwareRepoChild && childFailed && (
+                                <span className="text-blue-600 text-xs">
+                                  Kindly show the short repository location.
+                                </span>
+                              )}
+                              {child.status === "success" && (
+                                <CheckCircle className="w-4 h-4 text-green-500" />
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                    {/* Custom details for failover license */}
+                    {item.id === "failover-license" && isFailed && (
+                      <span className="text-red-600 text-xs ml-2">
+                        License is not valid for failover.
+                      </span>
+                    )}
+                    {item.details &&
+                      !isMailServer &&
+                      !isRemoteDb &&
+                      !isRemoteRepos &&
+                      !isStaticIp &&
+                      item.id !== "failover-license" && (
+                        <p
+                          className={`text-sm mt-0.5 ${isFailed ? "text-red-600 font-semibold" : isSuccess ? "text-green-600" : "text-gray-600"}`}
+                        >
+                          {item.details}
+                        </p>
+                      )}
+                  </div>
+                  {isSuccess && (
+                    <div className="px-3 py-0.5 bg-green-100 text-green-800 rounded-full text-xs font-medium">
+                      Verified
+                    </div>
+                  )}
+                  {isChecking && (
+                    <div className="px-3 py-0.5 bg-blue-100 text-blue-800 rounded-full text-xs font-medium animate-pulse">
+                      Checking...
+                    </div>
+                  )}
+                  {isFailed && (
+                    <button
+                      className="group relative flex items-center overflow-hidden bg-blue-600 text-white rounded-full transition-all duration-300 h-9 w-9 hover:w-40 shadow-md"
+                      onClick={() => {
+                        if (item.id === "mail-server") setMailDialogOpen(true);
+                        else if (item.id === "remote-repositories")
+                          setRepoDialogOpen(true);
+                      }}
+                    >
+                      <span className="flex items-center justify-center w-9 h-9">
+                        <ChevronRight className="w-5 h-5" />
+                      </span>
+                      <span className="absolute left-10 opacity-0 group-hover:opacity-100 group-hover:relative group-hover:left-0 transition-all duration-300 whitespace-nowrap font-semibold text-sm">
+                        Configure Now
+                      </span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {/* Single Check Button and Success Banner Row */}
+        <div className="flex items-center justify-end gap-2 mt-4 flex-nowrap">
+          {" "}
+          {/* align right, minimal gap, no wrap */}
+          {allCompleted && (
+            <>
+              <div
+                className="flex items-center justify-center bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl shadow-lg min-w-0 font-semibold text-base"
+                style={{ height: 44, width: 240 }}
+              >
+                <span className="flex items-center justify-center mr-3">
+                  <CheckCircle className="w-5 h-5 shrink-0" />
+                </span>
+                <span className="truncate">All prerequisites passed</span>
+              </div>
+              <button
+                onClick={() => setCurrentStep(currentStep + 1)}
+                className="bg-blue-600 text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg hover:bg-blue-700 transition-all duration-200 flex items-center gap-2"
+                style={{ height: 44, minWidth: 110 }}
+              >
+                Next
+                <ChevronRight className="w-4 h-4" />
               </button>
-            )}
+            </>
+          )}
+          {!allCompleted && (
+            <button
+              onClick={fetchPrereqStatus}
+              className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg hover:from-blue-600 hover:to-blue-700 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              style={{ height: 44, minWidth: 110 }}
+              disabled={checking}
+            >
+              {checking && (
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+              )}
+              <Play className="w-4 h-4" />
+              Check All
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -507,238 +625,273 @@ export default function FailoverConfig() {
           </button>
         </div>
 
-        <div className="flex justify-center gap-8 items-start w-full"> {/* Center the main content row */}
+        <div className="flex justify-center gap-8 items-start w-full">
+          {" "}
+          {/* Center the main content row */}
           {/* Remove the entire diagram box below */}
           {/* <div style={{ minWidth: 420, maxWidth: 480 }}> ...diagram... </div> */}
           {/* End diagram box removal */}
           {/* If you have form/config inputs, place them here in a <div className='flex-1'>...</div> */}
           <div className="flex-1">
             <div className="space-y-6">
-          {/* Subnet Configuration Selector */}
-          <div className={`border rounded-xl p-6 transition-all duration-300 ${
-            isNetworkConfigLocked
-              ? "bg-gray-50 border-gray-300"
-              : "bg-blue-50 border-blue-200"
-          }`}>
-            <div className="flex items-center justify-between mb-4">
-              <h3 className={`text-lg font-semibold flex items-center gap-2 ${
-                isNetworkConfigLocked ? "text-gray-500" : "text-gray-900"
-              }`}>
-                <Network className={`w-5 h-5 ${
-                  isNetworkConfigLocked ? "text-gray-400" : "text-blue-600"
-                }`} />
-                Network Configuration
-              </h3>
-              {isNetworkConfigLocked && (
-                <div className="flex items-center gap-2 text-sm text-gray-500">
-                  <AlertCircle className="w-4 h-4" />
-                  Configuration locked
-                </div>
-              )}
-            </div>
-
-            {isNetworkConfigLocked && (
-              <div className="mb-4 p-3 bg-blue-100 border border-blue-300 rounded-lg">
-                <div className="flex items-center gap-2">
-                  <Info className="w-4 h-4 text-blue-600" />
-                  <span className="text-blue-800 text-sm font-medium">
-                    Network configuration is automatically determined based on entered IP addresses
-                  </span>
-                </div>
-              </div>
-            )}
-
-            <div className="grid grid-cols-2 gap-4 mb-4">
-              <button
-                onClick={() => handleSubnetConfigChange("same")}
-                disabled={isNetworkConfigLocked}
-                className={`p-4 rounded-lg border-2 transition-all duration-200 ${
+              {/* Subnet Configuration Selector */}
+              <div
+                className={`border rounded-xl p-6 transition-all duration-300 ${
                   isNetworkConfigLocked
-                    ? "border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed"
-                    : subnetConfiguration === "same"
-                      ? "border-blue-500 bg-blue-100 text-blue-800"
-                      : "border-gray-300 bg-white text-gray-700 hover:border-gray-400"
+                    ? "bg-gray-50 border-gray-300"
+                    : "bg-blue-50 border-blue-200"
                 }`}
               >
-                <div className="flex items-center gap-3 mb-2">
-                  <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                    isNetworkConfigLocked
-                      ? "border-gray-400"
-                          : (subnetConfiguration === "same" ? "border-blue-500" : "border-gray-400")
-                  }`}>
-                    {subnetConfiguration === "same" && (
-                      <div className={`w-2 h-2 rounded-full ${
-                        isNetworkConfigLocked ? "bg-gray-400" : "bg-blue-500"
-                      }`} />
-                    )}
-                  </div>
-                  <span className="font-medium">Same Subnet</span>
-                </div>
-                <p className="text-sm text-left">
-                  Both servers in same network. Requires Virtual IP for failover.
-                </p>
-              </button>
-
-              <button
-                onClick={() => handleSubnetConfigChange("different")}
-                disabled={isNetworkConfigLocked}
-                className={`p-4 rounded-lg border-2 transition-all duration-200 ${
-                  isNetworkConfigLocked
-                    ? "border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed"
-                    : subnetConfiguration === "different"
-                      ? "border-blue-500 bg-blue-100 text-blue-800"
-                      : "border-gray-300 bg-white text-gray-700 hover:border-gray-400"
-                }`}
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                    isNetworkConfigLocked
-                      ? "border-gray-400"
-                          : (subnetConfiguration === "different" ? "border-blue-500" : "border-gray-400")
-                  }`}>
-                    {subnetConfiguration === "different" && (
-                      <div className={`w-2 h-2 rounded-full ${
-                        isNetworkConfigLocked ? "bg-gray-400" : "bg-blue-500"
-                      }`} />
-                    )}
-                  </div>
-                  <span className="font-medium">Different Subnet</span>
-                </div>
-                <p className="text-sm text-left">
-                  Servers in separate networks. No Virtual IP needed.
-                </p>
-              </button>
-            </div>
-
-          </div>
-
-          {/* Auto-switch notification */}
-          {autoSwitchMessage && (
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 animate-pulse">
-              <div className="flex items-center gap-2">
-                <AlertCircle className="w-5 h-5 text-yellow-600" />
-                <span className="text-yellow-800 font-medium">Auto-Detection</span>
-              </div>
-              <p className="text-yellow-700 text-sm mt-1">{autoSwitchMessage}</p>
-            </div>
-          )}
-
-
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Primary Server IP *
-              </label>
-              <input
-                type="text"
-                placeholder="e.g., 192.168.1.100"
-                value={formData.primaryServerIP}
-                onChange={(e) =>
-                  setFormData({ ...formData, primaryServerIP: e.target.value })
-                }
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Secondary Server IP *
-              </label>
-              <input
-                type="text"
-                placeholder="e.g., 192.168.1.101"
-                value={formData.secondaryServerIP}
-                onChange={(e) => handleSecondaryIPChange(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Primary Server FQDN *
-              </label>
-              <input
-                type="text"
-                placeholder="e.g., primary.company.com"
-                value={formData.primaryFQDN}
-                onChange={(e) =>
-                  setFormData({ ...formData, primaryFQDN: e.target.value })
-                }
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Secondary Server FQDN *
-              </label>
-              <input
-                type="text"
-                placeholder="e.g., secondary.company.com"
-                value={formData.secondaryFQDN}
-                onChange={(e) =>
-                  setFormData({ ...formData, secondaryFQDN: e.target.value })
-                }
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-              />
-            </div>
-
-            {/* Virtual IP field - shown based on subnet configuration */}
-            {subnetConfiguration === "same" && (
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Virtual IP *
-                </label>
-                <div className="relative">
-                  <input
-                    type="text"
-                    placeholder="e.g., 192.168.1.150"
-                    value={formData.virtualIP}
-                    onChange={(e) => handleVirtualIPChange(e.target.value)}
-                    className={`w-full px-3 py-2 pr-8 border rounded-md focus:outline-none focus:ring-2 focus:border-transparent ${
-                      ipAvailabilityMessage
-                        ? "border-red-500 focus:ring-red-500"
-                        : "border-gray-300 focus:ring-tool-blue"
+                <div className="flex items-center justify-between mb-4">
+                  <h3
+                    className={`text-lg font-semibold flex items-center gap-2 ${
+                      isNetworkConfigLocked ? "text-gray-500" : "text-gray-900"
                     }`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFormData({ ...formData, virtualIP: "" });
-                      setIpAvailabilityMessage(null);
-                    }}
-                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
                   >
-                    <X className="w-4 h-4" />
-                  </button>
+                    <Network
+                      className={`w-5 h-5 ${
+                        isNetworkConfigLocked
+                          ? "text-gray-400"
+                          : "text-blue-600"
+                      }`}
+                    />
+                    Network Configuration
+                  </h3>
+                  {isNetworkConfigLocked && (
+                    <div className="flex items-center gap-2 text-sm text-gray-500">
+                      <AlertCircle className="w-4 h-4" />
+                      Configuration locked
+                    </div>
+                  )}
                 </div>
-                {ipAvailabilityMessage && (
-                  <div className="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
+
+                {isNetworkConfigLocked && (
+                  <div className="mb-4 p-3 bg-blue-100 border border-blue-300 rounded-lg">
                     <div className="flex items-center gap-2">
-                      <XCircle className="w-4 h-4 text-red-500" />
-                      <span className="text-red-700 text-sm font-medium">
-                        {ipAvailabilityMessage}
+                      <Info className="w-4 h-4 text-blue-600" />
+                      <span className="text-blue-800 text-sm font-medium">
+                        Network configuration is automatically determined based
+                        on entered IP addresses
                       </span>
                     </div>
                   </div>
                 )}
-              </div>
-            )}
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Email Address *
-              </label>
-              <input
-                type="email"
-                placeholder="admin@company.com"
-                value={formData.emailAddress}
-                onChange={(e) =>
-                  setFormData({ ...formData, emailAddress: e.target.value })
-                }
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-              />
+                <div className="grid grid-cols-2 gap-4 mb-4">
+                  <button
+                    onClick={() => handleSubnetConfigChange("same")}
+                    disabled={isNetworkConfigLocked}
+                    className={`p-4 rounded-lg border-2 transition-all duration-200 ${
+                      isNetworkConfigLocked
+                        ? "border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed"
+                        : subnetConfiguration === "same"
+                          ? "border-blue-500 bg-blue-100 text-blue-800"
+                          : "border-gray-300 bg-white text-gray-700 hover:border-gray-400"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 mb-2">
+                      <div
+                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                          isNetworkConfigLocked
+                            ? "border-gray-400"
+                            : subnetConfiguration === "same"
+                              ? "border-blue-500"
+                              : "border-gray-400"
+                        }`}
+                      >
+                        {subnetConfiguration === "same" && (
+                          <div
+                            className={`w-2 h-2 rounded-full ${
+                              isNetworkConfigLocked
+                                ? "bg-gray-400"
+                                : "bg-blue-500"
+                            }`}
+                          />
+                        )}
+                      </div>
+                      <span className="font-medium">Same Subnet</span>
+                    </div>
+                    <p className="text-sm text-left">
+                      Both servers in same network. Requires Virtual IP for
+                      failover.
+                    </p>
+                  </button>
+
+                  <button
+                    onClick={() => handleSubnetConfigChange("different")}
+                    disabled={isNetworkConfigLocked}
+                    className={`p-4 rounded-lg border-2 transition-all duration-200 ${
+                      isNetworkConfigLocked
+                        ? "border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed"
+                        : subnetConfiguration === "different"
+                          ? "border-blue-500 bg-blue-100 text-blue-800"
+                          : "border-gray-300 bg-white text-gray-700 hover:border-gray-400"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 mb-2">
+                      <div
+                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                          isNetworkConfigLocked
+                            ? "border-gray-400"
+                            : subnetConfiguration === "different"
+                              ? "border-blue-500"
+                              : "border-gray-400"
+                        }`}
+                      >
+                        {subnetConfiguration === "different" && (
+                          <div
+                            className={`w-2 h-2 rounded-full ${
+                              isNetworkConfigLocked
+                                ? "bg-gray-400"
+                                : "bg-blue-500"
+                            }`}
+                          />
+                        )}
+                      </div>
+                      <span className="font-medium">Different Subnet</span>
+                    </div>
+                    <p className="text-sm text-left">
+                      Servers in separate networks. No Virtual IP needed.
+                    </p>
+                  </button>
+                </div>
+              </div>
+
+              {/* Auto-switch notification */}
+              {autoSwitchMessage && (
+                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 animate-pulse">
+                  <div className="flex items-center gap-2">
+                    <AlertCircle className="w-5 h-5 text-yellow-600" />
+                    <span className="text-yellow-800 font-medium">
+                      Auto-Detection
+                    </span>
+                  </div>
+                  <p className="text-yellow-700 text-sm mt-1">
+                    {autoSwitchMessage}
+                  </p>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Primary Server IP *
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g., 192.168.1.100"
+                    value={formData.primaryServerIP}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        primaryServerIP: e.target.value,
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Secondary Server IP *
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g., 192.168.1.101"
+                    value={formData.secondaryServerIP}
+                    onChange={(e) => handleSecondaryIPChange(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Primary Server FQDN *
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g., primary.company.com"
+                    value={formData.primaryFQDN}
+                    onChange={(e) =>
+                      setFormData({ ...formData, primaryFQDN: e.target.value })
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Secondary Server FQDN *
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g., secondary.company.com"
+                    value={formData.secondaryFQDN}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        secondaryFQDN: e.target.value,
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                  />
+                </div>
+
+                {/* Virtual IP field - shown based on subnet configuration */}
+                {subnetConfiguration === "same" && (
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Virtual IP *
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        placeholder="e.g., 192.168.1.150"
+                        value={formData.virtualIP}
+                        onChange={(e) => handleVirtualIPChange(e.target.value)}
+                        className={`w-full px-3 py-2 pr-8 border rounded-md focus:outline-none focus:ring-2 focus:border-transparent ${
+                          ipAvailabilityMessage
+                            ? "border-red-500 focus:ring-red-500"
+                            : "border-gray-300 focus:ring-tool-blue"
+                        }`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormData({ ...formData, virtualIP: "" });
+                          setIpAvailabilityMessage(null);
+                        }}
+                        className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                    {ipAvailabilityMessage && (
+                      <div className="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
+                        <div className="flex items-center gap-2">
+                          <XCircle className="w-4 h-4 text-red-500" />
+                          <span className="text-red-700 text-sm font-medium">
+                            {ipAvailabilityMessage}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="admin@company.com"
+                    value={formData.emailAddress}
+                    onChange={(e) =>
+                      setFormData({ ...formData, emailAddress: e.target.value })
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                  />
                 </div>
               </div>
             </div>
@@ -748,21 +901,21 @@ export default function FailoverConfig() {
     </div>
   );
 
-    const [activationSteps, setActivationSteps] = useState([
+  const [activationSteps, setActivationSteps] = useState([
     {
       id: 1,
       title: "Clone Server",
       description: "Automatically cloning server configuration and data",
       status: "pending" as "pending" | "running" | "completed",
-      icon: <Database className="w-5 h-5" />
+      icon: <Database className="w-5 h-5" />,
     },
     {
       id: 2,
       title: "Run Integration",
       description: "Execute IntegrateNode.exe on the failover server",
       status: "pending" as "pending" | "running" | "completed",
-      icon: <Play className="w-5 h-5" />
-    }
+      icon: <Play className="w-5 h-5" />,
+    },
   ]);
 
   const [activationStarted, setActivationStarted] = useState(false);
@@ -771,21 +924,27 @@ export default function FailoverConfig() {
     setActivationStarted(true);
 
     // Step 1: Clone Server
-    setActivationSteps(prev => prev.map(step =>
-      step.id === 1 ? { ...step, status: "running" } : step
-    ));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 1 ? { ...step, status: "running" } : step,
+      ),
+    );
 
     // Simulate cloning process
-    await new Promise(resolve => setTimeout(resolve, 5000));
+    await new Promise((resolve) => setTimeout(resolve, 5000));
 
-    setActivationSteps(prev => prev.map(step =>
-      step.id === 1 ? { ...step, status: "completed" } : step
-    ));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 1 ? { ...step, status: "completed" } : step,
+      ),
+    );
 
     // Step 2: Ready for IntegrateNode.exe
-    setActivationSteps(prev => prev.map(step =>
-      step.id === 2 ? { ...step, status: "pending" } : step
-    ));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 2 ? { ...step, status: "pending" } : step,
+      ),
+    );
   };
 
   React.useEffect(() => {
@@ -814,15 +973,20 @@ export default function FailoverConfig() {
 
         <div className="space-y-6">
           {activationSteps.map((step, index) => (
-            <div key={step.id} className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+            <div
+              key={step.id}
+              className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm"
+            >
               <div className="flex items-start gap-4">
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                  step.status === "completed"
-                    ? "bg-green-100 text-green-600"
-                    : step.status === "running"
-                      ? "bg-blue-100 text-blue-600"
-                      : "bg-gray-100 text-gray-400"
-                }`}>
+                <div
+                  className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                    step.status === "completed"
+                      ? "bg-green-100 text-green-600"
+                      : step.status === "running"
+                        ? "bg-blue-100 text-blue-600"
+                        : "bg-gray-100 text-gray-400"
+                  }`}
+                >
                   {step.status === "completed" ? (
                     <CheckCircle className="w-6 h-6" />
                   ) : step.status === "running" ? (
@@ -854,10 +1018,13 @@ export default function FailoverConfig() {
                     <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                        <span className="text-blue-800 font-medium">Cloning in progress...</span>
+                        <span className="text-blue-800 font-medium">
+                          Cloning in progress...
+                        </span>
                       </div>
                       <p className="text-blue-700 text-sm">
-                        Copying server configuration, database, and application files to failover server
+                        Copying server configuration, database, and application
+                        files to failover server
                       </p>
                     </div>
                   )}
@@ -866,31 +1033,39 @@ export default function FailoverConfig() {
                     <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                       <div className="flex items-center gap-2 mb-2">
                         <CheckCircle className="w-4 h-4 text-green-600" />
-                        <span className="text-green-800 font-medium">Server cloned successfully</span>
+                        <span className="text-green-800 font-medium">
+                          Server cloned successfully
+                        </span>
                       </div>
                       <p className="text-green-700 text-sm">
-                        All server data has been replicated to the failover server
+                        All server data has been replicated to the failover
+                        server
                       </p>
                     </div>
                   )}
 
-                  {step.id === 2 && activationSteps[0].status === "completed" && (
-                    <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                      <div className="flex items-center gap-2 mb-3">
-                        <AlertCircle className="w-5 h-5 text-yellow-600" />
-                        <span className="text-yellow-800 font-medium">Action Required</span>
+                  {step.id === 2 &&
+                    activationSteps[0].status === "completed" && (
+                      <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <div className="flex items-center gap-2 mb-3">
+                          <AlertCircle className="w-5 h-5 text-yellow-600" />
+                          <span className="text-yellow-800 font-medium">
+                            Action Required
+                          </span>
+                        </div>
+                        <p className="text-yellow-800 mb-3">
+                          Please run the following command on your failover
+                          server:
+                        </p>
+                        <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm">
+                          .\IntegrateNode.exe
+                        </div>
+                        <p className="text-yellow-700 text-sm mt-2">
+                          Execute this command from the failover server's
+                          installation directory
+                        </p>
                       </div>
-                      <p className="text-yellow-800 mb-3">
-                        Please run the following command on your failover server:
-                      </p>
-                      <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm">
-                        .\IntegrateNode.exe
-                      </div>
-                      <p className="text-yellow-700 text-sm mt-2">
-                        Execute this command from the failover server's installation directory
-                      </p>
-                    </div>
-                  )}
+                    )}
                 </div>
               </div>
             </div>
@@ -902,64 +1077,185 @@ export default function FailoverConfig() {
 
   // Add renderValidateArchitectureStep function
   const renderValidateArchitectureStep = () => (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] w-full">
-      <div className="max-w-3xl w-full bg-white rounded-xl shadow p-8 flex flex-col items-center">
-        <h2 className="text-2xl font-bold mb-4 text-center">Failover Architecture</h2>
+    <div className="min-h-[70vh] bg-gradient-to-br from-slate-50 to-blue-50 flex flex-col items-center justify-center p-8">
+      <div className="max-w-5xl w-full bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl p-12 flex flex-col items-center border border-white/20">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full mb-4 shadow-lg">
+            <Network className="w-8 h-8 text-white" />
+          </div>
+          <h2 className="text-3xl font-bold text-gray-800 mb-2">
+            Failover Architecture
+          </h2>
+          <p className="text-gray-600 text-lg">
+            Configure your server topology for optimal performance
+          </p>
+        </div>
         {/* Server count selection styled like Network Configuration */}
-        <div className="w-full bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
-          <h3 className="text-lg font-semibold flex items-center gap-2 mb-4 text-blue-900">
-            <Database className="w-5 h-5 text-blue-600" />
-            Number of Servers
-          </h3>
-          <div className="grid grid-cols-3 gap-4">
-            {[2, 3, 4].map(n => (
+        <div className="w-full bg-blue-50 border border-blue-200 rounded-xl p-3 mb-4 shadow">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-5 h-5 bg-blue-600 rounded-lg flex items-center justify-center">
+              <Database className="w-3 h-3 text-white" />
+            </div>
+            <h3 className="text-sm font-semibold text-gray-800">
+              Number of Servers
+            </h3>
+          </div>
+          <div className="grid grid-cols-3 gap-2 max-w-sm mx-auto">
+            {[2, 3, 4].map((n) => (
               <button
                 key={n}
                 type="button"
                 onClick={() => setNumServers(n)}
-                className={`p-4 rounded-lg border-2 transition-all duration-200 text-center font-semibold text-lg ${
+                className={`flex items-center gap-2 p-2 rounded-lg border-2 transition-all duration-200 font-medium text-sm ${
                   numServers === n
-                    ? 'border-blue-500 bg-blue-100 text-blue-800'
-                    : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400'
+                    ? "border-blue-500 bg-blue-100 text-blue-800 shadow-md"
+                    : "border-gray-300 bg-white text-gray-700 hover:border-blue-300"
                 }`}
               >
-                {n} Server{n > 1 ? 's' : ''}
+                <Monitor
+                  className={`w-4 h-4 ${
+                    numServers === n ? "text-blue-600" : "text-gray-500"
+                  }`}
+                />
+                <span>
+                  {n} Server{n > 1 ? "s" : ""}
+                </span>
               </button>
             ))}
           </div>
         </div>
         {/* Dynamic architecture diagram with server boxes */}
-        <div className="w-full flex items-center justify-center mb-6 gap-8">
+        <div className="w-full flex items-center justify-center mb-8 gap-12">
           {/* Compute server info */}
           {(() => {
             const serverData = [
-              { img: '/images/green.png', label: 'Primary Server' },
-              { img: '/images/yellow.png', label: 'Secondary Server' },
-              { img: '/images/yellow.png', label: 'Disaster Recovery Server 1' },
-              { img: '/images/yellow.png', label: 'Disaster Recovery Server 2' },
+              { img: "/images/green.png", label: "Primary Server" },
+              { img: "/images/yellow.png", label: "Secondary Server" },
+              {
+                img: "/images/yellow.png",
+                label: "Disaster Recovery Server 1",
+              },
+              {
+                img: "/images/yellow.png",
+                label: "Disaster Recovery Server 2",
+              },
             ];
             const boxes = [];
             let idx = 0;
             while (idx < numServers) {
               const serversInBox = Math.min(2, numServers - idx);
               boxes.push(
-                <div key={idx} className="w-[180px] h-[220px] bg-gradient-to-br from-blue-50 to-green-50 border-2 border-blue-200 rounded-xl flex flex-col items-center justify-center text-gray-700 mx-2">
-                  {[...Array(serversInBox)].map((_, i) => (
-                    <div key={i} className="flex flex-col items-center mb-4 last:mb-0">
-                      <div className="ants-border p-1 mb-2">
-                        <img src={serverData[idx + i].img} alt={serverData[idx + i].label} className="w-16 h-16 object-contain" />
+                <div
+                  key={idx}
+                  className="group w-[280px] h-[320px] bg-gradient-to-br from-white to-blue-50 border-2 border-blue-200 rounded-2xl flex flex-col items-center justify-center text-gray-700 mx-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                >
+                  {[...Array(serversInBox)].map((_, i) => {
+                    const serverColors = [
+                      "from-green-400 to-green-600",
+                      "from-yellow-400 to-orange-500",
+                      "from-blue-400 to-blue-600",
+                      "from-gray-400 to-gray-600",
+                    ];
+                    return (
+                      <div
+                        key={i}
+                        className="flex flex-col items-center mb-6 last:mb-0"
+                      >
+                        <div
+                          className={`w-20 h-20 bg-gradient-to-br ${serverColors[idx + i]} rounded-xl flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform duration-300`}
+                        >
+                          <Monitor className="w-10 h-10 text-white" />
+                          <div
+                            className={`absolute top-1 right-1 w-2 h-2 rounded-full ${
+                              idx + i === 0
+                                ? "bg-emerald-300 animate-pulse"
+                                : "bg-gray-300"
+                            }`}
+                          ></div>
+                        </div>
+                        <span className="font-bold text-base text-center px-2 leading-tight">
+                          {serverData[idx + i].label}
+                        </span>
+                        <span
+                          className={`text-xs px-2 py-1 rounded-full mt-1 ${
+                            idx + i === 0
+                              ? "bg-emerald-100 text-emerald-700"
+                              : "bg-gray-100 text-gray-600"
+                          }`}
+                        >
+                          {idx + i === 0 ? "Active" : "Standby"}
+                        </span>
                       </div>
-                      <span className="font-semibold">{serverData[idx + i].label}</span>
-                    </div>
-                  ))}
-                </div>
+                    );
+                  })}
+                </div>,
               );
               idx += serversInBox;
             }
             return boxes;
           })()}
         </div>
-        <p className="text-gray-500 text-center">This diagram illustrates the recommended network and server arrangement for optimal failover performance.</p>
+
+        {/* Database and Repository components with connections */}
+        <div className="w-full flex flex-col items-center gap-6 mb-6">
+          {/* Connection indicators */}
+          <div className="flex flex-col items-center gap-2">
+            <div className="text-sm font-medium text-gray-600 mb-2">
+              All servers connect to:
+            </div>
+            <div className="flex gap-4">
+              <div className="w-16 h-0.5 bg-purple-400"></div>
+              <div className="w-16 h-0.5 bg-orange-400"></div>
+            </div>
+          </div>
+
+          {/* Database and Repository */}
+          <div className="flex gap-16 justify-center">
+            {/* Database */}
+            <div className="w-[140px] h-[100px] bg-gradient-to-br from-purple-100 to-purple-200 border-2 border-purple-300 rounded-xl flex flex-col items-center justify-center shadow-lg">
+              <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center mb-2">
+                <Database className="w-5 h-5 text-white" />
+              </div>
+              <span className="font-bold text-sm text-purple-800">
+                Database
+              </span>
+              <span className="text-xs text-purple-600">MySQL/PostgreSQL</span>
+            </div>
+
+            {/* Remote Repository */}
+            <div className="w-[140px] h-[100px] bg-gradient-to-br from-orange-100 to-orange-200 border-2 border-orange-300 rounded-xl flex flex-col items-center justify-center shadow-lg">
+              <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center mb-2">
+                <FolderOpen className="w-5 h-5 text-white" />
+              </div>
+              <span className="font-bold text-sm text-orange-800">
+                Remote Repository
+              </span>
+              <span className="text-xs text-orange-600">
+                Patches & Software
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="text-center bg-blue-50 rounded-xl p-6 mt-6 max-w-4xl">
+          <div className="flex items-center justify-center gap-2 mb-3">
+            <Info className="w-5 h-5 text-blue-600" />
+            <span className="font-bold text-blue-800">
+              Recommended Architecture
+            </span>
+          </div>
+          <p className="text-gray-700 leading-relaxed">
+            This diagram illustrates the recommended network and server
+            arrangement for optimal failover performance. Your {numServers}
+            -server configuration ensures{" "}
+            {numServers === 2
+              ? "basic"
+              : numServers === 3
+                ? "enhanced"
+                : "enterprise-grade"}{" "}
+            redundancy and high availability.
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -988,9 +1284,9 @@ export default function FailoverConfig() {
   };
 
   return (
-    <div className="min-h-screen bg-tool-bg">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       {/* Header */}
-      <div className="bg-tool-header text-white px-4 md:px-6 py-4">
+      <div className="bg-gradient-to-r from-slate-800 to-blue-900 text-white px-4 md:px-6 py-6 shadow-xl">
         <div className="flex items-center gap-4">
           <Link
             to="/"
@@ -1013,7 +1309,7 @@ export default function FailoverConfig() {
       {renderStepIndicator()}
 
       {/* Main Content */}
-      <div className="bg-white">{renderCurrentStep()}</div>
+      <div className="bg-transparent">{renderCurrentStep()}</div>
 
       {/* Footer Navigation */}
       <div className="bg-white border-t px-6 py-4">
@@ -1081,12 +1377,14 @@ export default function FailoverConfig() {
                 <span className="font-medium">{item.text}</span>
                 <Switch
                   checked={item.status === "success"}
-                  onCheckedChange={checked => {
-                    setPrereqDraft(prev => prev.map((p, i) =>
-                      i === idx
-                        ? { ...p, status: checked ? "success" : "pending" }
-                        : p
-                    ));
+                  onCheckedChange={(checked) => {
+                    setPrereqDraft((prev) =>
+                      prev.map((p, i) =>
+                        i === idx
+                          ? { ...p, status: checked ? "success" : "pending" }
+                          : p,
+                      ),
+                    );
                   }}
                 />
               </div>
@@ -1094,10 +1392,18 @@ export default function FailoverConfig() {
           </div>
           <DialogFooter>
             <DialogClose asChild>
-              <button type="button" className="bg-blue-600 text-white px-4 py-1 rounded" onClick={() => setPrerequisites(prereqDraft)}>Save</button>
+              <button
+                type="button"
+                className="bg-blue-600 text-white px-4 py-1 rounded"
+                onClick={() => setPrerequisites(prereqDraft)}
+              >
+                Save
+              </button>
             </DialogClose>
             <DialogClose asChild>
-              <button type="button" className="bg-gray-200 px-4 py-1 rounded">Close</button>
+              <button type="button" className="bg-gray-200 px-4 py-1 rounded">
+                Close
+              </button>
             </DialogClose>
           </DialogFooter>
         </DialogContent>
