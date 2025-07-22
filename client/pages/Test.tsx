@@ -57,18 +57,54 @@ export default function Test() {
   const testConnection = async () => {
     setConnection(prev => ({ ...prev, connectionStatus: "checking" }));
 
-    // Simulate connection test
-    await new Promise(resolve => setTimeout(resolve, 2000 + Math.random() * 2000));
+    try {
+      const requestData: ConnectionTestRequest = {
+        serverIP: connection.serverIP,
+        databaseIP: connection.databaseIP,
+        databaseType: 'mysql',
+        databasePort: 3306
+      };
 
-    const success = Math.random() > 0.2; // 80% success rate for demo
-    const responseTime = Math.floor(50 + Math.random() * 200);
+      const response = await fetch('/api/test-connection', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData)
+      });
 
-    setConnection(prev => ({
-      ...prev,
-      connectionStatus: success ? "connected" : "error",
-      responseTime: success ? responseTime : undefined,
-      lastChecked: new Date(),
-    }));
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const result: ConnectionTestResponse = await response.json();
+
+      // Calculate average response time if both are available
+      let avgResponseTime: number | undefined;
+      if (result.serverStatus.responseTime && result.databaseStatus.responseTime) {
+        avgResponseTime = Math.round((result.serverStatus.responseTime + result.databaseStatus.responseTime) / 2);
+      } else if (result.serverStatus.responseTime) {
+        avgResponseTime = result.serverStatus.responseTime;
+      } else if (result.databaseStatus.responseTime) {
+        avgResponseTime = result.databaseStatus.responseTime;
+      }
+
+      setConnection(prev => ({
+        ...prev,
+        connectionStatus: result.overallStatus === "connected" ? "connected" : "error",
+        responseTime: avgResponseTime,
+        lastChecked: new Date(),
+      }));
+
+    } catch (error) {
+      console.error('Connection test failed:', error);
+      setConnection(prev => ({
+        ...prev,
+        connectionStatus: "error",
+        responseTime: undefined,
+        lastChecked: new Date(),
+      }));
+    }
   };
 
   const getConnectionColor = () => {
