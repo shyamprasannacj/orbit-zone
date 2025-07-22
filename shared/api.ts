@@ -1,12 +1,27 @@
-/**
- * Shared code between client and server
- * Useful to share types between client and server
- * and/or small pure JS functions that can be used on both client and server
- */
-
-/**
- * Example response type for /api/demo
- */
 export interface DemoResponse {
   message: string;
+  timestamp: string;
+}
+
+export interface ConnectionTestRequest {
+  serverIP: string;
+  databaseIP: string;
+  databaseType?: 'mysql' | 'postgresql' | 'mongodb';
+  databasePort?: number;
+}
+
+export interface ConnectionTestResponse {
+  success: boolean;
+  serverStatus: {
+    reachable: boolean;
+    responseTime?: number;
+    error?: string;
+  };
+  databaseStatus: {
+    connected: boolean;
+    responseTime?: number;
+    error?: string;
+  };
+  overallStatus: "connected" | "error" | "partial";
+  timestamp: string;
 }
