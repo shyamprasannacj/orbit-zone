@@ -44,9 +44,14 @@ export default function FailoverConfig() {
     primaryServerIP: "",
     secondaryServerIP: "",
     virtualIP: "",
+    virtualIP2: "",
     emailAddress: "",
     primaryFQDN: "",
     secondaryFQDN: "",
+    server3IP: "",
+    server3FQDN: "",
+    server4IP: "",
+    server4FQDN: "",
   });
 
   const [subnetConfiguration, setSubnetConfiguration] = useState<
@@ -112,8 +117,10 @@ export default function FailoverConfig() {
   const [hasChecked, setHasChecked] = useState(false);
   const [checking, setChecking] = useState(false);
 
-  // Add state for number of servers
+  // Add state for number of servers and slide animation
   const [numServers, setNumServers] = useState(2);
+  const [isSliding, setIsSliding] = useState(false);
+  const [slideDirection, setSlideDirection] = useState("next");
 
   useEffect(() => {
     setHasChecked(false);
@@ -607,7 +614,9 @@ export default function FailoverConfig() {
   );
 
   const renderConfigureStep = () => (
-    <div className="p-6 flex flex-col items-center justify-center min-h-[70vh] w-full">
+    <div
+      className={`p-6 flex flex-col items-center justify-center min-h-[70vh] w-full transition-all duration-300 ${isSliding ? (slideDirection === "next" ? "transform translate-x-full opacity-0" : "transform -translate-x-full opacity-0") : "transform translate-x-0 opacity-100"}`}
+    >
       <div className="max-w-4xl w-full">
         <div className="flex justify-between items-start mb-6">
           <div>
@@ -634,131 +643,157 @@ export default function FailoverConfig() {
           {/* If you have form/config inputs, place them here in a <div className='flex-1'>...</div> */}
           <div className="flex-1">
             <div className="space-y-6">
-              {/* Subnet Configuration Selector */}
-              <div
-                className={`border rounded-xl p-6 transition-all duration-300 ${
-                  isNetworkConfigLocked
-                    ? "bg-gray-50 border-gray-300"
-                    : "bg-blue-50 border-blue-200"
-                }`}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <h3
-                    className={`text-lg font-semibold flex items-center gap-2 ${
-                      isNetworkConfigLocked ? "text-gray-500" : "text-gray-900"
-                    }`}
-                  >
-                    <Network
-                      className={`w-5 h-5 ${
-                        isNetworkConfigLocked
-                          ? "text-gray-400"
-                          : "text-blue-600"
-                      }`}
-                    />
-                    Network Configuration
-                  </h3>
-                  {isNetworkConfigLocked && (
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
-                      <AlertCircle className="w-4 h-4" />
-                      Configuration locked
-                    </div>
-                  )}
-                </div>
-
-                {isNetworkConfigLocked && (
-                  <div className="mb-4 p-3 bg-blue-100 border border-blue-300 rounded-lg">
-                    <div className="flex items-center gap-2">
-                      <Info className="w-4 h-4 text-blue-600" />
-                      <span className="text-blue-800 text-sm font-medium">
-                        Network configuration is automatically determined based
-                        on entered IP addresses
-                      </span>
-                    </div>
+              {/* Server Count Display */}
+              <div className="mb-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <Monitor className="w-5 h-5 text-white" />
                   </div>
-                )}
-
-                <div className="grid grid-cols-2 gap-4 mb-4">
-                  <button
-                    onClick={() => handleSubnetConfigChange("same")}
-                    disabled={isNetworkConfigLocked}
-                    className={`p-4 rounded-lg border-2 transition-all duration-200 ${
-                      isNetworkConfigLocked
-                        ? "border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed"
-                        : subnetConfiguration === "same"
-                          ? "border-blue-500 bg-blue-100 text-blue-800"
-                          : "border-gray-300 bg-white text-gray-700 hover:border-gray-400"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 mb-2">
-                      <div
-                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                          isNetworkConfigLocked
-                            ? "border-gray-400"
-                            : subnetConfiguration === "same"
-                              ? "border-blue-500"
-                              : "border-gray-400"
-                        }`}
-                      >
-                        {subnetConfiguration === "same" && (
-                          <div
-                            className={`w-2 h-2 rounded-full ${
-                              isNetworkConfigLocked
-                                ? "bg-gray-400"
-                                : "bg-blue-500"
-                            }`}
-                          />
-                        )}
-                      </div>
-                      <span className="font-medium">Same Subnet</span>
-                    </div>
-                    <p className="text-sm text-left">
-                      Both servers in same network. Requires Virtual IP for
-                      failover.
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-800">
+                      {numServers} Server Configuration
+                    </h3>
+                    <p className="text-sm text-gray-600">
+                      {numServers === 2 &&
+                        "Basic failover setup with primary and secondary servers"}
+                      {numServers === 3 &&
+                        "Enhanced setup with one disaster recovery server"}
+                      {numServers === 4 &&
+                        "Enterprise-grade setup with two disaster recovery servers"}
                     </p>
-                  </button>
-
-                  <button
-                    onClick={() => handleSubnetConfigChange("different")}
-                    disabled={isNetworkConfigLocked}
-                    className={`p-4 rounded-lg border-2 transition-all duration-200 ${
-                      isNetworkConfigLocked
-                        ? "border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed"
-                        : subnetConfiguration === "different"
-                          ? "border-blue-500 bg-blue-100 text-blue-800"
-                          : "border-gray-300 bg-white text-gray-700 hover:border-gray-400"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 mb-2">
-                      <div
-                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                          isNetworkConfigLocked
-                            ? "border-gray-400"
-                            : subnetConfiguration === "different"
-                              ? "border-blue-500"
-                              : "border-gray-400"
-                        }`}
-                      >
-                        {subnetConfiguration === "different" && (
-                          <div
-                            className={`w-2 h-2 rounded-full ${
-                              isNetworkConfigLocked
-                                ? "bg-gray-400"
-                                : "bg-blue-500"
-                            }`}
-                          />
-                        )}
-                      </div>
-                      <span className="font-medium">Different Subnet</span>
-                    </div>
-                    <p className="text-sm text-left">
-                      Servers in separate networks. No Virtual IP needed.
-                    </p>
-                  </button>
+                  </div>
                 </div>
               </div>
 
-              {/* Auto-switch notification */}
-              {autoSwitchMessage && (
+              {/* Subnet Configuration Selector - only show for 2 servers */}
+              {numServers === 2 && (
+                <div
+                  className={`border rounded-xl p-6 transition-all duration-300 ${
+                    isNetworkConfigLocked
+                      ? "bg-gray-50 border-gray-300"
+                      : "bg-blue-50 border-blue-200"
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <h3
+                      className={`text-lg font-semibold flex items-center gap-2 ${
+                        isNetworkConfigLocked
+                          ? "text-gray-500"
+                          : "text-gray-900"
+                      }`}
+                    >
+                      <Network
+                        className={`w-5 h-5 ${
+                          isNetworkConfigLocked
+                            ? "text-gray-400"
+                            : "text-blue-600"
+                        }`}
+                      />
+                      Network Configuration
+                    </h3>
+                    {isNetworkConfigLocked && (
+                      <div className="flex items-center gap-2 text-sm text-gray-500">
+                        <AlertCircle className="w-4 h-4" />
+                        Configuration locked
+                      </div>
+                    )}
+                  </div>
+
+                  {isNetworkConfigLocked && (
+                    <div className="mb-4 p-3 bg-blue-100 border border-blue-300 rounded-lg">
+                      <div className="flex items-center gap-2">
+                        <Info className="w-4 h-4 text-blue-600" />
+                        <span className="text-blue-800 text-sm font-medium">
+                          Network configuration is automatically determined
+                          based on entered IP addresses
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <button
+                      onClick={() => handleSubnetConfigChange("same")}
+                      disabled={isNetworkConfigLocked}
+                      className={`p-4 rounded-lg border-2 transition-all duration-200 ${
+                        isNetworkConfigLocked
+                          ? "border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed"
+                          : subnetConfiguration === "same"
+                            ? "border-blue-500 bg-blue-100 text-blue-800"
+                            : "border-gray-300 bg-white text-gray-700 hover:border-gray-400"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 mb-2">
+                        <div
+                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                            isNetworkConfigLocked
+                              ? "border-gray-400"
+                              : subnetConfiguration === "same"
+                                ? "border-blue-500"
+                                : "border-gray-400"
+                          }`}
+                        >
+                          {subnetConfiguration === "same" && (
+                            <div
+                              className={`w-2 h-2 rounded-full ${
+                                isNetworkConfigLocked
+                                  ? "bg-gray-400"
+                                  : "bg-blue-500"
+                              }`}
+                            />
+                          )}
+                        </div>
+                        <span className="font-medium">Same Subnet</span>
+                      </div>
+                      <p className="text-sm text-left">
+                        Both servers in same network. Requires Virtual IP for
+                        failover.
+                      </p>
+                    </button>
+
+                    <button
+                      onClick={() => handleSubnetConfigChange("different")}
+                      disabled={isNetworkConfigLocked}
+                      className={`p-4 rounded-lg border-2 transition-all duration-200 ${
+                        isNetworkConfigLocked
+                          ? "border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed"
+                          : subnetConfiguration === "different"
+                            ? "border-blue-500 bg-blue-100 text-blue-800"
+                            : "border-gray-300 bg-white text-gray-700 hover:border-gray-400"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 mb-2">
+                        <div
+                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                            isNetworkConfigLocked
+                              ? "border-gray-400"
+                              : subnetConfiguration === "different"
+                                ? "border-blue-500"
+                                : "border-gray-400"
+                          }`}
+                        >
+                          {subnetConfiguration === "different" && (
+                            <div
+                              className={`w-2 h-2 rounded-full ${
+                                isNetworkConfigLocked
+                                  ? "bg-gray-400"
+                                  : "bg-blue-500"
+                              }`}
+                            />
+                          )}
+                        </div>
+                        <span className="font-medium">Different Subnet</span>
+                      </div>
+                      <p className="text-sm text-left">
+                        Servers in separate networks. No Virtual IP needed.
+                      </p>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Auto-switch notification - only show for 2 servers */}
+              {numServers === 2 && autoSwitchMessage && (
                 <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 animate-pulse">
                   <div className="flex items-center gap-2">
                     <AlertCircle className="w-5 h-5 text-yellow-600" />
@@ -772,7 +807,27 @@ export default function FailoverConfig() {
                 </div>
               )}
 
+              {/* Info box for 3+ servers */}
+              {numServers >= 3 && (
+                <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                  <div className="flex items-center gap-2">
+                    <Info className="w-5 h-5 text-green-600" />
+                    <span className="text-green-800 font-medium">
+                      Multi-Server Configuration
+                    </span>
+                  </div>
+                  <p className="text-green-700 text-sm mt-1">
+                    {numServers === 3 &&
+                      "With 3 servers, you'll need 2 virtual IPs for load balancing and failover management."}
+                    {numServers === 4 &&
+                      "With 4 servers, you'll need 2 virtual IPs for advanced load balancing and disaster recovery."}
+                  </p>
+                </div>
+              )}
+
+              {/* Dynamic server input fields based on selected server count */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Primary Server */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Primary Server IP *
@@ -793,19 +848,6 @@ export default function FailoverConfig() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Secondary Server IP *
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g., 192.168.1.101"
-                    value={formData.secondaryServerIP}
-                    onChange={(e) => handleSecondaryIPChange(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
                     Primary Server FQDN *
                   </label>
                   <input
@@ -815,6 +857,20 @@ export default function FailoverConfig() {
                     onChange={(e) =>
                       setFormData({ ...formData, primaryFQDN: e.target.value })
                     }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                  />
+                </div>
+
+                {/* Secondary Server */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Secondary Server IP *
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g., 192.168.1.101"
+                    value={formData.secondaryServerIP}
+                    onChange={(e) => handleSecondaryIPChange(e.target.value)}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
                   />
                 </div>
@@ -837,8 +893,90 @@ export default function FailoverConfig() {
                   />
                 </div>
 
-                {/* Virtual IP field - shown based on subnet configuration */}
-                {subnetConfiguration === "same" && (
+                {/* Third Server (for 3+ servers) */}
+                {numServers >= 3 && (
+                  <>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Third Server IP *
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g., 192.168.1.102"
+                        value={formData.server3IP}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            server3IP: e.target.value,
+                          })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Third Server FQDN *
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g., third.company.com"
+                        value={formData.server3FQDN}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            server3FQDN: e.target.value,
+                          })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                      />
+                    </div>
+                  </>
+                )}
+
+                {/* Fourth Server (for 4 servers) */}
+                {numServers >= 4 && (
+                  <>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Fourth Server IP *
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g., 192.168.1.103"
+                        value={formData.server4IP}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            server4IP: e.target.value,
+                          })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Fourth Server FQDN *
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g., fourth.company.com"
+                        value={formData.server4FQDN}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            server4FQDN: e.target.value,
+                          })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                      />
+                    </div>
+                  </>
+                )}
+
+                {/* Virtual IP fields */}
+                {numServers === 2 && subnetConfiguration === "same" && (
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Virtual IP *
@@ -879,6 +1017,44 @@ export default function FailoverConfig() {
                   </div>
                 )}
 
+                {/* Two Virtual IPs for 3+ servers */}
+                {numServers >= 3 && (
+                  <>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Virtual IP 1 *
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g., 192.168.1.150"
+                        value={formData.virtualIP}
+                        onChange={(e) => handleVirtualIPChange(e.target.value)}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Virtual IP 2 *
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g., 192.168.1.151"
+                        value={formData.virtualIP2}
+                        onChange={(e) => {
+                          setFormData({
+                            ...formData,
+                            virtualIP2: e.target.value,
+                          });
+                          checkIPAvailability(e.target.value);
+                        }}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                      />
+                    </div>
+                  </>
+                )}
+
+                {/* Email Address */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Email Address *
@@ -1256,6 +1432,24 @@ export default function FailoverConfig() {
             redundancy and high availability.
           </p>
         </div>
+
+        {/* Add Next button for Validate Architecture step */}
+        <div className="flex justify-center mt-8">
+          <button
+            onClick={() => {
+              setIsSliding(true);
+              setSlideDirection("next");
+              setTimeout(() => {
+                setCurrentStep(3);
+                setIsSliding(false);
+              }, 300);
+            }}
+            className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:from-blue-600 hover:to-blue-700 transition-all duration-200 transform hover:scale-105 flex items-center gap-2"
+          >
+            Next
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -1265,7 +1459,19 @@ export default function FailoverConfig() {
       case 1:
         return renderPrerequisitesStep();
       case 2:
-        return renderValidateArchitectureStep();
+        return (
+          <div
+            className={`transition-all duration-300 ${
+              isSliding
+                ? slideDirection === "next"
+                  ? "transform -translate-x-full opacity-0"
+                  : "transform translate-x-full opacity-0"
+                : "transform translate-x-0 opacity-100"
+            }`}
+          >
+            {renderValidateArchitectureStep()}
+          </div>
+        );
       case 3:
         return renderConfigureStep();
       case 4:
@@ -1327,15 +1533,6 @@ export default function FailoverConfig() {
             )}
           </div>
           <div className="flex gap-2">
-            {currentStep === 2 && (
-              <button
-                onClick={() => setCurrentStep(3)}
-                className="bg-tool-blue text-white px-6 py-2 rounded text-sm hover:bg-blue-600 transition-colors flex items-center gap-2"
-              >
-                Save
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            )}
             {currentStep === 3 && (
               <button
                 onClick={() => setCurrentStep(4)}

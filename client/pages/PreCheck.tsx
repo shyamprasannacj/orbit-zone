@@ -14,9 +14,9 @@ import {
   ArrowLeft,
   Download,
   Archive,
-    Power,
+  Power,
   X,
-    ChevronRight,
+  ChevronRight,
   Shield,
   FileText,
   Server,
@@ -77,25 +77,31 @@ const CheckItem: React.FC<{
     >
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-start gap-4 flex-1">
-          <div className={`p-3 rounded-xl transition-all duration-200 ${
-            check.status === "success"
-              ? "bg-green-100 text-green-600"
-              : check.status === "checking"
-                ? "bg-blue-100 text-blue-600"
-                : check.status === "error"
-                  ? "bg-red-100 text-red-600"
-                  : check.status === "warning"
-                    ? "bg-orange-100 text-orange-600"
-                    : "bg-gray-100 text-gray-600"
-          }`}>
+          <div
+            className={`p-3 rounded-xl transition-all duration-200 ${
+              check.status === "success"
+                ? "bg-green-100 text-green-600"
+                : check.status === "checking"
+                  ? "bg-blue-100 text-blue-600"
+                  : check.status === "error"
+                    ? "bg-red-100 text-red-600"
+                    : check.status === "warning"
+                      ? "bg-orange-100 text-orange-600"
+                      : "bg-gray-100 text-gray-600"
+            }`}
+          >
             {check.icon}
           </div>
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-1">
-              <h3 className="font-semibold text-gray-900 text-lg">{check.name}</h3>
+              <h3 className="font-semibold text-gray-900 text-lg">
+                {check.name}
+              </h3>
               {getStatusIcon()}
             </div>
-            <p className="text-gray-600 text-sm leading-relaxed">{check.description}</p>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              {check.description}
+            </p>
 
             {/* Status badge */}
             <div className="mt-2">
@@ -182,22 +188,27 @@ const CheckItem: React.FC<{
       {check.status === "checking" && (
         <div className="mb-4">
           <div className="w-full bg-blue-100 rounded-full h-2 overflow-hidden">
-            <div className="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full animate-pulse" style={{width: "60%"}}></div>
+            <div
+              className="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full animate-pulse"
+              style={{ width: "60%" }}
+            ></div>
           </div>
         </div>
       )}
 
       {/* Details section */}
       {check.details && (
-        <div className={`text-sm p-4 rounded-lg border-l-4 ${
-          check.status === "success"
-            ? "bg-green-50 border-green-400 text-green-800"
-            : check.status === "error"
-              ? "bg-red-50 border-red-400 text-red-800"
-              : check.status === "warning"
-                ? "bg-orange-50 border-orange-400 text-orange-800"
-                : "bg-gray-50 border-gray-400 text-gray-800"
-        }`}>
+        <div
+          className={`text-sm p-4 rounded-lg border-l-4 ${
+            check.status === "success"
+              ? "bg-green-50 border-green-400 text-green-800"
+              : check.status === "error"
+                ? "bg-red-50 border-red-400 text-red-800"
+                : check.status === "warning"
+                  ? "bg-orange-50 border-orange-400 text-orange-800"
+                  : "bg-gray-50 border-gray-400 text-gray-800"
+          }`}
+        >
           <div className="flex items-start gap-2">
             <Info className="w-4 h-4 mt-0.5 flex-shrink-0" />
             <span>{check.details}</span>
@@ -297,7 +308,7 @@ export default function PreCheck() {
       setTimeout(resolve, 2000 + Math.random() * 2000),
     );
 
-        // Mock results for demo - all success to enable setup button
+    // Mock results for demo - all success to enable setup button
     const mockResults = {
       "static-ip": {
         status: "success" as const,
@@ -365,13 +376,19 @@ export default function PreCheck() {
     return "success";
   };
 
-      const simulateFileTransfer = async (stepId: string) => {
+  const simulateFileTransfer = async (stepId: string) => {
     const phases = [
-      { progress: 15, message: "Connecting to Primary Server (192.168.1.100)..." },
+      {
+        progress: 15,
+        message: "Connecting to Primary Server (192.168.1.100)...",
+      },
       { progress: 33, message: "Authentication Completed" },
       { progress: 55, message: "Downloading Configuration Files..." },
       { progress: 78, message: "Downloading Application Files..." },
-      { progress: 100, message: "Transfer Completed - 45 files (2.3 GB) downloaded" },
+      {
+        progress: 100,
+        message: "Transfer Completed - 45 files (2.3 GB) downloaded",
+      },
     ];
 
     for (const phase of phases) {
@@ -397,7 +414,8 @@ export default function PreCheck() {
           ? {
               ...step,
               status: "completed",
-              details: "Successfully downloaded 45 files (2.3 GB) from 192.168.1.100",
+              details:
+                "Successfully downloaded 45 files (2.3 GB) from 192.168.1.100",
               progress: 100,
             }
           : step,
@@ -412,7 +430,7 @@ export default function PreCheck() {
       ),
     );
 
-        // Special handling for pull-files step with deployment-style interface
+    // Special handling for pull-files step with deployment-style interface
     if (stepId === "pull-files") {
       await simulateFileTransfer(stepId);
     } else {
@@ -421,11 +439,12 @@ export default function PreCheck() {
         setTimeout(resolve, 3000 + Math.random() * 2000),
       );
 
-            // Mock results for other steps
+      // Mock results for other steps
       const mockResults = {
         "extract-files": {
           status: "completed" as const,
-          details: "Extracted all files to C:\\ManageEngine\\DesktopCentral_Server\\",
+          details:
+            "Extracted all files to C:\\ManageEngine\\DesktopCentral_Server\\",
         },
         "start-server": {
           status: "completed" as const,
@@ -475,18 +494,20 @@ export default function PreCheck() {
     return "pending";
   };
 
-    const overallStatus = getOverallStatus();
+  const overallStatus = getOverallStatus();
   const completedChecks = checks.filter(
     (c) => c.status !== "pending" && c.status !== "checking",
   ).length;
 
   // Check if all pre-checks have passed successfully
-  const allChecksPassed = checks.every(check => check.status === "success");
-  const allChecksCompleted = checks.every(check => check.status !== "pending" && check.status !== "checking");
-  const hasFailedChecks = checks.some(check => check.status === "error");
+  const allChecksPassed = checks.every((check) => check.status === "success");
+  const allChecksCompleted = checks.every(
+    (check) => check.status !== "pending" && check.status !== "checking",
+  );
+  const hasFailedChecks = checks.some((check) => check.status === "error");
 
   const retryFailedChecks = async () => {
-    const failedChecks = checks.filter(check => check.status === "error");
+    const failedChecks = checks.filter((check) => check.status === "error");
     for (const check of failedChecks) {
       await runSingleCheck(check.id);
     }
@@ -524,7 +545,7 @@ export default function PreCheck() {
               <Play className="w-4 h-4" />
               {isRunningAll ? "Running..." : "Run All Checks"}
             </button>
-                                    <button
+            <button
               onClick={resetChecks}
               className="bg-gray-600 text-white px-4 py-2 rounded text-sm hover:bg-gray-700 transition-colors flex items-center gap-2"
             >
@@ -547,15 +568,19 @@ export default function PreCheck() {
               <Shield className="w-4 h-4" />
               Failover Config
             </Link>
-                        <button
+            <button
               onClick={() => setShowSetupWizard(true)}
               disabled={!allChecksPassed}
-                            className={`px-4 py-2 rounded text-sm flex items-center gap-2 transition-all duration-500 transform ${
+              className={`px-4 py-2 rounded text-sm flex items-center gap-2 transition-all duration-500 transform ${
                 allChecksPassed
                   ? "bg-green-600 text-white hover:bg-green-700 scale-100 opacity-100 shadow-lg"
                   : "bg-gray-400 text-gray-600 cursor-not-allowed scale-90 opacity-60"
               } ${allChecksPassed ? "animate-zoom-in animate-pulse-success" : ""}`}
-              title={!allChecksPassed ? "Complete all pre-checks successfully to enable setup" : "Start secondary server setup"}
+              title={
+                !allChecksPassed
+                  ? "Complete all pre-checks successfully to enable setup"
+                  : "Start secondary server setup"
+              }
             >
               <Power className="w-4 h-4" />
               Setup Secondary Server
@@ -604,9 +629,10 @@ export default function PreCheck() {
               Pre-Check Status: {completedChecks}/{checks.length} completed
             </span>
           </div>
-                    {overallStatus === "success" && allChecksPassed && (
+          {overallStatus === "success" && allChecksPassed && (
             <span className="text-green-800 text-sm font-medium">
-              All checks passed successfully - Setup Secondary Server is now available!
+              All checks passed successfully - Setup Secondary Server is now
+              available!
             </span>
           )}
           {overallStatus === "success" && !allChecksPassed && (
@@ -633,8 +659,9 @@ export default function PreCheck() {
               Prerequisites Validation
             </h2>
             <p className="text-gray-600">
-              Ensure all prerequisites are met before setting up the secondary server.
-              Click "Check Now" to validate each requirement individually.
+              Ensure all prerequisites are met before setting up the secondary
+              server. Click "Check Now" to validate each requirement
+              individually.
             </p>
           </div>
 
@@ -657,7 +684,8 @@ export default function PreCheck() {
                     🎉 All Prerequisites Passed!
                   </h3>
                   <p className="text-green-700 text-sm">
-                    Your system is ready for secondary server setup. You can now proceed with the next steps.
+                    Your system is ready for secondary server setup. You can now
+                    proceed with the next steps.
                   </p>
                 </div>
                 <div className="flex gap-3">
@@ -674,7 +702,7 @@ export default function PreCheck() {
         </div>
       </div>
 
-            {/* Bottom spacing for fixed elements */}
+      {/* Bottom spacing for fixed elements */}
       <div className="h-16"></div>
 
       {/* Setup Wizard Modal */}
@@ -768,9 +796,7 @@ export default function PreCheck() {
                                 : "bg-gray-100 border-gray-300 text-gray-600"
                           }`}
                         >
-                          <span className="text-sm font-bold">
-                            {index + 1}
-                          </span>
+                          <span className="text-sm font-bold">{index + 1}</span>
                         </div>
                         {index < setupSteps.length - 1 && (
                           <div className="w-0.5 h-16 bg-gray-300 mt-2"></div>
@@ -795,93 +821,96 @@ export default function PreCheck() {
                               </span>
                             )}
                           </div>
-                                                    <p className="text-sm text-gray-600 mb-2">
+                          <p className="text-sm text-gray-600 mb-2">
                             {step.description}
                           </p>
 
                           {/* Special UI for pull-files step */}
-                          {step.id === "pull-files" && step.status === "running" && (
-                            <div className="mt-4">
-                              <div className="text-center mb-4">
-                                <h4 className="text-lg font-semibold text-gray-900 mb-2">
-                                  File Transfer Initiated
-                                </h4>
-                                <p className="text-sm text-gray-600">
-                                  Your configurations are being moved from{" "}
-                                  <span className="font-medium text-blue-600">
-                                    Primary Server
-                                  </span>{" "}
-                                  to{" "}
-                                  <span className="font-medium text-green-600">
-                                    Secondary Server
-                                  </span>
-                                  .
-                                </p>
-                              </div>
-
-                              {/* File Transfer Visualization */}
-                              <div className="flex items-center justify-center gap-8 my-6">
-                                {/* Primary Server */}
-                                <div className="text-center">
-                                  <div className="w-20 h-16 bg-blue-100 border-2 border-blue-300 rounded-lg flex items-center justify-center mb-2 relative">
-                                    <Monitor className="w-8 h-8 text-blue-600" />
-                                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                                  </div>
-                                  <span className="text-xs text-gray-600">
-                                    Primary Server
-                                  </span>
+                          {step.id === "pull-files" &&
+                            step.status === "running" && (
+                              <div className="mt-4">
+                                <div className="text-center mb-4">
+                                  <h4 className="text-lg font-semibold text-gray-900 mb-2">
+                                    File Transfer Initiated
+                                  </h4>
+                                  <p className="text-sm text-gray-600">
+                                    Your configurations are being moved from{" "}
+                                    <span className="font-medium text-blue-600">
+                                      Primary Server
+                                    </span>{" "}
+                                    to{" "}
+                                    <span className="font-medium text-green-600">
+                                      Secondary Server
+                                    </span>
+                                    .
+                                  </p>
                                 </div>
 
-                                {/* Animated Files */}
-                                <div className="flex items-center gap-2">
-                                  {[1, 2, 3, 4, 5].map((i) => (
+                                {/* File Transfer Visualization */}
+                                <div className="flex items-center justify-center gap-8 my-6">
+                                  {/* Primary Server */}
+                                  <div className="text-center">
+                                    <div className="w-20 h-16 bg-blue-100 border-2 border-blue-300 rounded-lg flex items-center justify-center mb-2 relative">
+                                      <Monitor className="w-8 h-8 text-blue-600" />
+                                      <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                                    </div>
+                                    <span className="text-xs text-gray-600">
+                                      Primary Server
+                                    </span>
+                                  </div>
+
+                                  {/* Animated Files */}
+                                  <div className="flex items-center gap-2">
+                                    {[1, 2, 3, 4, 5].map((i) => (
+                                      <div
+                                        key={i}
+                                        className="w-8 h-10 bg-purple-200 border border-purple-300 rounded transform rotate-12 animate-bounce"
+                                        style={{
+                                          animationDelay: `${i * 200}ms`,
+                                          animationDuration: "2s",
+                                        }}
+                                      >
+                                        <FileText className="w-4 h-4 text-purple-600 mt-1 mx-auto" />
+                                      </div>
+                                    ))}
+                                  </div>
+
+                                  {/* Secondary Server */}
+                                  <div className="text-center">
+                                    <div className="w-20 h-16 bg-green-100 border-2 border-green-300 rounded-lg flex items-center justify-center mb-2 relative">
+                                      <Server className="w-8 h-8 text-green-600" />
+                                      <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                                    </div>
+                                    <span className="text-xs text-gray-600">
+                                      Secondary Server
+                                    </span>
+                                  </div>
+                                </div>
+
+                                {/* Progress */}
+                                <div className="text-center mt-4">
+                                  <div className="text-sm text-gray-600 mb-1">
+                                    Transfer Progress
+                                  </div>
+                                  <div className="text-2xl font-bold text-green-600 mb-2">
+                                    {step.progress || 0}%
+                                  </div>
+                                  <div className="w-full bg-gray-200 rounded-full h-3 mb-3">
                                     <div
-                                      key={i}
-                                      className="w-8 h-10 bg-purple-200 border border-purple-300 rounded transform rotate-12 animate-bounce"
+                                      className="bg-green-600 h-3 rounded-full transition-all duration-500 relative overflow-hidden"
                                       style={{
-                                        animationDelay: `${i * 200}ms`,
-                                        animationDuration: "2s",
+                                        width: `${step.progress || 0}%`,
                                       }}
                                     >
-                                      <FileText className="w-4 h-4 text-purple-600 mt-1 mx-auto" />
+                                      <div className="absolute inset-0 bg-white opacity-30 transform -skew-x-12 animate-pulse"></div>
                                     </div>
-                                  ))}
-                                </div>
-
-                                {/* Secondary Server */}
-                                <div className="text-center">
-                                  <div className="w-20 h-16 bg-green-100 border-2 border-green-300 rounded-lg flex items-center justify-center mb-2 relative">
-                                    <Server className="w-8 h-8 text-green-600" />
-                                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                                   </div>
-                                  <span className="text-xs text-gray-600">
-                                    Secondary Server
-                                  </span>
+                                  <button className="text-sm text-gray-500 hover:text-gray-700 px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 transition-colors">
+                                    Minimize Window
+                                  </button>
                                 </div>
                               </div>
-
-                              {/* Progress */}
-                              <div className="text-center mt-4">
-                                <div className="text-sm text-gray-600 mb-1">
-                                  Transfer Progress
-                                </div>
-                                <div className="text-2xl font-bold text-green-600 mb-2">
-                                  {step.progress || 0}%
-                                </div>
-                                <div className="w-full bg-gray-200 rounded-full h-3 mb-3">
-                                  <div
-                                    className="bg-green-600 h-3 rounded-full transition-all duration-500 relative overflow-hidden"
-                                    style={{ width: `${step.progress || 0}%` }}
-                                  >
-                                    <div className="absolute inset-0 bg-white opacity-30 transform -skew-x-12 animate-pulse"></div>
-                                  </div>
-                                </div>
-                                <button className="text-sm text-gray-500 hover:text-gray-700 px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 transition-colors">
-                                  Minimize Window
-                                </button>
-                              </div>
-                            </div>
-                          )}
+                            )}
 
                           {step.details && (
                             <div className="text-sm text-gray-700 bg-white p-2 rounded border mt-2">
