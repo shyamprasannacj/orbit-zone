@@ -1191,7 +1191,54 @@ export default function FailoverConfig() {
             return boxes;
           })()}
         </div>
-        <div className="text-center bg-blue-50 rounded-xl p-6 mt-8 max-w-4xl">
+
+        {/* Connection diagram showing DB and Remote Repository */}
+        <div className="w-full bg-gradient-to-r from-gray-50 to-blue-50 rounded-xl p-6 mt-6 border border-gray-200">
+          <h4 className="text-lg font-semibold text-center text-gray-800 mb-4">Shared Infrastructure Connections</h4>
+          <div className="flex items-center justify-center gap-8">
+            {/* All Servers indication */}
+            <div className="text-center">
+              <div className="text-sm font-medium text-gray-600 mb-2">All {numServers} Servers</div>
+              <div className="flex gap-2">
+                {Array.from({length: numServers}, (_, i) => (
+                  <div key={i} className={`w-6 h-6 rounded ${i === 0 ? 'bg-green-500' : 'bg-yellow-500'} flex items-center justify-center`}>
+                    <Monitor className="w-3 h-3 text-white" />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Connection lines */}
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-0.5 bg-purple-400"></div>
+              <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
+              <div className="w-12 h-0.5 bg-orange-400"></div>
+            </div>
+
+            {/* Database */}
+            <div className="text-center">
+              <div className="w-16 h-16 bg-gradient-to-br from-purple-100 to-purple-200 border-2 border-purple-300 rounded-xl flex items-center justify-center mb-2">
+                <Database className="w-8 h-8 text-purple-600" />
+              </div>
+              <div className="text-xs font-medium text-purple-800">Database</div>
+              <div className="text-xs text-purple-600">MySQL/PostgreSQL</div>
+            </div>
+
+            {/* Remote Repository */}
+            <div className="text-center">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-100 to-orange-200 border-2 border-orange-300 rounded-xl flex items-center justify-center mb-2">
+                <FolderOpen className="w-8 h-8 text-orange-600" />
+              </div>
+              <div className="text-xs font-medium text-orange-800">Remote Repository</div>
+              <div className="text-xs text-orange-600">Patches & Software</div>
+            </div>
+          </div>
+          <p className="text-center text-sm text-gray-600 mt-4">
+            All servers connect to shared database and remote repository for consistent data and updates
+          </p>
+        </div>
+
+        <div className="text-center bg-blue-50 rounded-xl p-6 mt-6 max-w-4xl">
           <div className="flex items-center justify-center gap-2 mb-3">
             <Info className="w-5 h-5 text-blue-600" />
             <span className="font-bold text-blue-800">
