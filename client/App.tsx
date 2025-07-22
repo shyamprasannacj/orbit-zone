@@ -10,6 +10,7 @@ import Index from "./pages/Index";
 import PreCheck from "./pages/PreCheck";
 import FailoverConfig from "./pages/FailoverConfig";
 import ValidateArchitecture from "./pages/ValidateArchitecture";
+import Test from "./pages/Test";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
