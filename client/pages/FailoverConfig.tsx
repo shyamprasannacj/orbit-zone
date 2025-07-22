@@ -248,7 +248,7 @@ export default function FailoverConfig() {
   ];
 
   const renderStepIndicator = () => (
-    <div className="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 px-6 py-8 border-b border-blue-100 shadow-sm">
+    <div className="bg-gradient-to-r from-slate-50 to-blue-50 px-6 py-8 border-b border-blue-100 shadow-sm">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between">
           {steps.map((step, index) => (
@@ -258,7 +258,7 @@ export default function FailoverConfig() {
                   <div
                     className={`w-14 h-14 rounded-full flex items-center justify-center text-sm font-bold shadow-xl transition-all duration-300 ${
                       currentStep === step.id
-                        ? "bg-gradient-to-br from-blue-500 via-purple-500 to-indigo-600 text-white ring-4 ring-blue-200/50 transform scale-110 shadow-blue-300/50"
+                        ? "bg-gradient-to-br from-blue-500 to-blue-600 text-white ring-4 ring-blue-200/50 transform scale-110 shadow-blue-300/50"
                         : currentStep > step.id
                           ? "bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-emerald-300/50"
                           : "bg-white text-gray-400 border-2 border-gray-300 shadow-gray-200/50"
@@ -1023,9 +1023,9 @@ export default function FailoverConfig() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       {/* Header */}
-      <div className="bg-gradient-to-r from-slate-800 via-blue-900 to-indigo-900 text-white px-4 md:px-6 py-6 shadow-xl">
+      <div className="bg-gradient-to-r from-slate-800 to-blue-900 text-white px-4 md:px-6 py-6 shadow-xl">
         <div className="flex items-center gap-4">
           <Link
             to="/"
