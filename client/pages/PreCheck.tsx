@@ -33,6 +33,14 @@ interface CheckResult {
   icon: React.ReactNode;
 }
 
+interface ServerFormData {
+  primaryServerIP: string;
+  secondaryServerIP: string;
+  primaryFQDN: string;
+  secondaryFQDN: string;
+  virtualIP: string;
+}
+
 const CheckItem: React.FC<{
   check: CheckResult;
   onRunCheck: (id: string) => void;
@@ -231,6 +239,20 @@ interface SetupStep {
 
 export default function PreCheck() {
   const [showSetupWizard, setShowSetupWizard] = useState(false);
+  const [numServers, setNumServers] = useState(1);
+  const [subnetConfiguration, setSubnetConfiguration] = useState<
+    "same" | "different"
+  >("same");
+  const [autoSwitchMessage, setAutoSwitchMessage] = useState<string | null>(
+    null,
+  );
+  const [serverFormData, setServerFormData] = useState<ServerFormData>({
+    primaryServerIP: "",
+    secondaryServerIP: "",
+    primaryFQDN: "",
+    secondaryFQDN: "",
+    virtualIP: "",
+  });
   const [setupSteps, setSetupSteps] = useState<SetupStep[]>([
     {
       id: "pull-files",
@@ -295,6 +317,95 @@ export default function PreCheck() {
   ]);
 
   const [isRunningAll, setIsRunningAll] = useState(false);
+
+  // Function to check if two IPs are in the same subnet
+  const areIPsInSameSubnet = (
+    ip1: string,
+    ip2: string,
+    subnetMask: string = "255.255.255.0",
+  ) => {
+    if (!ip1 || !ip2) return false;
+
+    try {
+      const ip1Parts = ip1.split(".").map(Number);
+      const ip2Parts = ip2.split(".").map(Number);
+      const maskParts = subnetMask.split(".").map(Number);
+
+      if (
+        ip1Parts.length !== 4 ||
+        ip2Parts.length !== 4 ||
+        maskParts.length !== 4
+      )
+        return false;
+      if (
+        ip1Parts.some((part) => part < 0 || part > 255) ||
+        ip2Parts.some((part) => part < 0 || part > 255)
+      )
+        return false;
+
+      for (let i = 0; i < 4; i++) {
+        if ((ip1Parts[i] & maskParts[i]) !== (ip2Parts[i] & maskParts[i])) {
+          return false;
+        }
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const detectSubnet = areIPsInSameSubnet(
+    serverFormData.primaryServerIP,
+    serverFormData.secondaryServerIP,
+  );
+  const hasValidIPs =
+    serverFormData.primaryServerIP && serverFormData.secondaryServerIP;
+
+  // Auto-detection and forced switching logic
+  React.useEffect(() => {
+    if (hasValidIPs) {
+      const actuallyInSameSubnet = detectSubnet;
+
+      if (subnetConfiguration === "different" && actuallyInSameSubnet) {
+        setSubnetConfiguration("same");
+        setAutoSwitchMessage(
+          "Auto-switched to 'Same Subnet' - IPs are in the same subnet",
+        );
+        setTimeout(() => setAutoSwitchMessage(null), 5000);
+      } else if (subnetConfiguration === "same" && !actuallyInSameSubnet) {
+        setSubnetConfiguration("different");
+        setAutoSwitchMessage(
+          "Auto-switched to 'Different Subnet' - IPs are in different subnets",
+        );
+        setTimeout(() => setAutoSwitchMessage(null), 5000);
+        setServerFormData((prev) => ({ ...prev, virtualIP: "" }));
+      } else {
+        setAutoSwitchMessage(null);
+      }
+    }
+  }, [
+    serverFormData.primaryServerIP,
+    serverFormData.secondaryServerIP,
+    hasValidIPs,
+  ]);
+
+  const handleSecondaryIPChange = (value: string) => {
+    setServerFormData((prev) => ({ ...prev, secondaryServerIP: value }));
+  };
+
+  const handleSubnetConfigChange = (config: "same" | "different") => {
+    if (serverFormData.primaryServerIP && serverFormData.secondaryServerIP) {
+      return;
+    }
+    setSubnetConfiguration(config);
+    setAutoSwitchMessage(null);
+    if (config === "different") {
+      setServerFormData((prev) => ({ ...prev, virtualIP: "" }));
+    }
+  };
+
+  const isNetworkConfigLocked =
+    serverFormData.primaryServerIP && serverFormData.secondaryServerIP;
 
   const runSingleCheck = async (checkId: string) => {
     setChecks((prev) =>
@@ -664,6 +775,308 @@ export default function PreCheck() {
               individually.
             </p>
           </div>
+
+          {/* Server Selection */}
+          <div className="mb-8">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+              <Server className="w-5 h-5 text-blue-600" />
+              Server Configuration
+            </h3>
+            <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                  <Monitor className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h4 className="text-base font-semibold text-gray-800">
+                    Number of Servers
+                  </h4>
+                  <p className="text-sm text-gray-600">
+                    Select how many servers you plan to configure
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-4 max-w-md">
+                {[1, 2, 3].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => setNumServers(n)}
+                    className={`flex items-center gap-2 p-3 rounded-lg border-2 transition-all duration-200 font-medium text-sm ${
+                      numServers === n
+                        ? "border-blue-500 bg-blue-100 text-blue-800 shadow-md"
+                        : "border-gray-300 bg-white text-gray-700 hover:border-blue-300"
+                    }`}
+                  >
+                    <Monitor
+                      className={`w-4 h-4 ${
+                        numServers === n ? "text-blue-600" : "text-gray-500"
+                      }`}
+                    />
+                    <span>
+                      {n} Server{n > 1 ? "s" : ""}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Network Configuration - Only show when 2 servers selected */}
+          {numServers === 2 && (
+            <div className="mb-8">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <Network className="w-5 h-5 text-blue-600" />
+                Network Configuration
+              </h3>
+              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                {/* Server Information Inputs */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  {/* Primary Server */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800 flex items-center gap-2">
+                      <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                      Primary Server
+                    </h4>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        IP Address
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g., 192.168.1.100"
+                        value={serverFormData.primaryServerIP}
+                        onChange={(e) =>
+                          setServerFormData({
+                            ...serverFormData,
+                            primaryServerIP: e.target.value,
+                          })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        FQDN
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g., primary.company.com"
+                        value={serverFormData.primaryFQDN}
+                        onChange={(e) =>
+                          setServerFormData({
+                            ...serverFormData,
+                            primaryFQDN: e.target.value,
+                          })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Secondary Server */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800 flex items-center gap-2">
+                      <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
+                      Secondary Server
+                    </h4>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        IP Address
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g., 192.168.1.101"
+                        value={serverFormData.secondaryServerIP}
+                        onChange={(e) =>
+                          handleSecondaryIPChange(e.target.value)
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        FQDN
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g., secondary.company.com"
+                        value={serverFormData.secondaryFQDN}
+                        onChange={(e) =>
+                          setServerFormData({
+                            ...serverFormData,
+                            secondaryFQDN: e.target.value,
+                          })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Subnet Configuration */}
+                <div
+                  className={`border rounded-xl p-6 transition-all duration-300 ${
+                    isNetworkConfigLocked
+                      ? "bg-gray-50 border-gray-300"
+                      : "bg-blue-50 border-blue-200"
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <h4
+                      className={`text-base font-semibold flex items-center gap-2 ${
+                        isNetworkConfigLocked
+                          ? "text-gray-500"
+                          : "text-gray-900"
+                      }`}
+                    >
+                      <Network
+                        className={`w-5 h-5 ${
+                          isNetworkConfigLocked
+                            ? "text-gray-400"
+                            : "text-blue-600"
+                        }`}
+                      />
+                      Subnet Configuration
+                    </h4>
+                    {isNetworkConfigLocked && (
+                      <div className="flex items-center gap-2 text-sm text-gray-500">
+                        <AlertTriangle className="w-4 h-4" />
+                        Configuration locked
+                      </div>
+                    )}
+                  </div>
+
+                  {isNetworkConfigLocked && (
+                    <div className="mb-4 p-3 bg-blue-100 border border-blue-300 rounded-lg">
+                      <div className="flex items-center gap-2">
+                        <Info className="w-4 h-4 text-blue-600" />
+                        <span className="text-blue-800 text-sm font-medium">
+                          Network configuration is automatically determined
+                          based on entered IP addresses
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <button
+                      onClick={() => handleSubnetConfigChange("same")}
+                      disabled={isNetworkConfigLocked}
+                      className={`p-4 rounded-lg border-2 transition-all duration-200 text-left ${
+                        isNetworkConfigLocked
+                          ? "border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed"
+                          : subnetConfiguration === "same"
+                            ? "border-blue-500 bg-blue-100 text-blue-800"
+                            : "border-gray-300 bg-white text-gray-700 hover:border-gray-400"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 mb-2">
+                        <div
+                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                            isNetworkConfigLocked
+                              ? "border-gray-400"
+                              : subnetConfiguration === "same"
+                                ? "border-blue-500"
+                                : "border-gray-400"
+                          }`}
+                        >
+                          {subnetConfiguration === "same" && (
+                            <div
+                              className={`w-2 h-2 rounded-full ${
+                                isNetworkConfigLocked
+                                  ? "bg-gray-400"
+                                  : "bg-blue-500"
+                              }`}
+                            />
+                          )}
+                        </div>
+                        <span className="font-medium">Same Subnet</span>
+                      </div>
+                      <p className="text-sm">
+                        Both servers in same network. Requires Virtual IP for
+                        failover.
+                      </p>
+                    </button>
+
+                    <button
+                      onClick={() => handleSubnetConfigChange("different")}
+                      disabled={isNetworkConfigLocked}
+                      className={`p-4 rounded-lg border-2 transition-all duration-200 text-left ${
+                        isNetworkConfigLocked
+                          ? "border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed"
+                          : subnetConfiguration === "different"
+                            ? "border-blue-500 bg-blue-100 text-blue-800"
+                            : "border-gray-300 bg-white text-gray-700 hover:border-gray-400"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 mb-2">
+                        <div
+                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                            isNetworkConfigLocked
+                              ? "border-gray-400"
+                              : subnetConfiguration === "different"
+                                ? "border-blue-500"
+                                : "border-gray-400"
+                          }`}
+                        >
+                          {subnetConfiguration === "different" && (
+                            <div
+                              className={`w-2 h-2 rounded-full ${
+                                isNetworkConfigLocked
+                                  ? "bg-gray-400"
+                                  : "bg-blue-500"
+                              }`}
+                            />
+                          )}
+                        </div>
+                        <span className="font-medium">Different Subnet</span>
+                      </div>
+                      <p className="text-sm">
+                        Servers in separate networks. No Virtual IP needed.
+                      </p>
+                    </button>
+                  </div>
+
+                  {/* Virtual IP field - only show for same subnet */}
+                  {subnetConfiguration === "same" && (
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Virtual IP
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g., 192.168.1.150"
+                        value={serverFormData.virtualIP}
+                        onChange={(e) =>
+                          setServerFormData({
+                            ...serverFormData,
+                            virtualIP: e.target.value,
+                          })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* Auto-switch notification */}
+                {autoSwitchMessage && (
+                  <div className="mt-4 bg-yellow-50 border border-yellow-200 rounded-lg p-4 animate-pulse">
+                    <div className="flex items-center gap-2">
+                      <AlertTriangle className="w-5 h-5 text-yellow-600" />
+                      <span className="text-yellow-800 font-medium">
+                        Auto-Detection
+                      </span>
+                    </div>
+                    <p className="text-yellow-700 text-sm mt-1">
+                      {autoSwitchMessage}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
             {checks.map((check) => (
