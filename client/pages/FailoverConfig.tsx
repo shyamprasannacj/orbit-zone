@@ -641,7 +641,8 @@ export default function FailoverConfig() {
                 Failover Architecture Configuration
               </h3>
               <p className="text-gray-600">
-                Enter IP addresses and FQDNs for each server in your {numServers}-server configuration
+                Enter IP addresses and FQDNs for each server in your{" "}
+                {numServers}-server configuration
               </p>
             </div>
 
@@ -666,7 +667,9 @@ export default function FailoverConfig() {
                           <Monitor className="w-8 h-8 text-white" />
                           <div className="absolute top-1 right-1 w-2 h-2 bg-emerald-300 rounded-full animate-pulse"></div>
                         </div>
-                        <span className="font-bold text-sm text-center mb-3">Primary Server</span>
+                        <span className="font-bold text-sm text-center mb-3">
+                          Primary Server
+                        </span>
                         <div className="w-full space-y-2">
                           <input
                             type="text"
@@ -685,7 +688,10 @@ export default function FailoverConfig() {
                             placeholder="FQDN"
                             value={formData.primaryFQDN}
                             onChange={(e) =>
-                              setFormData({ ...formData, primaryFQDN: e.target.value })
+                              setFormData({
+                                ...formData,
+                                primaryFQDN: e.target.value,
+                              })
                             }
                             className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
                           />
@@ -697,13 +703,17 @@ export default function FailoverConfig() {
                         <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-md mb-3">
                           <Monitor className="w-8 h-8 text-white" />
                         </div>
-                        <span className="font-bold text-sm text-center mb-3">Secondary Server</span>
+                        <span className="font-bold text-sm text-center mb-3">
+                          Secondary Server
+                        </span>
                         <div className="w-full space-y-2">
                           <input
                             type="text"
                             placeholder="IP Address"
                             value={formData.secondaryServerIP}
-                            onChange={(e) => handleSecondaryIPChange(e.target.value)}
+                            onChange={(e) =>
+                              handleSecondaryIPChange(e.target.value)
+                            }
                             className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                           />
                           <input
@@ -758,7 +768,9 @@ export default function FailoverConfig() {
                             <Monitor className="w-8 h-8 text-white" />
                           </div>
                           <span className="font-bold text-sm text-center mb-3">
-                            {numServers === 3 ? "Disaster Recovery Server" : "Disaster Recovery Server 1"}
+                            {numServers === 3
+                              ? "Disaster Recovery Server"
+                              : "Disaster Recovery Server 1"}
                           </span>
                           <div className="w-full space-y-2">
                             <input
@@ -794,7 +806,9 @@ export default function FailoverConfig() {
                             <div className="w-16 h-16 bg-gradient-to-br from-gray-400 to-gray-600 rounded-xl flex items-center justify-center shadow-md mb-3">
                               <Monitor className="w-8 h-8 text-white" />
                             </div>
-                            <span className="font-bold text-sm text-center mb-3">Disaster Recovery Server 2</span>
+                            <span className="font-bold text-sm text-center mb-3">
+                              Disaster Recovery Server 2
+                            </span>
                             <div className="w-full space-y-2">
                               <input
                                 type="text"
@@ -855,17 +869,23 @@ export default function FailoverConfig() {
                   <div className="w-16 h-0.5 bg-purple-400"></div>
                   <div className="w-16 h-0.5 bg-orange-400"></div>
                 </div>
-                <div className="text-xs text-gray-600">Connected to shared resources</div>
+                <div className="text-xs text-gray-600">
+                  Connected to shared resources
+                </div>
 
                 {/* Database and Repository */}
                 <div className="flex gap-8">
                   <div className="w-24 h-16 bg-gradient-to-br from-purple-100 to-purple-200 border border-purple-300 rounded-lg flex flex-col items-center justify-center shadow-sm">
                     <Database className="w-4 h-4 text-purple-600 mb-1" />
-                    <span className="text-xs font-medium text-purple-800">Database</span>
+                    <span className="text-xs font-medium text-purple-800">
+                      Database
+                    </span>
                   </div>
                   <div className="w-24 h-16 bg-gradient-to-br from-orange-100 to-orange-200 border border-orange-300 rounded-lg flex flex-col items-center justify-center shadow-sm">
                     <FolderOpen className="w-4 h-4 text-orange-600 mb-1" />
-                    <span className="text-xs font-medium text-orange-800">Repository</span>
+                    <span className="text-xs font-medium text-orange-800">
+                      Repository
+                    </span>
                   </div>
                 </div>
               </div>
