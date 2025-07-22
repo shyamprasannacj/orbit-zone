@@ -902,28 +902,53 @@ export default function FailoverConfig() {
 
   // Add renderValidateArchitectureStep function
   const renderValidateArchitectureStep = () => (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] w-full">
-      <div className="max-w-3xl w-full bg-white rounded-xl shadow p-8 flex flex-col items-center">
-        <h2 className="text-2xl font-bold mb-4 text-center">Failover Architecture</h2>
+    <div className="min-h-[70vh] bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 flex flex-col items-center justify-center p-8">
+      <div className="max-w-5xl w-full bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl p-12 flex flex-col items-center border border-white/20">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full mb-4 shadow-lg">
+            <Network className="w-8 h-8 text-white" />
+          </div>
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">Failover Architecture</h2>
+          <p className="text-gray-600 text-lg">Configure your server topology for optimal performance</p>
+        </div>
         {/* Server count selection styled like Network Configuration */}
-        <div className="w-full bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8">
-          <h3 className="text-lg font-semibold flex items-center gap-2 mb-4 text-blue-900">
-            <Database className="w-5 h-5 text-blue-600" />
-            Number of Servers
-          </h3>
-          <div className="grid grid-cols-3 gap-4">
+        <div className="w-full bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl p-8 mb-10 shadow-lg">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-md">
+              <Database className="w-5 h-5 text-white" />
+            </div>
+            <h3 className="text-xl font-bold text-gray-800">
+              Number of Servers
+            </h3>
+          </div>
+          <div className="grid grid-cols-3 gap-6 max-w-2xl mx-auto">
             {[2, 3, 4].map(n => (
               <button
                 key={n}
                 type="button"
                 onClick={() => setNumServers(n)}
-                className={`p-4 rounded-lg border-2 transition-all duration-200 text-center font-semibold text-lg ${
+                className={`group relative p-6 rounded-xl border-2 transition-all duration-300 text-center font-bold text-lg overflow-hidden ${
                   numServers === n
-                    ? 'border-blue-500 bg-blue-100 text-blue-800'
-                    : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400'
+                    ? 'border-blue-500 bg-gradient-to-br from-blue-500 to-purple-600 text-white shadow-xl transform scale-105'
+                    : 'border-gray-200 bg-white text-gray-700 hover:border-blue-300 hover:shadow-lg hover:scale-102'
                 }`}
               >
-                {n} Server{n > 1 ? 's' : ''}
+                <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
+                  numServers === n ? '' : 'bg-gradient-to-br from-blue-50 to-purple-50'
+                }`}></div>
+                <div className="relative z-10">
+                  <div className={`text-2xl font-black mb-1 ${
+                    numServers === n ? 'text-white' : 'text-blue-600'
+                  }`}>{n}</div>
+                  <div className={`text-sm font-semibold ${
+                    numServers === n ? 'text-blue-100' : 'text-gray-600'
+                  }`}>Server{n > 1 ? 's' : ''}</div>
+                </div>
+                {numServers === n && (
+                  <div className="absolute top-2 right-2 w-5 h-5 bg-emerald-400 rounded-full flex items-center justify-center">
+                    <CheckCircle className="w-3 h-3 text-white" />
+                  </div>
+                )}
               </button>
             ))}
           </div>
@@ -943,15 +968,26 @@ export default function FailoverConfig() {
             while (idx < numServers) {
               const serversInBox = Math.min(2, numServers - idx);
               boxes.push(
-                <div key={idx} className="w-[180px] h-[220px] bg-gradient-to-br from-blue-50 to-green-50 border-2 border-blue-200 rounded-xl flex flex-col items-center justify-center text-gray-700 mx-2">
-                  {[...Array(serversInBox)].map((_, i) => (
-                    <div key={i} className="flex flex-col items-center mb-4 last:mb-0">
-                      <div className="ants-border p-1 mb-2">
-                        <img src={serverData[idx + i].img} alt={serverData[idx + i].label} className="w-16 h-16 object-contain" />
+                <div key={idx} className="group w-[200px] h-[240px] bg-gradient-to-br from-white via-blue-50 to-indigo-100 border-2 border-blue-200 rounded-2xl flex flex-col items-center justify-center text-gray-700 mx-3 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                  {[...Array(serversInBox)].map((_, i) => {
+                    const serverColors = ['from-emerald-400 to-green-600', 'from-amber-400 to-orange-600', 'from-blue-400 to-indigo-600', 'from-purple-400 to-violet-600'];
+                    return (
+                      <div key={i} className="flex flex-col items-center mb-6 last:mb-0">
+                        <div className={`w-16 h-16 bg-gradient-to-br ${serverColors[idx + i]} rounded-xl flex items-center justify-center shadow-md mb-3 group-hover:scale-110 transition-transform duration-300`}>
+                          <Monitor className="w-8 h-8 text-white" />
+                          <div className={`absolute top-1 right-1 w-2 h-2 rounded-full ${
+                            idx + i === 0 ? 'bg-emerald-300 animate-pulse' : 'bg-gray-300'
+                          }`}></div>
+                        </div>
+                        <span className="font-bold text-sm text-center px-2 leading-tight">{serverData[idx + i].label}</span>
+                        <span className={`text-xs px-2 py-1 rounded-full mt-1 ${
+                          idx + i === 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-600'
+                        }`}>
+                          {idx + i === 0 ? 'Active' : 'Standby'}
+                        </span>
                       </div>
-                      <span className="font-semibold">{serverData[idx + i].label}</span>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               );
               idx += serversInBox;
@@ -959,7 +995,16 @@ export default function FailoverConfig() {
             return boxes;
           })()}
         </div>
-        <p className="text-gray-500 text-center">This diagram illustrates the recommended network and server arrangement for optimal failover performance.</p>
+        <div className="text-center bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 mt-8 max-w-4xl">
+          <div className="flex items-center justify-center gap-2 mb-3">
+            <Info className="w-5 h-5 text-blue-600" />
+            <span className="font-bold text-blue-800">Recommended Architecture</span>
+          </div>
+          <p className="text-gray-700 leading-relaxed">
+            This diagram illustrates the recommended network and server arrangement for optimal failover performance.
+            Your {numServers}-server configuration ensures {numServers === 2 ? 'basic' : numServers === 3 ? 'enhanced' : 'enterprise-grade'} redundancy and high availability.
+          </p>
+        </div>
       </div>
     </div>
   );
