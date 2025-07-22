@@ -221,7 +221,7 @@ export default function Test() {
               <div className="flex flex-col items-center">
                 <div className="relative">
                   {/* Horizontal Connection Line */}
-                  <div className={`w-32 h-1 rounded-full transition-all duration-300 ${
+                  <div className={`w-48 h-2 rounded-full transition-all duration-300 ${
                     connection.connectionStatus === 'connected' ? 'bg-green-500' :
                     connection.connectionStatus === 'checking' ? 'bg-blue-500 animate-pulse' :
                     connection.connectionStatus === 'error' ? 'bg-red-500' :
