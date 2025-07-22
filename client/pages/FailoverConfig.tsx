@@ -248,7 +248,7 @@ export default function FailoverConfig() {
   ];
 
   const renderStepIndicator = () => (
-    <div className="bg-gradient-to-r from-slate-50 to-gray-100 px-6 py-6 border-b border-gray-200">
+    <div className="bg-gradient-to-r from-indigo-50 via-blue-50 to-purple-50 px-6 py-8 border-b border-blue-100 shadow-sm">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between">
           {steps.map((step, index) => (
