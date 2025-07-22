@@ -14,6 +14,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { ConnectionTestRequest, ConnectionTestResponse } from "@shared/api";
 
 interface Connection {
   serverName: string;
