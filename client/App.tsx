@@ -26,6 +26,7 @@ const App = () => (
           <Route path="/troubleshoot" element={<Index />} />
           <Route path="/failover" element={<FailoverConfig />} />
           <Route path="/validate-architecture" element={<ValidateArchitecture />} />
+          <Route path="/test" element={<Test />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
