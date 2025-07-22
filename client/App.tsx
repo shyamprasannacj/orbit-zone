@@ -9,6 +9,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import PreCheck from "./pages/PreCheck";
 import FailoverConfig from "./pages/FailoverConfig";
+import ValidateArchitecture from "./pages/ValidateArchitecture";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
