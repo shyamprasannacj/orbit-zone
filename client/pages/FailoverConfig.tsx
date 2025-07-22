@@ -1058,7 +1058,7 @@ export default function FailoverConfig() {
       {renderStepIndicator()}
 
       {/* Main Content */}
-      <div className="bg-white">{renderCurrentStep()}</div>
+      <div className="bg-transparent">{renderCurrentStep()}</div>
 
       {/* Footer Navigation */}
       <div className="bg-white border-t px-6 py-4">
