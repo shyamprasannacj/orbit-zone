@@ -256,12 +256,12 @@ export default function FailoverConfig() {
               <div className="flex items-center relative">
                 <div className="flex flex-col items-center">
                   <div
-                    className={`w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold shadow-lg transition-all duration-300 ${
+                    className={`w-14 h-14 rounded-full flex items-center justify-center text-sm font-bold shadow-xl transition-all duration-300 ${
                       currentStep === step.id
-                        ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white ring-4 ring-blue-200 transform scale-110"
+                        ? "bg-gradient-to-br from-blue-500 via-purple-500 to-indigo-600 text-white ring-4 ring-blue-200/50 transform scale-110 shadow-blue-300/50"
                         : currentStep > step.id
-                          ? "bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-green-200"
-                          : "bg-white text-gray-400 border-2 border-gray-300"
+                          ? "bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-emerald-300/50"
+                          : "bg-white text-gray-400 border-2 border-gray-300 shadow-gray-200/50"
                     }`}
                   >
                     {currentStep > step.id ? (
