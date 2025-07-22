@@ -641,14 +641,34 @@ export default function FailoverConfig() {
           {/* If you have form/config inputs, place them here in a <div className='flex-1'>...</div> */}
           <div className="flex-1">
             <div className="space-y-6">
-              {/* Subnet Configuration Selector */}
-              <div
-                className={`border rounded-xl p-6 transition-all duration-300 ${
-                  isNetworkConfigLocked
-                    ? "bg-gray-50 border-gray-300"
-                    : "bg-blue-50 border-blue-200"
-                }`}
-              >
+              {/* Server Count Display */}
+              <div className="mb-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <Monitor className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-800">
+                      {numServers} Server Configuration
+                    </h3>
+                    <p className="text-sm text-gray-600">
+                      {numServers === 2 && "Basic failover setup with primary and secondary servers"}
+                      {numServers === 3 && "Enhanced setup with one disaster recovery server"}
+                      {numServers === 4 && "Enterprise-grade setup with two disaster recovery servers"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Subnet Configuration Selector - only show for 2 servers */}
+              {numServers === 2 && (
+                <div
+                  className={`border rounded-xl p-6 transition-all duration-300 ${
+                    isNetworkConfigLocked
+                      ? "bg-gray-50 border-gray-300"
+                      : "bg-blue-50 border-blue-200"
+                  }`}
+                >
                 <div className="flex items-center justify-between mb-4">
                   <h3
                     className={`text-lg font-semibold flex items-center gap-2 ${
@@ -762,10 +782,11 @@ export default function FailoverConfig() {
                     </p>
                   </button>
                 </div>
-              </div>
+                </div>
+              )}
 
-              {/* Auto-switch notification */}
-              {autoSwitchMessage && (
+              {/* Auto-switch notification - only show for 2 servers */}
+              {numServers === 2 && autoSwitchMessage && (
                 <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 animate-pulse">
                   <div className="flex items-center gap-2">
                     <AlertCircle className="w-5 h-5 text-yellow-600" />
@@ -775,6 +796,22 @@ export default function FailoverConfig() {
                   </div>
                   <p className="text-yellow-700 text-sm mt-1">
                     {autoSwitchMessage}
+                  </p>
+                </div>
+              )}
+
+              {/* Info box for 3+ servers */}
+              {numServers >= 3 && (
+                <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                  <div className="flex items-center gap-2">
+                    <Info className="w-5 h-5 text-green-600" />
+                    <span className="text-green-800 font-medium">
+                      Multi-Server Configuration
+                    </span>
+                  </div>
+                  <p className="text-green-700 text-sm mt-1">
+                    {numServers === 3 && "With 3 servers, you'll need 2 virtual IPs for load balancing and failover management."}
+                    {numServers === 4 && "With 4 servers, you'll need 2 virtual IPs for advanced load balancing and disaster recovery."}
                   </p>
                 </div>
               )}
