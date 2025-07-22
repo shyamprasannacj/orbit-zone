@@ -1091,41 +1091,31 @@ export default function FailoverConfig() {
           </p>
         </div>
         {/* Server count selection styled like Network Configuration */}
-        <div className="w-full bg-blue-50 border border-blue-200 rounded-xl p-6 mb-8 shadow">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-              <Database className="w-4 h-4 text-white" />
+        <div className="w-full bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 shadow">
+          <div className="flex items-center gap-2 mb-3">
+            <div className="w-6 h-6 bg-blue-600 rounded-lg flex items-center justify-center">
+              <Database className="w-3 h-3 text-white" />
             </div>
-            <h3 className="text-lg font-semibold text-gray-800">
+            <h3 className="text-base font-semibold text-gray-800">
               Number of Servers
             </h3>
           </div>
-          <div className="grid grid-cols-3 gap-4 max-w-lg mx-auto">
+          <div className="grid grid-cols-3 gap-3 max-w-md mx-auto">
             {[2, 3, 4].map((n) => (
               <button
                 key={n}
                 type="button"
                 onClick={() => setNumServers(n)}
-                className={`group relative p-4 rounded-lg border-2 transition-all duration-200 text-center font-semibold text-base ${
+                className={`flex items-center gap-2 p-2 rounded-lg border-2 transition-all duration-200 font-medium text-sm ${
                   numServers === n
                     ? "border-blue-500 bg-blue-100 text-blue-800 shadow-md"
                     : "border-gray-300 bg-white text-gray-700 hover:border-blue-300"
                 }`}
               >
-                <div
-                  className={`text-lg font-bold mb-1 ${
-                    numServers === n ? "text-blue-800" : "text-blue-600"
-                  }`}
-                >
-                  {n}
-                </div>
-                <div
-                  className={`text-sm font-medium ${
-                    numServers === n ? "text-blue-700" : "text-gray-600"
-                  }`}
-                >
-                  Server{n > 1 ? "s" : ""}
-                </div>
+                <Monitor className={`w-4 h-4 ${
+                  numServers === n ? "text-blue-600" : "text-gray-500"
+                }`} />
+                <span>{n} Server{n > 1 ? "s" : ""}</span>
               </button>
             ))}
           </div>
