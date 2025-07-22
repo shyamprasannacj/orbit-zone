@@ -891,6 +891,166 @@ export default function FailoverConfig() {
               </div>
             </div>
           </div>
+
+          {/* Network Configuration - Right side for 2 servers */}
+          {numServers === 2 && (
+            <div className="w-96 space-y-6">
+              {/* Server Count Display */}
+              <div className="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <Monitor className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-800">
+                      {numServers} Server Configuration
+                    </h3>
+                    <p className="text-sm text-gray-600">
+                      Basic failover setup with primary and secondary servers
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Subnet Configuration Selector */}
+              <div
+                className={`border rounded-xl p-6 transition-all duration-300 ${
+                  isNetworkConfigLocked
+                    ? "bg-gray-50 border-gray-300"
+                    : "bg-blue-50 border-blue-200"
+                }`}
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <h3
+                    className={`text-lg font-semibold flex items-center gap-2 ${
+                      isNetworkConfigLocked
+                        ? "text-gray-500"
+                        : "text-gray-900"
+                    }`}
+                  >
+                    <Network
+                      className={`w-5 h-5 ${
+                        isNetworkConfigLocked
+                          ? "text-gray-400"
+                          : "text-blue-600"
+                      }`}
+                    />
+                    Network Configuration
+                  </h3>
+                  {isNetworkConfigLocked && (
+                    <div className="flex items-center gap-2 text-sm text-gray-500">
+                      <AlertCircle className="w-4 h-4" />
+                      Locked
+                    </div>
+                  )}
+                </div>
+
+                {isNetworkConfigLocked && (
+                  <div className="mb-4 p-3 bg-blue-100 border border-blue-300 rounded-lg">
+                    <div className="flex items-center gap-2">
+                      <Info className="w-4 h-4 text-blue-600" />
+                      <span className="text-blue-800 text-sm font-medium">
+                        Auto-determined based on IP addresses
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                <div className="space-y-3">
+                  <button
+                    onClick={() => handleSubnetConfigChange("same")}
+                    disabled={isNetworkConfigLocked}
+                    className={`w-full p-4 rounded-lg border-2 transition-all duration-200 text-left ${
+                      isNetworkConfigLocked
+                        ? "border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed"
+                        : subnetConfiguration === "same"
+                          ? "border-blue-500 bg-blue-100 text-blue-800"
+                          : "border-gray-300 bg-white text-gray-700 hover:border-gray-400"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 mb-2">
+                      <div
+                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                          isNetworkConfigLocked
+                            ? "border-gray-400"
+                            : subnetConfiguration === "same"
+                              ? "border-blue-500"
+                              : "border-gray-400"
+                        }`}
+                      >
+                        {subnetConfiguration === "same" && (
+                          <div
+                            className={`w-2 h-2 rounded-full ${
+                              isNetworkConfigLocked
+                                ? "bg-gray-400"
+                                : "bg-blue-500"
+                            }`}
+                          />
+                        )}
+                      </div>
+                      <span className="font-medium">Same Subnet</span>
+                    </div>
+                    <p className="text-sm">
+                      Both servers in same network. Requires Virtual IP.
+                    </p>
+                  </button>
+
+                  <button
+                    onClick={() => handleSubnetConfigChange("different")}
+                    disabled={isNetworkConfigLocked}
+                    className={`w-full p-4 rounded-lg border-2 transition-all duration-200 text-left ${
+                      isNetworkConfigLocked
+                        ? "border-gray-300 bg-gray-100 text-gray-500 cursor-not-allowed"
+                        : subnetConfiguration === "different"
+                          ? "border-blue-500 bg-blue-100 text-blue-800"
+                          : "border-gray-300 bg-white text-gray-700 hover:border-gray-400"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 mb-2">
+                      <div
+                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                          isNetworkConfigLocked
+                            ? "border-gray-400"
+                            : subnetConfiguration === "different"
+                              ? "border-blue-500"
+                              : "border-gray-400"
+                        }`}
+                      >
+                        {subnetConfiguration === "different" && (
+                          <div
+                            className={`w-2 h-2 rounded-full ${
+                              isNetworkConfigLocked
+                                ? "bg-gray-400"
+                                : "bg-blue-500"
+                            }`}
+                          />
+                        )}
+                      </div>
+                      <span className="font-medium">Different Subnet</span>
+                    </div>
+                    <p className="text-sm">
+                      Servers in separate networks. No Virtual IP needed.
+                    </p>
+                  </button>
+                </div>
+              </div>
+
+              {/* Auto-switch notification - compact version for sidebar */}
+              {autoSwitchMessage && (
+                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 animate-pulse">
+                  <div className="flex items-center gap-2 mb-1">
+                    <AlertCircle className="w-4 h-4 text-yellow-600" />
+                    <span className="text-yellow-800 font-medium text-sm">
+                      Auto-Detection
+                    </span>
+                  </div>
+                  <p className="text-yellow-700 text-xs">
+                    {autoSwitchMessage}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="flex justify-center gap-8 items-start w-full">
