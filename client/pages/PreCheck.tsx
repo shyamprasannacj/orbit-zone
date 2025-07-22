@@ -240,8 +240,12 @@ interface SetupStep {
 export default function PreCheck() {
   const [showSetupWizard, setShowSetupWizard] = useState(false);
   const [numServers, setNumServers] = useState(1);
-  const [subnetConfiguration, setSubnetConfiguration] = useState<"same" | "different">("same");
-  const [autoSwitchMessage, setAutoSwitchMessage] = useState<string | null>(null);
+  const [subnetConfiguration, setSubnetConfiguration] = useState<
+    "same" | "different"
+  >("same");
+  const [autoSwitchMessage, setAutoSwitchMessage] = useState<string | null>(
+    null,
+  );
   const [serverFormData, setServerFormData] = useState<ServerFormData>({
     primaryServerIP: "",
     secondaryServerIP: "",
@@ -354,7 +358,8 @@ export default function PreCheck() {
     serverFormData.primaryServerIP,
     serverFormData.secondaryServerIP,
   );
-  const hasValidIPs = serverFormData.primaryServerIP && serverFormData.secondaryServerIP;
+  const hasValidIPs =
+    serverFormData.primaryServerIP && serverFormData.secondaryServerIP;
 
   // Auto-detection and forced switching logic
   React.useEffect(() => {
@@ -378,10 +383,14 @@ export default function PreCheck() {
         setAutoSwitchMessage(null);
       }
     }
-  }, [serverFormData.primaryServerIP, serverFormData.secondaryServerIP, hasValidIPs]);
+  }, [
+    serverFormData.primaryServerIP,
+    serverFormData.secondaryServerIP,
+    hasValidIPs,
+  ]);
 
   const handleSecondaryIPChange = (value: string) => {
-    setServerFormData(prev => ({ ...prev, secondaryServerIP: value }));
+    setServerFormData((prev) => ({ ...prev, secondaryServerIP: value }));
   };
 
   const handleSubnetConfigChange = (config: "same" | "different") => {
@@ -395,7 +404,8 @@ export default function PreCheck() {
     }
   };
 
-  const isNetworkConfigLocked = serverFormData.primaryServerIP && serverFormData.secondaryServerIP;
+  const isNetworkConfigLocked =
+    serverFormData.primaryServerIP && serverFormData.secondaryServerIP;
 
   const runSingleCheck = async (checkId: string) => {
     setChecks((prev) =>
@@ -878,7 +888,9 @@ export default function PreCheck() {
                         type="text"
                         placeholder="e.g., 192.168.1.101"
                         value={serverFormData.secondaryServerIP}
-                        onChange={(e) => handleSecondaryIPChange(e.target.value)}
+                        onChange={(e) =>
+                          handleSecondaryIPChange(e.target.value)
+                        }
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                       />
                     </div>
@@ -940,7 +952,8 @@ export default function PreCheck() {
                       <div className="flex items-center gap-2">
                         <Info className="w-4 h-4 text-blue-600" />
                         <span className="text-blue-800 text-sm font-medium">
-                          Network configuration is automatically determined based on entered IP addresses
+                          Network configuration is automatically determined
+                          based on entered IP addresses
                         </span>
                       </div>
                     </div>
@@ -981,7 +994,8 @@ export default function PreCheck() {
                         <span className="font-medium">Same Subnet</span>
                       </div>
                       <p className="text-sm">
-                        Both servers in same network. Requires Virtual IP for failover.
+                        Both servers in same network. Requires Virtual IP for
+                        failover.
                       </p>
                     </button>
 

@@ -634,8 +634,12 @@ export default function FailoverConfig() {
         </div>
 
         {/* Architecture Diagram with Integrated Inputs */}
-        <div className={`mb-8 ${numServers === 2 ? 'flex gap-8 items-start' : ''}`}>
-          <div className={`bg-gradient-to-br from-slate-50 to-blue-50 rounded-2xl p-8 border border-blue-200 ${numServers === 2 ? 'flex-1' : ''}`}>
+        <div
+          className={`mb-8 ${numServers === 2 ? "flex gap-8 items-start" : ""}`}
+        >
+          <div
+            className={`bg-gradient-to-br from-slate-50 to-blue-50 rounded-2xl p-8 border border-blue-200 ${numServers === 2 ? "flex-1" : ""}`}
+          >
             <div className="text-center mb-6">
               <h3 className="text-xl font-semibold text-gray-800 mb-2">
                 Failover Architecture Configuration
@@ -923,9 +927,7 @@ export default function FailoverConfig() {
                 <div className="flex items-center justify-between mb-4">
                   <h3
                     className={`text-lg font-semibold flex items-center gap-2 ${
-                      isNetworkConfigLocked
-                        ? "text-gray-500"
-                        : "text-gray-900"
+                      isNetworkConfigLocked ? "text-gray-500" : "text-gray-900"
                     }`}
                   >
                     <Network
@@ -1044,9 +1046,7 @@ export default function FailoverConfig() {
                       Auto-Detection
                     </span>
                   </div>
-                  <p className="text-yellow-700 text-xs">
-                    {autoSwitchMessage}
-                  </p>
+                  <p className="text-yellow-700 text-xs">{autoSwitchMessage}</p>
                 </div>
               )}
             </div>
@@ -1077,8 +1077,6 @@ export default function FailoverConfig() {
                   </div>
                 </div>
               )}
-
-
 
               {/* Info box for 3+ servers */}
               {numServers >= 3 && (
