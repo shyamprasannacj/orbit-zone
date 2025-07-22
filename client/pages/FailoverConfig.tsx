@@ -1033,7 +1033,7 @@ export default function FailoverConfig() {
   };
 
   return (
-    <div className="min-h-screen bg-tool-bg">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
       {/* Header */}
       <div className="bg-tool-header text-white px-4 md:px-6 py-4">
         <div className="flex items-center gap-4">
