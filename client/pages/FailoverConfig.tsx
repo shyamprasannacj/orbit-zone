@@ -1056,27 +1056,27 @@ export default function FailoverConfig() {
         <div className="flex justify-center gap-8 items-start w-full">
           <div className="flex-1">
             <div className="space-y-6">
-              {/* Server Count Display */}
-              <div className="mb-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                    <Monitor className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-800">
-                      {numServers} Server Configuration
-                    </h3>
-                    <p className="text-sm text-gray-600">
-                      {numServers === 2 &&
-                        "Basic failover setup with primary and secondary servers"}
-                      {numServers === 3 &&
-                        "Enhanced setup with one disaster recovery server"}
-                      {numServers === 4 &&
-                        "Enterprise-grade setup with two disaster recovery servers"}
-                    </p>
+              {/* Server Count Display - only show for 3+ servers */}
+              {numServers >= 3 && (
+                <div className="mb-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                      <Monitor className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-800">
+                        {numServers} Server Configuration
+                      </h3>
+                      <p className="text-sm text-gray-600">
+                        {numServers === 3 &&
+                          "Enhanced setup with one disaster recovery server"}
+                        {numServers === 4 &&
+                          "Enterprise-grade setup with two disaster recovery servers"}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
               {/* Subnet Configuration Selector - only show for 2 servers */}
               {numServers === 2 && (
