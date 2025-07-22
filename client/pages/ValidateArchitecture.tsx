@@ -238,11 +238,27 @@ export default function ValidateArchitecture() {
       connectionStatus: "disconnected",
     },
     {
-      id: "server2", 
+      id: "server2",
       serverName: "Secondary Application Server",
       serverIP: "192.168.1.101",
-      databaseName: "Secondary MySQL Database", 
+      databaseName: "Secondary MySQL Database",
       databaseIP: "192.168.1.151",
+      connectionStatus: "disconnected",
+    },
+    {
+      id: "server3",
+      serverName: "Load Balancer Server",
+      serverIP: "192.168.1.102",
+      databaseName: "Configuration Database",
+      databaseIP: "192.168.1.152",
+      connectionStatus: "disconnected",
+    },
+    {
+      id: "server4",
+      serverName: "Monitoring Server",
+      serverIP: "192.168.1.103",
+      databaseName: "Metrics Database",
+      databaseIP: "192.168.1.153",
       connectionStatus: "disconnected",
     },
   ]);
@@ -393,8 +409,8 @@ export default function ValidateArchitecture() {
                 </p>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-4 max-w-md">
-              {[1, 2, 3].map((n) => (
+            <div className="grid grid-cols-4 gap-4 max-w-lg">
+              {[1, 2, 3, 4].map((n) => (
                 <button
                   key={n}
                   type="button"
@@ -419,11 +435,174 @@ export default function ValidateArchitecture() {
           </div>
         </div>
 
-        {/* Server-Database Connections */}
+        {/* Central Connection Hub */}
+        <div className="mb-8">
+          <h3 className="text-lg font-semibold text-gray-900 mb-6 flex items-center gap-2">
+            <Network className="w-5 h-5 text-blue-600" />
+            Architecture Connection Hub
+          </h3>
+          <div className="bg-white border border-gray-200 rounded-xl p-8">
+            <div className="relative">
+              {/* Central Connection Box */}
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+                <div className="w-32 h-32 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex flex-col items-center justify-center text-white shadow-xl border-4 border-white">
+                  <Network className="w-8 h-8 mb-2" />
+                  <span className="text-sm font-bold text-center">Central Hub</span>
+                  <span className="text-xs opacity-90">Network Core</span>
+                </div>
+              </div>
+
+              {/* Server Connections in Circle */}
+              <div className="relative w-full h-96">
+                {connections.slice(0, numServers).map((connection, index) => {
+                  const angle = (index * 360) / numServers;
+                  const radius = 140;
+                  const x = Math.cos((angle - 90) * Math.PI / 180) * radius;
+                  const y = Math.sin((angle - 90) * Math.PI / 180) * radius;
+
+                  return (
+                    <div key={connection.id}>
+                      {/* Connection Line */}
+                      <svg className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none">
+                        <line
+                          x1="0"
+                          y1="0"
+                          x2={x}
+                          y2={y}
+                          stroke={connection.connectionStatus === 'connected' ? '#10b981' :
+                                 connection.connectionStatus === 'checking' ? '#3b82f6' :
+                                 connection.connectionStatus === 'error' ? '#ef4444' : '#9ca3af'}
+                          strokeWidth="3"
+                          strokeDasharray={connection.connectionStatus === 'checking' ? '8,4' : 'none'}
+                          className={connection.connectionStatus === 'checking' ? 'animate-pulse' : ''}
+                        />
+                        {/* Data flow animation */}
+                        {connection.connectionStatus === 'connected' && (
+                          <circle
+                            r="3"
+                            fill="#10b981"
+                            opacity="0.8"
+                          >
+                            <animateMotion
+                              dur="2s"
+                              repeatCount="indefinite"
+                              path={`M 0,0 L ${x},${y}`}
+                            />
+                          </circle>
+                        )}
+                      </svg>
+
+                      {/* Server Node */}
+                      <div
+                        className="absolute transform -translate-x-1/2 -translate-y-1/2"
+                        style={{
+                          top: `calc(50% + ${y}px)`,
+                          left: `calc(50% + ${x}px)`,
+                        }}
+                      >
+                        <div className={`w-24 h-24 rounded-xl flex flex-col items-center justify-center border-2 transition-all duration-300 ${
+                          connection.connectionStatus === 'connected' ? 'bg-green-100 border-green-500' :
+                          connection.connectionStatus === 'checking' ? 'bg-blue-100 border-blue-500' :
+                          connection.connectionStatus === 'error' ? 'bg-red-100 border-red-500' :
+                          'bg-gray-100 border-gray-300'
+                        }`}>
+                          <Server className={`w-6 h-6 mb-1 ${
+                            connection.connectionStatus === 'connected' ? 'text-green-600' :
+                            connection.connectionStatus === 'checking' ? 'text-blue-600' :
+                            connection.connectionStatus === 'error' ? 'text-red-600' :
+                            'text-gray-600'
+                          }`} />
+                          <StatusIcon status={connection.connectionStatus} className="w-4 h-4" />
+                        </div>
+
+                        {/* Server Info */}
+                        <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 text-center min-w-max">
+                          <div className="bg-white border border-gray-200 rounded-lg p-2 shadow-sm">
+                            <div className="text-xs font-medium text-gray-900 mb-1">
+                              {connection.serverName.split(' ')[0]}
+                            </div>
+                            <div className="text-xs text-gray-600">
+                              {connection.serverIP}
+                            </div>
+                            {connection.responseTime && (
+                              <div className="text-xs text-green-600 font-medium">
+                                {connection.responseTime}ms
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Database Connection */}
+                        <div
+                          className="absolute"
+                          style={{
+                            top: index < 2 ? '-60px' : '60px',
+                            left: '50%',
+                            transform: 'translateX(-50%)',
+                          }}
+                        >
+                          <div className="flex flex-col items-center">
+                            {/* Database Connection Line */}
+                            <div className={`w-0.5 h-8 ${
+                              connection.connectionStatus === 'connected' ? 'bg-green-500' :
+                              connection.connectionStatus === 'checking' ? 'bg-blue-500' :
+                              connection.connectionStatus === 'error' ? 'bg-red-500' :
+                              'bg-gray-300'
+                            }`}></div>
+
+                            {/* Database Node */}
+                            <div className={`w-16 h-16 rounded-lg flex items-center justify-center border-2 ${
+                              connection.connectionStatus === 'connected' ? 'bg-green-50 border-green-400' :
+                              connection.connectionStatus === 'checking' ? 'bg-blue-50 border-blue-400' :
+                              connection.connectionStatus === 'error' ? 'bg-red-50 border-red-400' :
+                              'bg-gray-50 border-gray-300'
+                            }`}>
+                              <Database className={`w-5 h-5 ${
+                                connection.connectionStatus === 'connected' ? 'text-green-600' :
+                                connection.connectionStatus === 'checking' ? 'text-blue-600' :
+                                connection.connectionStatus === 'error' ? 'text-red-600' :
+                                'text-gray-600'
+                              }`} />
+                            </div>
+
+                            {/* Database Info */}
+                            <div className="text-center mt-1">
+                              <div className="text-xs font-medium text-gray-700">
+                                DB {index + 1}
+                              </div>
+                              <div className="text-xs text-gray-500">
+                                {connection.databaseIP}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Test Button */}
+                        <button
+                          onClick={() => testConnection(connection.id)}
+                          disabled={connection.connectionStatus === 'checking'}
+                          className={`absolute top-full mt-20 left-1/2 transform -translate-x-1/2 px-3 py-1 rounded text-xs font-medium transition-all ${
+                            connection.connectionStatus === 'checking'
+                              ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                              : 'bg-blue-600 text-white hover:bg-blue-700'
+                          }`}
+                        >
+                          {connection.connectionStatus === 'checking' ? 'Testing...' : 'Test'}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Individual Server Details */}
         <div className="mb-8">
           <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-            <Network className="w-5 h-5 text-blue-600" />
-            Server-Database Connections
+            <Server className="w-5 h-5 text-blue-600" />
+            Server Details
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {connections.slice(0, numServers).map((connection) => (
