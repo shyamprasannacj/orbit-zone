@@ -1194,7 +1194,7 @@ export default function FailoverConfig() {
 
         {/* Connection diagram showing DB and Remote Repository */}
         <div className="w-full bg-gradient-to-r from-gray-50 to-blue-50 rounded-xl p-6 mt-6 border border-gray-200">
-          <h4 className="text-lg font-semibold text-center text-gray-800 mb-4">Shared Infrastructure Connections</h4>
+          <h4 className="text-lg font-semibold text-center text-gray-800 mb-4">Direct Infrastructure Connections</h4>
           <div className="flex items-center justify-center gap-8">
             {/* All Servers indication */}
             <div className="text-center">
