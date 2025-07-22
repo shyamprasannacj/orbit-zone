@@ -1091,16 +1091,16 @@ export default function FailoverConfig() {
           </p>
         </div>
         {/* Server count selection styled like Network Configuration */}
-        <div className="w-full bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 shadow">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-6 h-6 bg-blue-600 rounded-lg flex items-center justify-center">
+        <div className="w-full bg-blue-50 border border-blue-200 rounded-xl p-3 mb-4 shadow">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-5 h-5 bg-blue-600 rounded-lg flex items-center justify-center">
               <Database className="w-3 h-3 text-white" />
             </div>
-            <h3 className="text-base font-semibold text-gray-800">
+            <h3 className="text-sm font-semibold text-gray-800">
               Number of Servers
             </h3>
           </div>
-          <div className="grid grid-cols-3 gap-3 max-w-md mx-auto">
+          <div className="grid grid-cols-3 gap-2 max-w-sm mx-auto">
             {[2, 3, 4].map((n) => (
               <button
                 key={n}
