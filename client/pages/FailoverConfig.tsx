@@ -1192,7 +1192,38 @@ export default function FailoverConfig() {
           })()}
         </div>
 
+        {/* Database and Repository components with connections */}
+        <div className="w-full flex flex-col items-center gap-6 mb-6">
+          {/* Connection indicators */}
+          <div className="flex flex-col items-center gap-2">
+            <div className="text-sm font-medium text-gray-600 mb-2">All servers connect to:</div>
+            <div className="flex gap-4">
+              <div className="w-16 h-0.5 bg-purple-400"></div>
+              <div className="w-16 h-0.5 bg-orange-400"></div>
+            </div>
+          </div>
 
+          {/* Database and Repository */}
+          <div className="flex gap-16 justify-center">
+            {/* Database */}
+            <div className="w-[140px] h-[100px] bg-gradient-to-br from-purple-100 to-purple-200 border-2 border-purple-300 rounded-xl flex flex-col items-center justify-center shadow-lg">
+              <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center mb-2">
+                <Database className="w-5 h-5 text-white" />
+              </div>
+              <span className="font-bold text-sm text-purple-800">Database</span>
+              <span className="text-xs text-purple-600">MySQL/PostgreSQL</span>
+            </div>
+
+            {/* Remote Repository */}
+            <div className="w-[140px] h-[100px] bg-gradient-to-br from-orange-100 to-orange-200 border-2 border-orange-300 rounded-xl flex flex-col items-center justify-center shadow-lg">
+              <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center mb-2">
+                <FolderOpen className="w-5 h-5 text-white" />
+              </div>
+              <span className="font-bold text-sm text-orange-800">Remote Repository</span>
+              <span className="text-xs text-orange-600">Patches & Software</span>
+            </div>
+          </div>
+        </div>
 
         <div className="text-center bg-blue-50 rounded-xl p-6 mt-6 max-w-4xl">
           <div className="flex items-center justify-center gap-2 mb-3">
