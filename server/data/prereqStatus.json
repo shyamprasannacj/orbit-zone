@@ -1,0 +1,7 @@
+{
+  "failoverLicense": true,
+  "remoteDb": true,
+  "mailServer": true,
+  "remoteRepositories": true,
+  "staticIp": true
+} 
