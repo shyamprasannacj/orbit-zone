@@ -1208,11 +1208,15 @@ export default function FailoverConfig() {
               </div>
             </div>
 
-            {/* Connection lines */}
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-0.5 bg-purple-400"></div>
-              <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
-              <div className="w-12 h-0.5 bg-orange-400"></div>
+            {/* Connection lines from each server */}
+            <div className="flex flex-col items-center gap-2">
+              {Array.from({length: numServers}, (_, i) => (
+                <div key={i} className="flex items-center gap-4">
+                  <div className="w-8 h-0.5 bg-purple-400"></div>
+                  <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+                  <div className="w-8 h-0.5 bg-orange-400"></div>
+                </div>
+              ))}
             </div>
 
             {/* Database */}
