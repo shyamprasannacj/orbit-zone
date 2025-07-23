@@ -653,106 +653,204 @@ export default function FailoverConfig() {
             {/* Dynamic diagram layout */}
             <div className="flex flex-col items-center gap-8">
               {/* Server Groups */}
-              <div className="flex justify-center gap-12">
-                {/* Server Group 1 - Primary & Secondary */}
-                <div className="relative">
-                  {/* Virtual IP 1 Group Box */}
-                  <div className="absolute -inset-4 border-2 border-dashed border-purple-300 rounded-xl bg-purple-50/30">
-                    <div className="absolute -top-3 left-4 bg-purple-100 px-3 py-1 rounded-full text-xs font-semibold text-purple-700">
-                      Virtual IP 1 Group
-                    </div>
-                  </div>
-
-                  <div className="bg-white rounded-2xl border-2 border-blue-200 p-6 shadow-lg min-w-[320px]">
-                    <div className="space-y-6">
-                      {/* Primary Server */}
-                      <div className="flex flex-col items-center">
-                        <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-md mb-3">
-                          <Monitor className="w-8 h-8 text-white" />
-                          <div className="absolute top-1 right-1 w-2 h-2 bg-emerald-300 rounded-full animate-pulse"></div>
-                        </div>
-                        <span className="font-bold text-sm text-center mb-3">
-                          Primary Server
-                        </span>
-                        <div className="w-full space-y-2">
-                          <input
-                            type="text"
-                            placeholder="IP Address"
-                            value={formData.primaryServerIP}
-                            onChange={(e) =>
-                              setFormData({
-                                ...formData,
-                                primaryServerIP: e.target.value,
-                              })
-                            }
-                            className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                          />
-                          <input
-                            type="text"
-                            placeholder="FQDN"
-                            value={formData.primaryFQDN}
-                            onChange={(e) =>
-                              setFormData({
-                                ...formData,
-                                primaryFQDN: e.target.value,
-                              })
-                            }
-                            className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                          />
+              <div
+                className={`flex justify-center ${subnetConfiguration === "different" ? "flex-col gap-8" : "gap-12"}`}
+              >
+                {subnetConfiguration === "different" ? (
+                  <>
+                    {/* Group 1 - Primary Server Only */}
+                    <div className="relative w-full max-w-md">
+                      <div className="absolute -inset-4 border-2 border-dashed border-green-300 rounded-xl bg-green-50/30">
+                        <div className="absolute -top-3 left-4 bg-green-100 px-3 py-1 rounded-full text-xs font-semibold text-green-700">
+                          Primary Group
                         </div>
                       </div>
 
-                      {/* Secondary Server */}
-                      <div className="flex flex-col items-center">
-                        <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-md mb-3">
-                          <Monitor className="w-8 h-8 text-white" />
-                        </div>
-                        <span className="font-bold text-sm text-center mb-3">
-                          Secondary Server
-                        </span>
-                        <div className="w-full space-y-2">
-                          <input
-                            type="text"
-                            placeholder="IP Address"
-                            value={formData.secondaryServerIP}
-                            onChange={(e) =>
-                              handleSecondaryIPChange(e.target.value)
-                            }
-                            className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                          />
-                          <input
-                            type="text"
-                            placeholder="FQDN"
-                            value={formData.secondaryFQDN}
-                            onChange={(e) =>
-                              setFormData({
-                                ...formData,
-                                secondaryFQDN: e.target.value,
-                              })
-                            }
-                            className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                          />
+                      <div className="bg-white rounded-2xl border-2 border-green-200 p-6 shadow-lg">
+                        <div className="flex flex-col items-center">
+                          <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-md mb-3 relative">
+                            <Monitor className="w-8 h-8 text-white" />
+                            <div className="absolute top-1 right-1 w-2 h-2 bg-emerald-300 rounded-full animate-pulse"></div>
+                          </div>
+                          <span className="font-bold text-sm text-center mb-3">
+                            Primary Server
+                          </span>
+                          <div className="w-full space-y-2">
+                            <input
+                              type="text"
+                              placeholder="IP Address"
+                              value={formData.primaryServerIP}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  primaryServerIP: e.target.value,
+                                })
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            />
+                            <input
+                              type="text"
+                              placeholder="FQDN"
+                              value={formData.primaryFQDN}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  primaryFQDN: e.target.value,
+                                })
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            />
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Virtual IP 1 Input */}
-                  {numServers >= 2 && (
-                    <div className="mt-4 bg-purple-100 border border-purple-300 rounded-lg p-3">
-                      <label className="block text-xs font-medium text-purple-800 mb-1">
-                        Virtual IP 1
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g., 192.168.1.150"
-                        value={formData.virtualIP}
-                        onChange={(e) => handleVirtualIPChange(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-purple-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                      />
+                    {/* Group 2 - Secondary Server Only */}
+                    <div className="relative w-full max-w-md">
+                      <div className="absolute -inset-4 border-2 border-dashed border-orange-300 rounded-xl bg-orange-50/30">
+                        <div className="absolute -top-3 left-4 bg-orange-100 px-3 py-1 rounded-full text-xs font-semibold text-orange-700">
+                          Secondary Group
+                        </div>
+                      </div>
+
+                      <div className="bg-white rounded-2xl border-2 border-orange-200 p-6 shadow-lg">
+                        <div className="flex flex-col items-center">
+                          <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-md mb-3">
+                            <Monitor className="w-8 h-8 text-white" />
+                          </div>
+                          <span className="font-bold text-sm text-center mb-3">
+                            Secondary Server
+                          </span>
+                          <div className="w-full space-y-2">
+                            <input
+                              type="text"
+                              placeholder="IP Address"
+                              value={formData.secondaryServerIP}
+                              onChange={(e) =>
+                                handleSecondaryIPChange(e.target.value)
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            />
+                            <input
+                              type="text"
+                              placeholder="FQDN"
+                              value={formData.secondaryFQDN}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  secondaryFQDN: e.target.value,
+                                })
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            />
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  )}
-                </div>
+                  </>
+                ) : (
+                  /* Same Subnet - Single Group */
+                  <div className="relative">
+                    {/* Virtual IP 1 Group Box */}
+                    <div className="absolute -inset-4 border-2 border-dashed border-purple-300 rounded-xl bg-purple-50/30">
+                      <div className="absolute -top-3 left-4 bg-purple-100 px-3 py-1 rounded-full text-xs font-semibold text-purple-700">
+                        Virtual IP 1 Group
+                      </div>
+                    </div>
+
+                    <div className="bg-white rounded-2xl border-2 border-blue-200 p-6 shadow-lg min-w-[320px]">
+                      <div className="space-y-6">
+                        {/* Primary Server */}
+                        <div className="flex flex-col items-center">
+                          <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-md mb-3">
+                            <Monitor className="w-8 h-8 text-white" />
+                            <div className="absolute top-1 right-1 w-2 h-2 bg-emerald-300 rounded-full animate-pulse"></div>
+                          </div>
+                          <span className="font-bold text-sm text-center mb-3">
+                            Primary Server
+                          </span>
+                          <div className="w-full space-y-2">
+                            <input
+                              type="text"
+                              placeholder="IP Address"
+                              value={formData.primaryServerIP}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  primaryServerIP: e.target.value,
+                                })
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            />
+                            <input
+                              type="text"
+                              placeholder="FQDN"
+                              value={formData.primaryFQDN}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  primaryFQDN: e.target.value,
+                                })
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            />
+                          </div>
+                        </div>
+
+                        {/* Secondary Server */}
+                        <div className="flex flex-col items-center">
+                          <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-md mb-3">
+                            <Monitor className="w-8 h-8 text-white" />
+                          </div>
+                          <span className="font-bold text-sm text-center mb-3">
+                            Secondary Server
+                          </span>
+                          <div className="w-full space-y-2">
+                            <input
+                              type="text"
+                              placeholder="IP Address"
+                              value={formData.secondaryServerIP}
+                              onChange={(e) =>
+                                handleSecondaryIPChange(e.target.value)
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            />
+                            <input
+                              type="text"
+                              placeholder="FQDN"
+                              value={formData.secondaryFQDN}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  secondaryFQDN: e.target.value,
+                                })
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Virtual IP 1 Input */}
+                    {numServers >= 2 && subnetConfiguration === "same" && (
+                      <div className="mt-4 bg-purple-100 border border-purple-300 rounded-lg p-3">
+                        <label className="block text-xs font-medium text-purple-800 mb-1">
+                          Virtual IP 1
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g., 192.168.1.150"
+                          value={formData.virtualIP}
+                          onChange={(e) =>
+                            handleVirtualIPChange(e.target.value)
+                          }
+                          className="w-full px-3 py-2 text-xs border border-purple-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* Server Group 2 - Third & Fourth (for 3+ servers) */}
                 {numServers >= 3 && (
