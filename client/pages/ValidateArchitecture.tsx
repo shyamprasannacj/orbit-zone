@@ -615,48 +615,7 @@ export default function ValidateArchitecture() {
           </div>
         </div>
 
-        {/* Architecture Overview */}
-        <div className="bg-white border border-gray-200 rounded-xl p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-            <Shield className="w-5 h-5 text-blue-600" />
-            Architecture Overview
-          </h3>
-          <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-              <div className="flex items-center gap-3">
-                <Database className="w-5 h-5 text-gray-600" />
-                <span className="font-medium">Total Servers Configured</span>
-              </div>
-              <span className="font-bold text-blue-600">{numServers}</span>
-            </div>
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-              <div className="flex items-center gap-3">
-                <CheckCircle className="w-5 h-5 text-gray-600" />
-                <span className="font-medium">Connected Databases</span>
-              </div>
-              <span className="font-bold text-green-600">
-                {connections.slice(0, numServers).filter(c => c.connectionStatus === "connected").length}/{numServers}
-              </span>
-            </div>
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-              <div className="flex items-center gap-3">
-                <Activity className="w-5 h-5 text-gray-600" />
-                <span className="font-medium">Architecture Health</span>
-              </div>
-              <span className={`font-bold ${
-                overallStatus === "success" ? "text-green-600" :
-                overallStatus === "error" ? "text-red-600" :
-                overallStatus === "checking" ? "text-blue-600" :
-                "text-gray-600"
-              }`}>
-                {overallStatus === "success" ? "Healthy" :
-                 overallStatus === "error" ? "Issues Detected" :
-                 overallStatus === "checking" ? "Validating..." :
-                 "Not Validated"}
-              </span>
-            </div>
-          </div>
-        </div>
+
       </div>
     </div>
   );
