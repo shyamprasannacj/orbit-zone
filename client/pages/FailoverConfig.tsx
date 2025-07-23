@@ -653,7 +653,7 @@ export default function FailoverConfig() {
             {/* Dynamic diagram layout */}
             <div className="flex flex-col items-center gap-8">
               {/* Server Groups */}
-              <div className={`flex justify-center ${subnetConfiguration === "different" ? "gap-16" : "gap-12"}`}>
+              <div className={`flex justify-center ${subnetConfiguration === "different" ? "flex-col gap-8" : "gap-12"}`}>
                 {subnetConfiguration === "different" ? (
                   <>
                     {/* Group 1 - Primary Server Only */}
