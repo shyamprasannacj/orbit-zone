@@ -653,7 +653,9 @@ export default function FailoverConfig() {
             {/* Dynamic diagram layout */}
             <div className="flex flex-col items-center gap-8">
               {/* Server Groups */}
-              <div className={`flex justify-center ${subnetConfiguration === "different" ? "flex-col gap-8" : "gap-12"}`}>
+              <div
+                className={`flex justify-center ${subnetConfiguration === "different" ? "flex-col gap-8" : "gap-12"}`}
+              >
                 {subnetConfiguration === "different" ? (
                   <>
                     {/* Group 1 - Primary Server Only */}
@@ -840,7 +842,9 @@ export default function FailoverConfig() {
                           type="text"
                           placeholder="e.g., 192.168.1.150"
                           value={formData.virtualIP}
-                          onChange={(e) => handleVirtualIPChange(e.target.value)}
+                          onChange={(e) =>
+                            handleVirtualIPChange(e.target.value)
+                          }
                           className="w-full px-3 py-2 text-xs border border-purple-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         />
                       </div>
