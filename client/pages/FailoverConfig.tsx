@@ -657,16 +657,16 @@ export default function FailoverConfig() {
                 {subnetConfiguration === "different" ? (
                   <>
                     {/* Group 1 - Primary Server Only */}
-                    <div className="relative">
+                    <div className="relative w-full max-w-md">
                       <div className="absolute -inset-4 border-2 border-dashed border-green-300 rounded-xl bg-green-50/30">
                         <div className="absolute -top-3 left-4 bg-green-100 px-3 py-1 rounded-full text-xs font-semibold text-green-700">
                           Primary Group
                         </div>
                       </div>
 
-                      <div className="bg-white rounded-2xl border-2 border-green-200 p-6 shadow-lg min-w-[280px]">
+                      <div className="bg-white rounded-2xl border-2 border-green-200 p-6 shadow-lg">
                         <div className="flex flex-col items-center">
-                          <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-md mb-3">
+                          <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-md mb-3 relative">
                             <Monitor className="w-8 h-8 text-white" />
                             <div className="absolute top-1 right-1 w-2 h-2 bg-emerald-300 rounded-full animate-pulse"></div>
                           </div>
@@ -704,14 +704,14 @@ export default function FailoverConfig() {
                     </div>
 
                     {/* Group 2 - Secondary Server Only */}
-                    <div className="relative">
+                    <div className="relative w-full max-w-md">
                       <div className="absolute -inset-4 border-2 border-dashed border-orange-300 rounded-xl bg-orange-50/30">
                         <div className="absolute -top-3 left-4 bg-orange-100 px-3 py-1 rounded-full text-xs font-semibold text-orange-700">
                           Secondary Group
                         </div>
                       </div>
 
-                      <div className="bg-white rounded-2xl border-2 border-orange-200 p-6 shadow-lg min-w-[280px]">
+                      <div className="bg-white rounded-2xl border-2 border-orange-200 p-6 shadow-lg">
                         <div className="flex flex-col items-center">
                           <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-md mb-3">
                             <Monitor className="w-8 h-8 text-white" />
