@@ -382,7 +382,7 @@ export default function ValidateArchitecture() {
               {overallStatus === "success" && "All server-database connections are healthy"}
               {overallStatus === "error" && "Some connections have failed - check individual servers"}
               {overallStatus === "checking" && "Testing connections in progress..."}
-              {overallStatus === "pending" && "Ready to validate architecture connections"}
+              {overallStatus === "pending" && "Ready to validate connections"}
             </p>
           </div>
         </div>
