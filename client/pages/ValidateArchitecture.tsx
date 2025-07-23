@@ -347,7 +347,7 @@ export default function ValidateArchitecture() {
             </Link>
             <div className="flex items-center gap-3">
               <Shield className="w-6 h-6" />
-              <h1 className="text-xl font-bold">Validate Architecture</h1>
+              <h1 className="text-xl font-bold">Validate</h1>
             </div>
           </div>
           <div className="flex items-center gap-3">
