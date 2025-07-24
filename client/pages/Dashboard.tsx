@@ -197,24 +197,40 @@ const Dashboard: React.FC = () => {
                 Replicability Details
               </h3>
             </div>
-            <div className="p-4 space-y-4">
-              <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg border border-green-200">
-                <span className="text-gray-700 font-medium text-sm">Main Server</span>
-                <div className="flex items-center space-x-2">
-                  <span className="text-gray-600 font-medium text-sm">Active</span>
+            <div className="p-4 space-y-3">
+              <div className="flex justify-between items-center p-2 bg-green-50 rounded-lg border border-green-200">
+                <span className="text-gray-700 font-medium text-sm">Primary Server</span>
+                <div className="flex items-center space-x-1">
                   <div className="flex items-center space-x-1 bg-white px-2 py-1 rounded border border-green-200">
                     <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                    <span className="text-green-600 font-semibold text-sm">Reachable</span>
+                    <span className="text-green-600 font-semibold text-xs">Reachable</span>
                   </div>
                 </div>
               </div>
-              <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg border border-red-200">
-                <span className="text-gray-700 font-medium text-sm">Failover Server</span>
-                <div className="flex items-center space-x-2">
-                  <span className="text-gray-600 font-medium text-sm">Down / Leave Mind</span>
-                  <div className="flex items-center space-x-1 bg-white px-2 py-1 rounded border border-red-200">
-                    <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                    <span className="text-red-600 font-semibold text-sm">Not Reachable</span>
+              <div className="flex justify-between items-center p-2 bg-blue-50 rounded-lg border border-blue-200">
+                <span className="text-gray-700 font-medium text-sm">Secondary Server</span>
+                <div className="flex items-center space-x-1">
+                  <div className="flex items-center space-x-1 bg-white px-2 py-1 rounded border border-blue-200">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                    <span className="text-blue-600 font-semibold text-xs">Reachable</span>
+                  </div>
+                </div>
+              </div>
+              <div className="flex justify-between items-center p-2 bg-yellow-50 rounded-lg border border-yellow-200">
+                <span className="text-gray-700 font-medium text-sm">Backup Server</span>
+                <div className="flex items-center space-x-1">
+                  <div className="flex items-center space-x-1 bg-white px-2 py-1 rounded border border-yellow-200">
+                    <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                    <span className="text-yellow-600 font-semibold text-xs">Standby</span>
+                  </div>
+                </div>
+              </div>
+              <div className="flex justify-between items-center p-2 bg-purple-50 rounded-lg border border-purple-200">
+                <span className="text-gray-700 font-medium text-sm">Archive Server</span>
+                <div className="flex items-center space-x-1">
+                  <div className="flex items-center space-x-1 bg-white px-2 py-1 rounded border border-purple-200">
+                    <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                    <span className="text-purple-600 font-semibold text-xs">Available</span>
                   </div>
                 </div>
               </div>
