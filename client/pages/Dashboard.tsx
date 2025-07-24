@@ -170,49 +170,55 @@ const Dashboard: React.FC = () => {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
           
           {/* Configuration Details */}
-          <div className="bg-white rounded-lg border border-tool-border shadow-sm">
-            <div className="border-b border-gray-200 p-4">
-              <h3 className="text-lg font-semibold text-gray-800">Configuration Details</h3>
+          <div className="bg-white rounded-xl border border-gray-200 shadow-xl hover:shadow-2xl transition-shadow duration-300">
+            <div className="border-b border-gray-100 p-6">
+              <h3 className="text-xl font-bold text-gray-800 flex items-center">
+                <Settings className="h-6 w-6 mr-3 text-blue-600" />
+                Configuration Details
+              </h3>
             </div>
-            <div className="p-4 space-y-4">
-              <div className="flex justify-between items-center">
-                <span className="text-gray-600">Virtual IP</span>
-                <span className="font-mono text-gray-800">172.24.150.60</span>
+            <div className="p-6 space-y-6">
+              <div className="flex justify-between items-center p-4 bg-gray-50 rounded-xl border border-gray-100">
+                <span className="text-gray-700 font-medium text-base">Virtual IP</span>
+                <span className="font-mono text-gray-900 text-lg font-semibold bg-white px-4 py-2 rounded-lg border">172.24.150.60</span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-600">Main Server IP</span>
-                <span className="font-mono text-gray-800">172.24.149.41 (Static IP)</span>
+              <div className="flex justify-between items-center p-4 bg-gray-50 rounded-xl border border-gray-100">
+                <span className="text-gray-700 font-medium text-base">Main Server IP</span>
+                <span className="font-mono text-gray-900 text-lg font-semibold bg-white px-4 py-2 rounded-lg border">172.24.149.41 <span className="text-sm text-gray-500">(Static IP)</span></span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-600">Failover Server IP</span>
-                <span className="font-mono text-gray-800">172.24.149.222 (Static IP)</span>
+              <div className="flex justify-between items-center p-4 bg-gray-50 rounded-xl border border-gray-100">
+                <span className="text-gray-700 font-medium text-base">Failover Server IP</span>
+                <span className="font-mono text-gray-900 text-lg font-semibold bg-white px-4 py-2 rounded-lg border">172.24.149.222 <span className="text-sm text-gray-500">(Static IP)</span></span>
               </div>
             </div>
           </div>
 
           {/* Replicability Details */}
-          <div className="bg-white rounded-lg border border-tool-border shadow-sm">
-            <div className="border-b border-gray-200 p-4">
-              <h3 className="text-lg font-semibold text-gray-800">Replicability Details</h3>
+          <div className="bg-white rounded-xl border border-gray-200 shadow-xl hover:shadow-2xl transition-shadow duration-300">
+            <div className="border-b border-gray-100 p-6">
+              <h3 className="text-xl font-bold text-gray-800 flex items-center">
+                <Database className="h-6 w-6 mr-3 text-purple-600" />
+                Replicability Details
+              </h3>
             </div>
-            <div className="p-4 space-y-4">
-              <div className="flex justify-between items-center">
-                <span className="text-gray-600">Main Server</span>
-                <div className="flex items-center space-x-2">
-                  <span className="text-gray-500">Active</span>
-                  <div className="flex items-center space-x-1">
-                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                    <span className="text-green-600 text-sm">Reachable</span>
+            <div className="p-6 space-y-6">
+              <div className="flex justify-between items-center p-4 bg-green-50 rounded-xl border border-green-200">
+                <span className="text-gray-700 font-medium text-base">Main Server</span>
+                <div className="flex items-center space-x-3">
+                  <span className="text-gray-600 font-medium">Active</span>
+                  <div className="flex items-center space-x-2 bg-white px-3 py-2 rounded-lg border border-green-200">
+                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    <span className="text-green-600 font-semibold">Reachable</span>
                   </div>
                 </div>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-600">Failover Server</span>
-                <div className="flex items-center space-x-2">
-                  <span className="text-gray-500">Down / Leave Mind</span>
-                  <div className="flex items-center space-x-1">
-                    <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                    <span className="text-red-600 text-sm">Not Reachable</span>
+              <div className="flex justify-between items-center p-4 bg-red-50 rounded-xl border border-red-200">
+                <span className="text-gray-700 font-medium text-base">Failover Server</span>
+                <div className="flex items-center space-x-3">
+                  <span className="text-gray-600 font-medium">Down / Leave Mind</span>
+                  <div className="flex items-center space-x-2 bg-white px-3 py-2 rounded-lg border border-red-200">
+                    <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                    <span className="text-red-600 font-semibold">Not Reachable</span>
                   </div>
                 </div>
               </div>
