@@ -73,92 +73,92 @@ const Dashboard: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto p-6">
+      <div className="max-w-7xl mx-auto p-4">
         {/* Server Topology Visualization */}
-        <div className="mb-10">
-          <h3 className="text-2xl font-bold text-slate-800 mb-8 flex items-center">
-            <Network className="h-7 w-7 mr-3 text-blue-600" />
+        <div className="mb-6">
+          <h3 className="text-lg font-bold text-slate-800 mb-4 flex items-center">
+            <Network className="h-5 w-5 mr-2 text-blue-600" />
             Server Topology
           </h3>
-          <div className="bg-white rounded-2xl p-10 shadow-lg border border-gray-200">
-            <div className="flex items-center justify-center space-x-24">
+          <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200">
+            <div className="flex items-center justify-center space-x-12">
 
               {/* Main Server */}
-              <div className="bg-white rounded-2xl p-8 shadow-xl border-2 border-green-200 hover:shadow-2xl transition-all duration-300">
-                <div className="text-center space-y-5">
+              <div className="bg-white rounded-xl p-4 shadow-lg border-2 border-green-200 hover:shadow-xl transition-all duration-300">
+                <div className="text-center space-y-3">
                   <div className="relative">
-                    <Server className="h-20 w-20 text-green-600 mx-auto" />
-                    <div className="absolute -top-2 -right-2">
-                      <div className="w-7 h-7 bg-green-500 rounded-full flex items-center justify-center animate-pulse">
-                        <Play className="h-4 w-4 text-white" />
+                    <Server className="h-12 w-12 text-green-600 mx-auto" />
+                    <div className="absolute -top-1 -right-1">
+                      <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center animate-pulse">
+                        <Play className="h-2.5 w-2.5 text-white" />
                       </div>
                     </div>
                   </div>
                   <div>
-                    <h4 className="text-2xl font-bold text-green-700 mb-2">Main Server</h4>
-                    <p className="text-green-600 font-mono text-base">172.24.149.41</p>
-                    <div className="flex items-center justify-center space-x-2 mt-3">
-                      <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                      <span className="text-green-600 font-semibold text-lg">ACTIVE</span>
+                    <h4 className="text-lg font-bold text-green-700 mb-1">Main Server</h4>
+                    <p className="text-green-600 font-mono text-sm">172.24.149.41</p>
+                    <div className="flex items-center justify-center space-x-1 mt-2">
+                      <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                      <span className="text-green-600 font-semibold text-sm">ACTIVE</span>
                     </div>
                   </div>
-                  <div className="grid grid-cols-3 gap-3 mt-6">
-                    <div className="bg-green-50 border border-green-200 p-3 rounded-xl">
-                      <Cpu className="h-5 w-5 text-green-600 mx-auto mb-2" />
-                      <div className="text-green-700 font-semibold text-sm">CPU: 45%</div>
+                  <div className="grid grid-cols-3 gap-2 mt-3">
+                    <div className="bg-green-50 border border-green-200 p-2 rounded-lg">
+                      <Cpu className="h-4 w-4 text-green-600 mx-auto mb-1" />
+                      <div className="text-green-700 font-medium text-xs">CPU: 45%</div>
                     </div>
-                    <div className="bg-green-50 border border-green-200 p-3 rounded-xl">
-                      <HardDriveIcon className="h-5 w-5 text-green-600 mx-auto mb-2" />
-                      <div className="text-green-700 font-semibold text-sm">RAM: 62%</div>
+                    <div className="bg-green-50 border border-green-200 p-2 rounded-lg">
+                      <HardDriveIcon className="h-4 w-4 text-green-600 mx-auto mb-1" />
+                      <div className="text-green-700 font-medium text-xs">RAM: 62%</div>
                     </div>
-                    <div className="bg-green-50 border border-green-200 p-3 rounded-xl">
-                      <Activity className="h-5 w-5 text-green-600 mx-auto mb-2" />
-                      <div className="text-green-700 font-semibold text-sm">Load: Low</div>
+                    <div className="bg-green-50 border border-green-200 p-2 rounded-lg">
+                      <Activity className="h-4 w-4 text-green-600 mx-auto mb-1" />
+                      <div className="text-green-700 font-medium text-xs">Load: Low</div>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Connection Indicator */}
-              <div className="flex flex-col items-center space-y-4">
-                <div className="w-24 h-2 bg-blue-400 rounded-full"></div>
-                <div className="bg-white rounded-full p-4 shadow-lg border-2 border-blue-200">
-                  <Wifi className="h-8 w-8 text-blue-600" />
+              <div className="flex flex-col items-center space-y-2">
+                <div className="w-16 h-1 bg-blue-400 rounded-full"></div>
+                <div className="bg-white rounded-full p-2 shadow-md border-2 border-blue-200">
+                  <Wifi className="h-5 w-5 text-blue-600" />
                 </div>
-                <div className="w-24 h-2 bg-blue-400 rounded-full"></div>
+                <div className="w-16 h-1 bg-blue-400 rounded-full"></div>
               </div>
 
               {/* Failover Server */}
-              <div className="bg-white rounded-2xl p-8 shadow-xl border-2 border-yellow-200 hover:shadow-2xl transition-all duration-300">
-                <div className="text-center space-y-5">
+              <div className="bg-white rounded-xl p-4 shadow-lg border-2 border-yellow-200 hover:shadow-xl transition-all duration-300">
+                <div className="text-center space-y-3">
                   <div className="relative">
-                    <Server className="h-20 w-20 text-yellow-600 mx-auto" />
-                    <div className="absolute -top-2 -right-2">
-                      <div className="w-7 h-7 bg-yellow-500 rounded-full flex items-center justify-center">
-                        <Pause className="h-4 w-4 text-white" />
+                    <Server className="h-12 w-12 text-yellow-600 mx-auto" />
+                    <div className="absolute -top-1 -right-1">
+                      <div className="w-5 h-5 bg-yellow-500 rounded-full flex items-center justify-center">
+                        <Pause className="h-2.5 w-2.5 text-white" />
                       </div>
                     </div>
                   </div>
                   <div>
-                    <h4 className="text-2xl font-bold text-yellow-700 mb-2">Failover Server</h4>
-                    <p className="text-yellow-600 font-mono text-base">172.24.149.222</p>
-                    <div className="flex items-center justify-center space-x-2 mt-3">
-                      <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                      <span className="text-yellow-600 font-semibold text-lg">STANDBY</span>
+                    <h4 className="text-lg font-bold text-yellow-700 mb-1">Failover Server</h4>
+                    <p className="text-yellow-600 font-mono text-sm">172.24.149.222</p>
+                    <div className="flex items-center justify-center space-x-1 mt-2">
+                      <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                      <span className="text-yellow-600 font-semibold text-sm">STANDBY</span>
                     </div>
                   </div>
-                  <div className="grid grid-cols-3 gap-3 mt-6">
-                    <div className="bg-yellow-50 border border-yellow-200 p-3 rounded-xl">
-                      <Cpu className="h-5 w-5 text-yellow-600 mx-auto mb-2" />
-                      <div className="text-yellow-700 font-semibold text-sm">CPU: 12%</div>
+                  <div className="grid grid-cols-3 gap-2 mt-3">
+                    <div className="bg-yellow-50 border border-yellow-200 p-2 rounded-lg">
+                      <Cpu className="h-4 w-4 text-yellow-600 mx-auto mb-1" />
+                      <div className="text-yellow-700 font-medium text-xs">CPU: 12%</div>
                     </div>
-                    <div className="bg-yellow-50 border border-yellow-200 p-3 rounded-xl">
-                      <HardDriveIcon className="h-5 w-5 text-yellow-600 mx-auto mb-2" />
-                      <div className="text-yellow-700 font-semibold text-sm">RAM: 28%</div>
+                    <div className="bg-yellow-50 border border-yellow-200 p-2 rounded-lg">
+                      <HardDriveIcon className="h-4 w-4 text-yellow-600 mx-auto mb-1" />
+                      <div className="text-yellow-700 font-medium text-xs">RAM: 28%</div>
                     </div>
-                    <div className="bg-yellow-50 border border-yellow-200 p-3 rounded-xl">
-                      <Activity className="h-5 w-5 text-yellow-600 mx-auto mb-2" />
-                      <div className="text-yellow-700 font-semibold text-sm">Load: Idle</div>
+                    <div className="bg-yellow-50 border border-yellow-200 p-2 rounded-lg">
+                      <Activity className="h-4 w-4 text-yellow-600 mx-auto mb-1" />
+                      <div className="text-yellow-700 font-medium text-xs">Load: Idle</div>
                     </div>
                   </div>
                 </div>
