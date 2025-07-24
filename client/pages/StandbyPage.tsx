@@ -160,34 +160,40 @@ const StandbyPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Status Information */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white rounded-lg border border-tool-border p-6">
+        {/* Important Information */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-yellow-50 rounded-lg border border-yellow-200 p-6">
             <div className="flex items-center space-x-3 mb-4">
-              <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-              <h4 className="font-semibold text-gray-800">Standby Mode Status</h4>
+              <div className="w-3 h-3 bg-yellow-500 rounded-full animate-pulse"></div>
+              <h4 className="font-semibold text-yellow-800">Limited Functionality</h4>
             </div>
-            <p className="text-gray-600">
-              This server is currently in standby mode and ready to take over if the primary server becomes unavailable.
+            <p className="text-yellow-700">
+              This standby server has limited functionality. For full network monitoring capabilities, please access the primary server.
             </p>
           </div>
 
-          <div className="bg-white rounded-lg border border-tool-border p-6">
+          <div className="bg-green-50 rounded-lg border border-green-200 p-6">
             <div className="flex items-center space-x-3 mb-4">
               <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-              <h4 className="font-semibold text-gray-800">Primary Server Status</h4>
+              <h4 className="font-semibold text-green-800">Automatic Failover</h4>
             </div>
-            <p className="text-gray-600">
-              Primary server is operational and handling all network monitoring operations.
+            <p className="text-green-700">
+              This server will automatically become active if the primary server becomes unavailable.
             </p>
           </div>
         </div>
 
         {/* Footer Note */}
-        <div className="mt-8 text-center">
-          <div className="inline-flex items-center space-x-2 text-gray-500 text-sm">
-            <AlertTriangle className="h-4 w-4" />
-            <span>Automatic failover will activate if primary server becomes unavailable</span>
+        <div className="mt-12 text-center">
+          <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+            <div className="flex items-center justify-center space-x-3 mb-3">
+              <AlertTriangle className="h-5 w-5 text-gray-600" />
+              <span className="font-medium text-gray-800">Important Notice</span>
+            </div>
+            <p className="text-gray-600">
+              You are currently viewing the standby server interface. To perform network monitoring and management tasks,
+              please switch to the <strong>primary server</strong> using the link above.
+            </p>
           </div>
         </div>
       </div>
