@@ -106,11 +106,11 @@ const Dashboard: React.FC = () => {
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-xs">
                       <div className="bg-green-100 p-2 rounded-lg">
-                        <CPU className="h-4 w-4 text-green-600 mx-auto mb-1" />
+                        <Cpu className="h-4 w-4 text-green-600 mx-auto mb-1" />
                         <div className="text-green-700 font-medium">CPU: 45%</div>
                       </div>
                       <div className="bg-green-100 p-2 rounded-lg">
-                        <MemoryStick className="h-4 w-4 text-green-600 mx-auto mb-1" />
+                        <HardDriveIcon className="h-4 w-4 text-green-600 mx-auto mb-1" />
                         <div className="text-green-700 font-medium">RAM: 62%</div>
                       </div>
                       <div className="bg-green-100 p-2 rounded-lg">
