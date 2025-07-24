@@ -268,34 +268,52 @@ const Dashboard: React.FC = () => {
                 Free Disk Space
               </h3>
             </div>
-            <div className="p-4 space-y-4">
-              <div className="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-gray-700 font-semibold text-sm">Main Server</span>
+            <div className="p-4 space-y-3">
+              <div className="p-2 bg-green-50 rounded-lg border border-green-100">
+                <div className="flex justify-between items-center mb-1">
+                  <span className="text-gray-700 font-semibold text-sm">Primary Server</span>
                   <span className="text-gray-600 font-medium bg-white px-2 py-1 rounded border text-xs">
-                    {diskSpaceData.mainServer.used} {diskSpaceData.mainServer.unit} free of {diskSpaceData.mainServer.total} {diskSpaceData.mainServer.unit}
+                    23.5 GB free of 149.4 GB
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-3 shadow-inner">
-                  <div
-                    className="bg-green-500 h-3 rounded-full transition-all duration-300 shadow-sm"
-                    style={{ width: `${getUsagePercentage(diskSpaceData.mainServer.used, diskSpaceData.mainServer.total)}%` }}
-                  ></div>
+                <div className="w-full bg-gray-200 rounded-full h-2 shadow-inner">
+                  <div className="bg-green-500 h-2 rounded-full transition-all duration-300 shadow-sm" style={{ width: "16%" }}></div>
                 </div>
               </div>
 
-              <div className="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-gray-700 font-semibold text-sm">Failover Server</span>
+              <div className="p-2 bg-blue-50 rounded-lg border border-blue-100">
+                <div className="flex justify-between items-center mb-1">
+                  <span className="text-gray-700 font-semibold text-sm">Secondary Server</span>
                   <span className="text-gray-600 font-medium bg-white px-2 py-1 rounded border text-xs">
-                    {diskSpaceData.failoverServer.used} {diskSpaceData.failoverServer.unit} free of {diskSpaceData.failoverServer.total} {diskSpaceData.failoverServer.unit}
+                    45.2 GB free of 149.4 GB
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-3 shadow-inner">
-                  <div
-                    className="bg-green-500 h-3 rounded-full transition-all duration-300 shadow-sm"
-                    style={{ width: `${getUsagePercentage(diskSpaceData.failoverServer.used, diskSpaceData.failoverServer.total)}%` }}
-                  ></div>
+                <div className="w-full bg-gray-200 rounded-full h-2 shadow-inner">
+                  <div className="bg-blue-500 h-2 rounded-full transition-all duration-300 shadow-sm" style={{ width: "30%" }}></div>
+                </div>
+              </div>
+
+              <div className="p-2 bg-yellow-50 rounded-lg border border-yellow-100">
+                <div className="flex justify-between items-center mb-1">
+                  <span className="text-gray-700 font-semibold text-sm">Backup Server</span>
+                  <span className="text-gray-600 font-medium bg-white px-2 py-1 rounded border text-xs">
+                    89.7 GB free of 149.4 GB
+                  </span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-2 shadow-inner">
+                  <div className="bg-yellow-500 h-2 rounded-full transition-all duration-300 shadow-sm" style={{ width: "60%" }}></div>
+                </div>
+              </div>
+
+              <div className="p-2 bg-purple-50 rounded-lg border border-purple-100">
+                <div className="flex justify-between items-center mb-1">
+                  <span className="text-gray-700 font-semibold text-sm">Archive Server</span>
+                  <span className="text-gray-600 font-medium bg-white px-2 py-1 rounded border text-xs">
+                    298.8 GB free of 500.0 GB
+                  </span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-2 shadow-inner">
+                  <div className="bg-purple-500 h-2 rounded-full transition-all duration-300 shadow-sm" style={{ width: "60%" }}></div>
                 </div>
               </div>
             </div>
