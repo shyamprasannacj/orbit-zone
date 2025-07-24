@@ -328,31 +328,59 @@ const Dashboard: React.FC = () => {
               </h3>
             </div>
             <div className="p-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <h4 className="font-bold text-gray-800 text-sm mb-3 pb-1 border-b border-gray-200">Main Server</h4>
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg border border-green-200">
-                      <span className="text-gray-700 font-medium text-sm">Patch Store</span>
-                      <span className="text-green-600 font-semibold bg-white px-2 py-1 rounded border border-green-200 text-sm">Successful</span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-3">
+                  <h4 className="font-bold text-green-800 text-sm mb-2 pb-1 border-b border-green-200">Primary Server</h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center p-2 bg-green-50 rounded border border-green-200">
+                      <span className="text-gray-700 font-medium text-xs">Patch Store</span>
+                      <span className="text-green-600 font-semibold bg-white px-2 py-1 rounded border border-green-200 text-xs">Successful</span>
                     </div>
-                    <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg border border-green-200">
-                      <span className="text-gray-700 font-medium text-sm">Software Repository</span>
-                      <span className="text-green-600 font-semibold bg-white px-2 py-1 rounded border border-green-200 text-sm">Reachable</span>
+                    <div className="flex justify-between items-center p-2 bg-green-50 rounded border border-green-200">
+                      <span className="text-gray-700 font-medium text-xs">Software Repository</span>
+                      <span className="text-green-600 font-semibold bg-white px-2 py-1 rounded border border-green-200 text-xs">Reachable</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  <h4 className="font-bold text-gray-800 text-sm mb-3 pb-1 border-b border-gray-200">Failover Server</h4>
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg border border-green-200">
-                      <span className="text-gray-700 font-medium text-sm">Patch Store</span>
-                      <span className="text-green-600 font-semibold bg-white px-2 py-1 rounded border border-green-200 text-sm">Successful</span>
+                <div className="space-y-3">
+                  <h4 className="font-bold text-blue-800 text-sm mb-2 pb-1 border-b border-blue-200">Secondary Server</h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center p-2 bg-blue-50 rounded border border-blue-200">
+                      <span className="text-gray-700 font-medium text-xs">Patch Store</span>
+                      <span className="text-blue-600 font-semibold bg-white px-2 py-1 rounded border border-blue-200 text-xs">Successful</span>
                     </div>
-                    <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg border border-green-200">
-                      <span className="text-gray-700 font-medium text-sm">Software Repository</span>
-                      <span className="text-green-600 font-semibold bg-white px-2 py-1 rounded border border-green-200 text-sm">Reachable</span>
+                    <div className="flex justify-between items-center p-2 bg-blue-50 rounded border border-blue-200">
+                      <span className="text-gray-700 font-medium text-xs">Software Repository</span>
+                      <span className="text-blue-600 font-semibold bg-white px-2 py-1 rounded border border-blue-200 text-xs">Reachable</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <h4 className="font-bold text-yellow-800 text-sm mb-2 pb-1 border-b border-yellow-200">Backup Server</h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center p-2 bg-yellow-50 rounded border border-yellow-200">
+                      <span className="text-gray-700 font-medium text-xs">Patch Store</span>
+                      <span className="text-yellow-600 font-semibold bg-white px-2 py-1 rounded border border-yellow-200 text-xs">Ready</span>
+                    </div>
+                    <div className="flex justify-between items-center p-2 bg-yellow-50 rounded border border-yellow-200">
+                      <span className="text-gray-700 font-medium text-xs">Software Repository</span>
+                      <span className="text-yellow-600 font-semibold bg-white px-2 py-1 rounded border border-yellow-200 text-xs">Synced</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <h4 className="font-bold text-purple-800 text-sm mb-2 pb-1 border-b border-purple-200">Archive Server</h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center p-2 bg-purple-50 rounded border border-purple-200">
+                      <span className="text-gray-700 font-medium text-xs">Archive Store</span>
+                      <span className="text-purple-600 font-semibold bg-white px-2 py-1 rounded border border-purple-200 text-xs">Active</span>
+                    </div>
+                    <div className="flex justify-between items-center p-2 bg-purple-50 rounded border border-purple-200">
+                      <span className="text-gray-700 font-medium text-xs">Backup Repository</span>
+                      <span className="text-purple-600 font-semibold bg-white px-2 py-1 rounded border border-purple-200 text-xs">Available</span>
                     </div>
                   </div>
                 </div>
