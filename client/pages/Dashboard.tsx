@@ -396,21 +396,21 @@ const Dashboard: React.FC = () => {
         </div>
 
         {/* Status Footer */}
-        <div className="mt-8 bg-white rounded-lg border border-tool-border shadow-sm p-6">
+        <div className="mt-6 bg-white rounded-lg border border-gray-200 shadow-lg p-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-3">
               <div className="flex items-center space-x-2">
-                <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                <span className="text-gray-700 font-medium">System Status: Operational</span>
+                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                <span className="text-gray-700 font-medium text-sm">System Status: Operational</span>
               </div>
               <div className="flex items-center space-x-2 text-gray-500">
-                <Clock className="h-4 w-4" />
-                <span className="text-sm">Last updated: {new Date().toLocaleTimeString()}</span>
+                <Clock className="h-3 w-3" />
+                <span className="text-xs">Last updated: {new Date().toLocaleTimeString()}</span>
               </div>
             </div>
-            <button className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
-              <RefreshCw className="h-4 w-4" />
-              <span>Refresh Status</span>
+            <button className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg transition-colors">
+              <RefreshCw className="h-3 w-3" />
+              <span className="text-sm">Refresh Status</span>
             </button>
           </div>
         </div>
