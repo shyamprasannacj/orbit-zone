@@ -196,8 +196,8 @@ const Dashboard: React.FC = () => {
             </div>
           </div>
 
-          {/* Repository Details - Full Width */}
-          <div className="xl:col-span-2 bg-white rounded-lg border border-gray-200 shadow-lg hover:shadow-xl transition-shadow duration-300">
+          {/* Repository Details - Span 2 columns */}
+          <div className="lg:col-span-2 bg-white rounded-lg border border-gray-200 shadow-lg hover:shadow-xl transition-shadow duration-300">
             <div className="border-b border-gray-100 p-4">
               <h3 className="text-lg font-bold text-gray-800 flex items-center">
                 <Database className="h-5 w-5 mr-2 text-orange-600" />
