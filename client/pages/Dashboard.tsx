@@ -290,39 +290,39 @@ const Dashboard: React.FC = () => {
           </div>
 
           {/* Repository Details - Full Width */}
-          <div className="xl:col-span-2 bg-white rounded-xl border border-gray-200 shadow-xl hover:shadow-2xl transition-shadow duration-300">
-            <div className="border-b border-gray-100 p-6">
-              <h3 className="text-xl font-bold text-gray-800 flex items-center">
-                <Database className="h-6 w-6 mr-3 text-orange-600" />
+          <div className="xl:col-span-2 bg-white rounded-lg border border-gray-200 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div className="border-b border-gray-100 p-4">
+              <h3 className="text-lg font-bold text-gray-800 flex items-center">
+                <Database className="h-5 w-5 mr-2 text-orange-600" />
                 Repository Details
               </h3>
             </div>
-            <div className="p-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-6">
-                  <h4 className="font-bold text-gray-800 text-lg mb-6 pb-2 border-b border-gray-200">Main Server</h4>
-                  <div className="space-y-4">
-                    <div className="flex justify-between items-center p-4 bg-green-50 rounded-xl border border-green-200">
-                      <span className="text-gray-700 font-medium">Patch Store</span>
-                      <span className="text-green-600 font-semibold bg-white px-3 py-1 rounded-lg border border-green-200">Successful</span>
+            <div className="p-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-bold text-gray-800 text-sm mb-3 pb-1 border-b border-gray-200">Main Server</h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg border border-green-200">
+                      <span className="text-gray-700 font-medium text-sm">Patch Store</span>
+                      <span className="text-green-600 font-semibold bg-white px-2 py-1 rounded border border-green-200 text-sm">Successful</span>
                     </div>
-                    <div className="flex justify-between items-center p-4 bg-green-50 rounded-xl border border-green-200">
-                      <span className="text-gray-700 font-medium">Software Repository</span>
-                      <span className="text-green-600 font-semibold bg-white px-3 py-1 rounded-lg border border-green-200">Reachable</span>
+                    <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg border border-green-200">
+                      <span className="text-gray-700 font-medium text-sm">Software Repository</span>
+                      <span className="text-green-600 font-semibold bg-white px-2 py-1 rounded border border-green-200 text-sm">Reachable</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-6">
-                  <h4 className="font-bold text-gray-800 text-lg mb-6 pb-2 border-b border-gray-200">Failover Server</h4>
-                  <div className="space-y-4">
-                    <div className="flex justify-between items-center p-4 bg-green-50 rounded-xl border border-green-200">
-                      <span className="text-gray-700 font-medium">Patch Store</span>
-                      <span className="text-green-600 font-semibold bg-white px-3 py-1 rounded-lg border border-green-200">Successful</span>
+                <div className="space-y-4">
+                  <h4 className="font-bold text-gray-800 text-sm mb-3 pb-1 border-b border-gray-200">Failover Server</h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg border border-green-200">
+                      <span className="text-gray-700 font-medium text-sm">Patch Store</span>
+                      <span className="text-green-600 font-semibold bg-white px-2 py-1 rounded border border-green-200 text-sm">Successful</span>
                     </div>
-                    <div className="flex justify-between items-center p-4 bg-green-50 rounded-xl border border-green-200">
-                      <span className="text-gray-700 font-medium">Software Repository</span>
-                      <span className="text-green-600 font-semibold bg-white px-3 py-1 rounded-lg border border-green-200">Reachable</span>
+                    <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg border border-green-200">
+                      <span className="text-gray-700 font-medium text-sm">Software Repository</span>
+                      <span className="text-green-600 font-semibold bg-white px-2 py-1 rounded border border-green-200 text-sm">Reachable</span>
                     </div>
                   </div>
                 </div>
@@ -331,33 +331,33 @@ const Dashboard: React.FC = () => {
           </div>
 
           {/* Server Sync Details */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-xl hover:shadow-2xl transition-shadow duration-300">
-            <div className="border-b border-gray-100 p-6">
-              <h3 className="text-xl font-bold text-gray-800 flex items-center">
-                <Zap className="h-6 w-6 mr-3 text-yellow-600" />
+          <div className="bg-white rounded-lg border border-gray-200 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div className="border-b border-gray-100 p-4">
+              <h3 className="text-lg font-bold text-gray-800 flex items-center">
+                <Zap className="h-5 w-5 mr-2 text-yellow-600" />
                 Server Sync Details
               </h3>
             </div>
-            <div className="p-6">
-              <div className="space-y-6">
-                <div className="p-5 bg-green-50 rounded-xl border border-green-200">
-                  <div className="flex items-center space-x-4">
+            <div className="p-4">
+              <div className="space-y-4">
+                <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                  <div className="flex items-center space-x-3">
                     <div className="flex-shrink-0">
-                      <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                        <CheckCircle className="h-6 w-6 text-green-600" />
+                      <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
                       </div>
                     </div>
                     <div className="flex-1">
-                      <p className="text-lg font-semibold text-green-800">Virtual IP - Update Status</p>
-                      <p className="text-green-600 mt-1">Time on the Main and Failover server matched.</p>
+                      <p className="text-sm font-semibold text-green-800">Virtual IP - Update Status</p>
+                      <p className="text-green-600 text-xs mt-1">Time on the Main and Failover server matched.</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="text-center py-6">
-                  <div className="inline-flex items-center space-x-3 bg-green-100 px-6 py-3 rounded-xl border border-green-200">
-                    <Server className="h-6 w-6 text-green-600" />
-                    <span className="text-green-800 font-bold text-lg">PRIMARY SERVER</span>
+                <div className="text-center py-3">
+                  <div className="inline-flex items-center space-x-2 bg-green-100 px-4 py-2 rounded-lg border border-green-200">
+                    <Server className="h-4 w-4 text-green-600" />
+                    <span className="text-green-800 font-bold text-sm">PRIMARY SERVER</span>
                   </div>
                 </div>
               </div>
@@ -365,28 +365,28 @@ const Dashboard: React.FC = () => {
           </div>
 
           {/* Notification Details */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-xl hover:shadow-2xl transition-shadow duration-300">
-            <div className="border-b border-gray-100 p-6 flex items-center justify-between">
-              <h3 className="text-xl font-bold text-gray-800 flex items-center">
-                <AlertTriangle className="h-6 w-6 mr-3 text-red-600" />
+          <div className="bg-white rounded-lg border border-gray-200 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div className="border-b border-gray-100 p-4 flex items-center justify-between">
+              <h3 className="text-lg font-bold text-gray-800 flex items-center">
+                <AlertTriangle className="h-5 w-5 mr-2 text-red-600" />
                 Notification Details
               </h3>
-              <button className="text-gray-400 hover:text-gray-600 p-2 rounded-lg hover:bg-gray-100 transition-colors">
-                <Edit className="h-5 w-5" />
+              <button className="text-gray-400 hover:text-gray-600 p-1 rounded hover:bg-gray-100 transition-colors">
+                <Edit className="h-4 w-4" />
               </button>
             </div>
-            <div className="p-6">
-              <div className="space-y-6">
-                <p className="text-gray-700 font-medium text-base">
+            <div className="p-4">
+              <div className="space-y-4">
+                <p className="text-gray-700 font-medium text-sm">
                   Failover notifications will be sent to following email ID's:
                 </p>
-                <div className="bg-gray-50 border border-gray-200 rounded-xl p-5">
-                  <div className="space-y-3">
-                    <div className="bg-white border border-gray-200 rounded-lg p-3">
-                      <p className="font-mono text-gray-800">admin@manage-engine.com</p>
+                <div className="bg-gray-50 border border-gray-200 rounded-lg p-3">
+                  <div className="space-y-2">
+                    <div className="bg-white border border-gray-200 rounded p-2">
+                      <p className="font-mono text-gray-800 text-sm">admin@manage-engine.com</p>
                     </div>
-                    <div className="bg-white border border-gray-200 rounded-lg p-3">
-                      <p className="font-mono text-gray-800">supervisor.change@domain.com</p>
+                    <div className="bg-white border border-gray-200 rounded p-2">
+                      <p className="font-mono text-gray-800 text-sm">supervisor.change@domain.com</p>
                     </div>
                   </div>
                 </div>
