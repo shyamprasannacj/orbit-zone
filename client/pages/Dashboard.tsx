@@ -226,56 +226,62 @@ const Dashboard: React.FC = () => {
           </div>
 
           {/* Replication Details */}
-          <div className="bg-white rounded-lg border border-tool-border shadow-sm">
-            <div className="border-b border-gray-200 p-4">
-              <h3 className="text-lg font-semibold text-gray-800">Replication Details</h3>
+          <div className="bg-white rounded-xl border border-gray-200 shadow-xl hover:shadow-2xl transition-shadow duration-300">
+            <div className="border-b border-gray-100 p-6">
+              <h3 className="text-xl font-bold text-gray-800 flex items-center">
+                <RefreshCw className="h-6 w-6 mr-3 text-indigo-600" />
+                Replication Details
+              </h3>
             </div>
-            <div className="p-4 space-y-4">
-              <div className="flex justify-between items-center">
-                <span className="text-gray-600">Replication Interval</span>
-                <span className="text-gray-800">2 Minutes</span>
+            <div className="p-6 space-y-6">
+              <div className="flex justify-between items-center p-4 bg-gray-50 rounded-xl border border-gray-100">
+                <span className="text-gray-700 font-medium text-base">Replication Interval</span>
+                <span className="text-gray-900 font-semibold text-lg bg-white px-4 py-2 rounded-lg border">2 Minutes</span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-600">Status</span>
-                <div className="flex items-center space-x-2">
-                  <CheckCircle className="h-4 w-4 text-green-600" />
-                  <span className="text-green-600">Success</span>
+              <div className="flex justify-between items-center p-4 bg-green-50 rounded-xl border border-green-200">
+                <span className="text-gray-700 font-medium text-base">Status</span>
+                <div className="flex items-center space-x-3 bg-white px-4 py-2 rounded-lg border border-green-200">
+                  <CheckCircle className="h-5 w-5 text-green-600" />
+                  <span className="text-green-600 font-semibold">Success</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Free Disk Space */}
-          <div className="bg-white rounded-lg border border-tool-border shadow-sm">
-            <div className="border-b border-gray-200 p-4">
-              <h3 className="text-lg font-semibold text-gray-800">Free Disk Space</h3>
+          <div className="bg-white rounded-xl border border-gray-200 shadow-xl hover:shadow-2xl transition-shadow duration-300">
+            <div className="border-b border-gray-100 p-6">
+              <h3 className="text-xl font-bold text-gray-800 flex items-center">
+                <HardDrive className="h-6 w-6 mr-3 text-emerald-600" />
+                Free Disk Space
+              </h3>
             </div>
-            <div className="p-4 space-y-6">
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-gray-600">Main Server</span>
-                  <span className="text-sm text-gray-500">
+            <div className="p-6 space-y-8">
+              <div className="p-5 bg-gray-50 rounded-xl border border-gray-100">
+                <div className="flex justify-between items-center mb-4">
+                  <span className="text-gray-700 font-semibold text-lg">Main Server</span>
+                  <span className="text-gray-600 font-medium bg-white px-3 py-1 rounded-lg border">
                     {diskSpaceData.mainServer.used} {diskSpaceData.mainServer.unit} free of {diskSpaceData.mainServer.total} {diskSpaceData.mainServer.unit}
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-3">
-                  <div 
-                    className="bg-green-500 h-3 rounded-full transition-all duration-300"
+                <div className="w-full bg-gray-200 rounded-full h-4 shadow-inner">
+                  <div
+                    className="bg-green-500 h-4 rounded-full transition-all duration-300 shadow-sm"
                     style={{ width: `${getUsagePercentage(diskSpaceData.mainServer.used, diskSpaceData.mainServer.total)}%` }}
                   ></div>
                 </div>
               </div>
-              
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-gray-600">Failover Server</span>
-                  <span className="text-sm text-gray-500">
+
+              <div className="p-5 bg-gray-50 rounded-xl border border-gray-100">
+                <div className="flex justify-between items-center mb-4">
+                  <span className="text-gray-700 font-semibold text-lg">Failover Server</span>
+                  <span className="text-gray-600 font-medium bg-white px-3 py-1 rounded-lg border">
                     {diskSpaceData.failoverServer.used} {diskSpaceData.failoverServer.unit} free of {diskSpaceData.failoverServer.total} {diskSpaceData.failoverServer.unit}
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-3">
-                  <div 
-                    className="bg-green-500 h-3 rounded-full transition-all duration-300"
+                <div className="w-full bg-gray-200 rounded-full h-4 shadow-inner">
+                  <div
+                    className="bg-green-500 h-4 rounded-full transition-all duration-300 shadow-sm"
                     style={{ width: `${getUsagePercentage(diskSpaceData.failoverServer.used, diskSpaceData.failoverServer.total)}%` }}
                   ></div>
                 </div>
