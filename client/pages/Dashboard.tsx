@@ -46,6 +46,59 @@ const Dashboard: React.FC = () => {
 
 
       <div className="max-w-7xl mx-auto p-4">
+        {/* Server Diagram */}
+        <div className="mb-6 bg-white rounded-lg p-6 shadow-lg border border-gray-200">
+          <div className="flex items-center justify-center space-x-8">
+
+            {/* Main Server */}
+            <div className="text-center">
+              <div className="relative mb-3">
+                <div className="bg-green-50 border-2 border-green-300 rounded-lg p-4 w-24 h-20 flex flex-col items-center justify-center">
+                  <Server className="h-8 w-8 text-green-600 mb-1" />
+                  <div className="flex space-x-1">
+                    <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
+                    <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
+                    <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
+                  </div>
+                </div>
+                <div className="absolute -top-1 -right-1 bg-green-500 text-white rounded-full p-1">
+                  <Play className="h-2 w-2" />
+                </div>
+              </div>
+              <div>
+                <h4 className="font-semibold text-green-700 text-sm">Main Server</h4>
+                <p className="text-green-600 text-xs">Active</p>
+              </div>
+            </div>
+
+            {/* Connection Line */}
+            <div className="flex items-center">
+              <div className="w-16 h-0.5 bg-gray-300"></div>
+            </div>
+
+            {/* Failover Server */}
+            <div className="text-center">
+              <div className="relative mb-3">
+                <div className="bg-yellow-50 border-2 border-yellow-300 rounded-lg p-4 w-24 h-20 flex flex-col items-center justify-center">
+                  <Server className="h-8 w-8 text-yellow-600 mb-1" />
+                  <div className="flex space-x-1">
+                    <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full"></div>
+                    <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full"></div>
+                    <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full"></div>
+                  </div>
+                </div>
+                <div className="absolute -top-1 -right-1 bg-yellow-500 text-white rounded-full p-1">
+                  <Pause className="h-2 w-2" />
+                </div>
+              </div>
+              <div>
+                <h4 className="font-semibold text-yellow-700 text-sm">Failover Server</h4>
+                <p className="text-yellow-600 text-xs">Standby</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
           {/* Configuration Details */}
