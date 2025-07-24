@@ -1451,7 +1451,12 @@ export default function FailoverConfig() {
       id: 1,
       title: "Run Integration",
       description: "Execute IntegrateNode.exe on the failover server",
-      status: "pending" as "pending" | "running" | "completed" | "pulling" | "success",
+      status: "pending" as
+        | "pending"
+        | "running"
+        | "completed"
+        | "pulling"
+        | "success",
       icon: <Play className="w-5 h-5" />,
     },
   ]);
@@ -1495,7 +1500,9 @@ export default function FailoverConfig() {
         step.id === 1 ? { ...step, status: "completed" } : step,
       ),
     );
-    setIntegrationMessage("Setup configured successfully! Click here to access the dashboard.");
+    setIntegrationMessage(
+      "Setup configured successfully! Click here to access the dashboard.",
+    );
   };
 
   React.useEffect(() => {
@@ -1572,43 +1579,57 @@ export default function FailoverConfig() {
                   <div className="space-y-4">
                     {/* Action Required box - always visible once shown */}
                     {showActionRequired && (
-                      <div className={`border rounded-lg p-4 transition-all duration-300 ${
-                        actionCompleted
-                          ? "bg-green-50 border-green-200"
-                          : "bg-yellow-50 border-yellow-200"
-                      }`}>
+                      <div
+                        className={`border rounded-lg p-4 transition-all duration-300 ${
+                          actionCompleted
+                            ? "bg-green-50 border-green-200"
+                            : "bg-yellow-50 border-yellow-200"
+                        }`}
+                      >
                         <div className="flex items-center gap-2 mb-3">
                           {actionCompleted ? (
                             <CheckCircle className="w-5 h-5 text-green-600" />
                           ) : (
                             <AlertCircle className="w-5 h-5 text-yellow-600" />
                           )}
-                          <span className={`font-medium ${
+                          <span
+                            className={`font-medium ${
+                              actionCompleted
+                                ? "text-green-800 line-through"
+                                : "text-yellow-800"
+                            }`}
+                          >
+                            {actionCompleted
+                              ? "Action Completed"
+                              : "Action Required"}
+                          </span>
+                        </div>
+                        <p
+                          className={`mb-3 ${
                             actionCompleted
                               ? "text-green-800 line-through"
                               : "text-yellow-800"
-                          }`}>
-                            {actionCompleted ? "Action Completed" : "Action Required"}
-                          </span>
-                        </div>
-                        <p className={`mb-3 ${
-                          actionCompleted
-                            ? "text-green-800 line-through"
-                            : "text-yellow-800"
-                        }`}>
-                          Please run the following command on your failover server:
+                          }`}
+                        >
+                          Please run the following command on your failover
+                          server:
                         </p>
-                        <div className={`bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm ${
-                          actionCompleted ? "opacity-60" : ""
-                        }`}>
+                        <div
+                          className={`bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm ${
+                            actionCompleted ? "opacity-60" : ""
+                          }`}
+                        >
                           .\IntegrateNode.exe
                         </div>
-                        <p className={`text-sm mt-2 ${
-                          actionCompleted
-                            ? "text-green-700 line-through"
-                            : "text-yellow-700"
-                        }`}>
-                          Execute this command from the failover server's installation directory
+                        <p
+                          className={`text-sm mt-2 ${
+                            actionCompleted
+                              ? "text-green-700 line-through"
+                              : "text-yellow-700"
+                          }`}
+                        >
+                          Execute this command from the failover server's
+                          installation directory
                         </p>
                         {actionCompleted && (
                           <div className="mt-3 px-3 py-2 bg-green-100 border border-green-300 rounded-lg">
@@ -1656,11 +1677,12 @@ export default function FailoverConfig() {
                         <div className="flex items-center gap-2 mb-2">
                           <CheckCircle className="w-4 h-4 text-blue-600" />
                           <span className="text-blue-800 font-medium">
-                            Setup configured successfully! Click here to access the dashboard.
+                            Setup configured successfully! Click here to access
+                            the dashboard.
                           </span>
                         </div>
                         <button
-                          onClick={() => window.open('/dashboard', '_blank')}
+                          onClick={() => window.open("/dashboard", "_blank")}
                           className="mt-3 bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
                         >
                           Access Dashboard
