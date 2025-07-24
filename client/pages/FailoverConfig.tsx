@@ -1449,51 +1449,57 @@ export default function FailoverConfig() {
   const [activationSteps, setActivationSteps] = useState([
     {
       id: 1,
-      title: "Clone Server",
-      description: "Automatically cloning server configuration and data",
-      status: "pending" as "pending" | "running" | "completed",
-      icon: <Database className="w-5 h-5" />,
-    },
-    {
-      id: 2,
       title: "Run Integration",
       description: "Execute IntegrateNode.exe on the failover server",
-      status: "pending" as "pending" | "running" | "completed",
+      status: "pending" as "pending" | "running" | "completed" | "pulling" | "success",
       icon: <Play className="w-5 h-5" />,
     },
   ]);
+
+  const [integrationMessage, setIntegrationMessage] = useState<string>("");
 
   const [activationStarted, setActivationStarted] = useState(false);
 
   const startActivationProcess = async () => {
     setActivationStarted(true);
 
-    // Step 1: Clone Server
+    // Start Run Integration
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "running" } : step,
       ),
     );
 
-    // Simulate cloning process
-    await new Promise((resolve) => setTimeout(resolve, 5000));
+    // After 10 seconds: show successful execution
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 1 ? { ...step, status: "success" } : step,
+      ),
+    );
+    setIntegrationMessage("Execution successful! Integration completed.");
 
+    // After 10 more seconds: show failover pulling changes (in progress)
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 1 ? { ...step, status: "pulling" } : step,
+      ),
+    );
+    setIntegrationMessage("Failover is pulling the changes...");
+
+    // After 10 more seconds: show setup configured successfully
+    await new Promise((resolve) => setTimeout(resolve, 10000));
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "completed" } : step,
       ),
     );
-
-    // Step 2: Ready for IntegrateNode.exe
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 2 ? { ...step, status: "pending" } : step,
-      ),
-    );
+    setIntegrationMessage("Setup configured successfully! Click here to access the dashboard.");
   };
 
   React.useEffect(() => {
-    if (currentStep === 3 && !activationStarted) {
+    if (currentStep === 4 && !activationStarted) {
       startActivationProcess();
     }
   }, [currentStep]);
@@ -1529,13 +1535,21 @@ export default function FailoverConfig() {
                       ? "bg-green-100 text-green-600"
                       : step.status === "running"
                         ? "bg-blue-100 text-blue-600"
-                        : "bg-gray-100 text-gray-400"
+                        : step.status === "success"
+                          ? "bg-green-100 text-green-600"
+                          : step.status === "pulling"
+                            ? "bg-orange-100 text-orange-600"
+                            : "bg-gray-100 text-gray-400"
                   }`}
                 >
                   {step.status === "completed" ? (
                     <CheckCircle className="w-6 h-6" />
                   ) : step.status === "running" ? (
                     <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                  ) : step.status === "success" ? (
+                    <CheckCircle className="w-6 h-6" />
+                  ) : step.status === "pulling" ? (
+                    <div className="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
                   ) : (
                     <div className="scale-125">{step.icon}</div>
                   )}
@@ -1544,7 +1558,7 @@ export default function FailoverConfig() {
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2">
                     <h3 className="text-lg font-semibold text-gray-900">
-                      Step {step.id}: {step.title}
+                      {step.title}
                     </h3>
                     {step.status === "completed" && (
                       <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
@@ -1556,61 +1570,81 @@ export default function FailoverConfig() {
                         In Progress
                       </span>
                     )}
+                    {step.status === "success" && (
+                      <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                        Success
+                      </span>
+                    )}
+                    {step.status === "pulling" && (
+                      <span className="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-medium">
+                        Pulling Changes
+                      </span>
+                    )}
                   </div>
                   <p className="text-gray-600 mb-4">{step.description}</p>
 
-                  {step.id === 1 && step.status === "running" && (
+                  {/* Integration running state */}
+                  {step.status === "running" && (
                     <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
                         <span className="text-blue-800 font-medium">
-                          Cloning in progress...
+                          Executing IntegrateNode.exe...
                         </span>
                       </div>
                       <p className="text-blue-700 text-sm">
-                        Copying server configuration, database, and application
-                        files to failover server
+                        Running integration process on the failover server
                       </p>
                     </div>
                   )}
 
-                  {step.id === 1 && step.status === "completed" && (
+                  {/* Integration success state */}
+                  {step.status === "success" && (
                     <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                       <div className="flex items-center gap-2 mb-2">
                         <CheckCircle className="w-4 h-4 text-green-600" />
                         <span className="text-green-800 font-medium">
-                          Server cloned successfully
+                          {integrationMessage}
                         </span>
                       </div>
                       <p className="text-green-700 text-sm">
-                        All server data has been replicated to the failover
-                        server
+                        Integration executed successfully
                       </p>
                     </div>
                   )}
 
-                  {step.id === 2 &&
-                    activationSteps[0].status === "completed" && (
-                      <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                        <div className="flex items-center gap-2 mb-3">
-                          <AlertCircle className="w-5 h-5 text-yellow-600" />
-                          <span className="text-yellow-800 font-medium">
-                            Action Required
-                          </span>
-                        </div>
-                        <p className="text-yellow-800 mb-3">
-                          Please run the following command on your failover
-                          server:
-                        </p>
-                        <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm">
-                          .\IntegrateNode.exe
-                        </div>
-                        <p className="text-yellow-700 text-sm mt-2">
-                          Execute this command from the failover server's
-                          installation directory
-                        </p>
+                  {/* Integration pulling changes state */}
+                  {step.status === "pulling" && (
+                    <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="w-4 h-4 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
+                        <span className="text-orange-800 font-medium">
+                          {integrationMessage}
+                        </span>
                       </div>
-                    )}
+                      <p className="text-orange-700 text-sm">
+                        Synchronizing configuration changes
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Integration completed state */}
+                  {step.status === "completed" && (
+                    <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                      <div className="flex items-center gap-2 mb-2">
+                        <CheckCircle className="w-4 h-4 text-green-600" />
+                        <span className="text-green-800 font-medium">
+                          {integrationMessage}
+                        </span>
+                      </div>
+                      <button
+                        onClick={() => window.open('/dashboard', '_blank')}
+                        className="mt-3 bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                      >
+                        Access Dashboard
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
