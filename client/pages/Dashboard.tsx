@@ -165,18 +165,26 @@ const Dashboard: React.FC = () => {
                 Configuration Details
               </h3>
             </div>
-            <div className="p-4 space-y-4">
-              <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
+            <div className="p-4 space-y-3">
+              <div className="flex justify-between items-center p-2 bg-gray-50 rounded-lg border border-gray-100">
                 <span className="text-gray-700 font-medium text-sm">Virtual IP</span>
-                <span className="font-mono text-gray-900 font-semibold bg-white px-3 py-1 rounded border text-sm">172.24.150.60</span>
+                <span className="font-mono text-gray-900 font-semibold bg-white px-2 py-1 rounded border text-sm">172.24.150.60</span>
               </div>
-              <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
-                <span className="text-gray-700 font-medium text-sm">Main Server IP</span>
-                <span className="font-mono text-gray-900 font-semibold bg-white px-3 py-1 rounded border text-sm">172.24.149.41 <span className="text-xs text-gray-500">(Static IP)</span></span>
+              <div className="flex justify-between items-center p-2 bg-green-50 rounded-lg border border-green-100">
+                <span className="text-gray-700 font-medium text-sm">Primary Server IP</span>
+                <span className="font-mono text-gray-900 font-semibold bg-white px-2 py-1 rounded border text-sm">192.168.1.10</span>
               </div>
-              <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-100">
-                <span className="text-gray-700 font-medium text-sm">Failover Server IP</span>
-                <span className="font-mono text-gray-900 font-semibold bg-white px-3 py-1 rounded border text-sm">172.24.149.222 <span className="text-xs text-gray-500">(Static IP)</span></span>
+              <div className="flex justify-between items-center p-2 bg-blue-50 rounded-lg border border-blue-100">
+                <span className="text-gray-700 font-medium text-sm">Secondary Server IP</span>
+                <span className="font-mono text-gray-900 font-semibold bg-white px-2 py-1 rounded border text-sm">192.168.1.11</span>
+              </div>
+              <div className="flex justify-between items-center p-2 bg-yellow-50 rounded-lg border border-yellow-100">
+                <span className="text-gray-700 font-medium text-sm">Backup Server IP</span>
+                <span className="font-mono text-gray-900 font-semibold bg-white px-2 py-1 rounded border text-sm">192.168.1.12</span>
+              </div>
+              <div className="flex justify-between items-center p-2 bg-purple-50 rounded-lg border border-purple-100">
+                <span className="text-gray-700 font-medium text-sm">Archive Server IP</span>
+                <span className="font-mono text-gray-900 font-semibold bg-white px-2 py-1 rounded border text-sm">192.168.1.13</span>
               </div>
             </div>
           </div>
