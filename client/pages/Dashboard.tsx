@@ -148,6 +148,7 @@ const Dashboard: React.FC = () => {
               </div>
               <div>
                 <h4 className="font-semibold text-purple-700 text-xs">Archive Server</h4>
+                <p className="text-purple-600 font-mono text-xs">192.168.1.13</p>
                 <p className="text-purple-600 text-xs">Storage</p>
               </div>
             </div>
