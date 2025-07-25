@@ -81,47 +81,64 @@ export default function ServerMigration() {
 
   const startServerMigration = (serverId: number) => {
     // Update server status to updating
-    setServers(prev => 
-      prev.map(server => 
+    setServers(prev =>
+      prev.map(server =>
         server.id === serverId ? { ...server, status: "updating" } : server
       )
     );
 
     // Simulate agent update progress
     const interval = setInterval(() => {
-      setServers(prev => 
+      setServers(prev =>
         prev.map(server => {
           if (server.id === serverId && server.status === "updating") {
             const newAgentsUpdated = Math.min(server.agentsUpdated + Math.floor(Math.random() * 15) + 5, server.totalAgents);
             const newProgress = (newAgentsUpdated / server.totalAgents) * 100;
-            
+
             if (newAgentsUpdated >= server.totalAgents) {
               clearInterval(interval);
               // After 1 second, start EXE phase
               setTimeout(() => {
-                setServers(prev2 => 
-                  prev2.map(s => 
+                setServers(prev2 =>
+                  prev2.map(s =>
                     s.id === serverId ? { ...s, status: "exe-running" } : s
                   )
                 );
-                
+
                 // Complete EXE phase after 10 seconds
                 setTimeout(() => {
-                  setServers(prev3 => 
-                    prev3.map(s => 
+                  setServers(prev3 =>
+                    prev3.map(s =>
                       s.id === serverId ? { ...s, status: "completed" } : s
                     )
                   );
                 }, 10000);
               }, 1000);
             }
-            
+
             return { ...server, agentsUpdated: newAgentsUpdated, progress: newProgress };
           }
           return server;
         })
       );
     }, 1000);
+
+    // Update overall progress based on all servers
+    const progressInterval = setInterval(() => {
+      setServers(current => {
+        const totalAgents = current.reduce((sum, s) => sum + s.totalAgents, 0);
+        const totalUpdated = current.reduce((sum, s) => sum + s.agentsUpdated, 0);
+        const newOverallProgress = totalAgents > 0 ? (totalUpdated / totalAgents) * 100 : 0;
+        setOverallProgress(newOverallProgress);
+
+        // Clear interval when all servers are completed
+        if (current.every(s => s.status === "completed")) {
+          clearInterval(progressInterval);
+        }
+
+        return current;
+      });
+    }, 500);
   };
 
   const getStatusColor = (status: string) => {
