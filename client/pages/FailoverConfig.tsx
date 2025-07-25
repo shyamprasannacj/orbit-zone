@@ -1483,18 +1483,6 @@ export default function FailoverConfig() {
         | "success",
       icon: <CheckCircle className="w-5 h-5" />,
     },
-    {
-      id: 4,
-      title: "Access board privilege",
-      description: "Dashboard access and administrative privileges configured",
-      status: "pending" as
-        | "pending"
-        | "running"
-        | "completed"
-        | "pulling"
-        | "success",
-      icon: <Shield className="w-5 h-5" />,
-    },
   ]);
 
   const [integrationMessage, setIntegrationMessage] = useState<string>("");
