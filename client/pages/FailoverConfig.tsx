@@ -1497,14 +1497,16 @@ export default function FailoverConfig() {
   const startActivationProcess = async () => {
     setActivationStarted(true);
 
-    // Step 1: Run Integration exe
+    // Step 1: Run Integration exe - show action required
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "running" } : step,
       ),
     );
+    setShowActionRequired(true);
 
-    await new Promise((resolve) => setTimeout(resolve, 3000));
+    await new Promise((resolve) => setTimeout(resolve, 8000));
+    setActionCompleted(true);
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "completed" } : step,
@@ -1525,36 +1527,21 @@ export default function FailoverConfig() {
       ),
     );
 
-    // Step 3: Server started successfully
+    // Step 3: Server started successfully - show dashboard access
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 3 ? { ...step, status: "running" } : step,
       ),
     );
 
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    await new Promise((resolve) => setTimeout(resolve, 3000));
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 3 ? { ...step, status: "completed" } : step,
       ),
     );
-
-    // Step 4: Access board privilege
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 4 ? { ...step, status: "running" } : step,
-      ),
-    );
-
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 4 ? { ...step, status: "completed" } : step,
-      ),
-    );
-
-    // Show final success message
     setShowDashboard(true);
+
     setIntegrationMessage(
       "Failover activation completed successfully! Dashboard access granted.",
     );
