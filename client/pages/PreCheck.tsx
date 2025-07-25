@@ -405,7 +405,7 @@ export default function PreCheck() {
   };
 
   const isNetworkConfigLocked =
-    serverFormData.primaryServerIP && serverFormData.secondaryServerIP;
+    !!(serverFormData.primaryServerIP && serverFormData.secondaryServerIP);
 
   const runSingleCheck = async (checkId: string) => {
     setChecks((prev) =>
