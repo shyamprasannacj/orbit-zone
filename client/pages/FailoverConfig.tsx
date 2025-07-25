@@ -1473,7 +1473,7 @@ export default function FailoverConfig() {
     },
     {
       id: 3,
-      title: "Server started successfully",
+      title: "Secondary server status",
       description: "Failover server services are now running and operational",
       status: "pending" as
         | "pending"
