@@ -1449,8 +1449,20 @@ export default function FailoverConfig() {
   const [activationSteps, setActivationSteps] = useState([
     {
       id: 1,
-      title: "Pull Files from Primary Server",
-      description: "Downloading files from primary server (192.168.1.10)",
+      title: "Run Integration exe",
+      description: "Executing integration process on the failover server",
+      status: "pending" as
+        | "pending"
+        | "running"
+        | "completed"
+        | "pulling"
+        | "success",
+      icon: <Play className="w-5 h-5" />,
+    },
+    {
+      id: 2,
+      title: "Pull server files from primary",
+      description: "Downloading configuration and data files from primary server",
       status: "pending" as
         | "pending"
         | "running"
@@ -1460,28 +1472,28 @@ export default function FailoverConfig() {
       icon: <FolderOpen className="w-5 h-5" />,
     },
     {
-      id: 2,
-      title: "Extract Files",
-      description: "Extracting files in the current server",
+      id: 3,
+      title: "Server started successfully",
+      description: "Failover server services are now running and operational",
       status: "pending" as
         | "pending"
         | "running"
         | "completed"
         | "pulling"
         | "success",
-      icon: <FileText className="w-5 h-5" />,
+      icon: <CheckCircle className="w-5 h-5" />,
     },
     {
-      id: 3,
-      title: "Start Secondary Server",
-      description: "Starting the secondary server services",
+      id: 4,
+      title: "Access board privilege",
+      description: "Dashboard access and administrative privileges configured",
       status: "pending" as
         | "pending"
         | "running"
         | "completed"
         | "pulling"
         | "success",
-      icon: <Play className="w-5 h-5" />,
+      icon: <Shield className="w-5 h-5" />,
     },
   ]);
 
