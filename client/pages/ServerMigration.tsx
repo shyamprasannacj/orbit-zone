@@ -368,15 +368,10 @@ export default function ServerMigration() {
                       {/* Agent Update Details */}
                       <div className="mt-4 pt-4 border-t border-gray-200">
                         <h4 className="text-sm font-medium mb-3">Agent Updates</h4>
-                        <div className="space-y-2">
-                          {servers.filter(s => s.status === "updating").map((server) => (
-                            <div key={server.id} className="flex items-center justify-between text-sm">
-                              <span className="text-gray-600">{server.name}:</span>
-                              <span className="font-medium">
-                                {server.agentsUpdated} of {server.totalAgents} agents updated
-                              </span>
-                            </div>
-                          ))}
+                        <div className="text-sm">
+                          <span className="font-medium">
+                            {servers.reduce((sum, s) => sum + s.agentsUpdated, 0)} of {servers.reduce((sum, s) => sum + s.totalAgents, 0)} agents updated
+                          </span>
                         </div>
                       </div>
                     </div>
