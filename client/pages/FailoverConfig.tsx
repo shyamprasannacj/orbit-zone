@@ -1491,6 +1491,7 @@ export default function FailoverConfig() {
   const [showSuccess, setShowSuccess] = useState(false);
   const [showPulling, setShowPulling] = useState(false);
   const [showDashboard, setShowDashboard] = useState(false);
+  const [progressPercentage, setProgressPercentage] = useState(0);
 
   const [activationStarted, setActivationStarted] = useState(false);
 
