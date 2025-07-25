@@ -1521,6 +1521,18 @@ export default function FailoverConfig() {
       ),
     );
 
+    // Animate progress bar from 0% to 100%
+    setProgressPercentage(0);
+    const progressInterval = setInterval(() => {
+      setProgressPercentage((prev) => {
+        if (prev >= 100) {
+          clearInterval(progressInterval);
+          return 100;
+        }
+        return prev + 2;
+      });
+    }, 80); // Updates every 80ms to reach 100% in 4 seconds
+
     await new Promise((resolve) => setTimeout(resolve, 4000));
     setActivationSteps((prev) =>
       prev.map((step) =>
