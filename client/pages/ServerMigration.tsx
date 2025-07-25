@@ -346,6 +346,28 @@ export default function ServerMigration() {
             {/* Migration Progress */}
             {migrationStarted && (
               <div className="space-y-6">
+                {/* Overall Progress Bar */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <RefreshCw className="w-5 h-5 text-blue-600" />
+                      Overall Migration Progress
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div className="flex justify-between text-sm">
+                        <span>Migration Progress</span>
+                        <span>{Math.round(overallProgress)}%</span>
+                      </div>
+                      <Progress value={overallProgress} className="h-4" />
+                      <p className="text-xs text-gray-500">
+                        Updating agents across all selected servers...
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+
                 {servers.map((server) => (
                   <Card key={server.id}>
                     <CardHeader>
