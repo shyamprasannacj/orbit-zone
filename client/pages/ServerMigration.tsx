@@ -37,6 +37,7 @@ export default function ServerMigration() {
   const [showMigrationInputs, setShowMigrationInputs] = useState(false);
   const [migrationStarted, setMigrationStarted] = useState(false);
   const [servers, setServers] = useState<ServerStatus[]>([]);
+  const [overallProgress, setOverallProgress] = useState(0);
 
   // Initialize servers when count changes
   useEffect(() => {
