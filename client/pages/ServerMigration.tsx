@@ -410,7 +410,7 @@ export default function ServerMigration() {
                           <div className="flex items-center gap-2">
                             <RefreshCw className="w-4 h-4 animate-spin text-blue-600" />
                             <span className="text-sm font-medium">
-                              Updating agents: {server.agentsUpdated} of {server.totalAgents}
+                              Updating new server IP to agents
                             </span>
                           </div>
                           <p className="text-xs text-gray-500">
