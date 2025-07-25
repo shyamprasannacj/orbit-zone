@@ -154,7 +154,7 @@ export default function ServerMigration() {
   const getStatusText = (server: ServerStatus) => {
     switch (server.status) {
       case "idle": return "Ready to migrate";
-      case "updating": return `${server.agentsUpdated} out of ${server.totalAgents} agents updated`;
+      case "updating": return "Updating new server IP to agents";
       case "exe-running": return "EXE run successful. Server switched.";
       case "completed": return "Migration completed";
       default: return "Unknown status";
