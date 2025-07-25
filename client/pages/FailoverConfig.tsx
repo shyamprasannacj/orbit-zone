@@ -1509,7 +1509,7 @@ export default function FailoverConfig() {
   const startActivationProcess = async () => {
     setActivationStarted(true);
 
-    // Step 1: Pull Files from Primary Server
+    // Step 1: Run Integration exe
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "running" } : step,
@@ -1523,38 +1523,52 @@ export default function FailoverConfig() {
       ),
     );
 
-    // Step 2: Extract Files
+    // Step 2: Pull server files from primary
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 2 ? { ...step, status: "running" } : step,
       ),
     );
 
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    await new Promise((resolve) => setTimeout(resolve, 4000));
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 2 ? { ...step, status: "completed" } : step,
       ),
     );
 
-    // Step 3: Start Secondary Server
+    // Step 3: Server started successfully
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 3 ? { ...step, status: "running" } : step,
       ),
     );
 
-    await new Promise((resolve) => setTimeout(resolve, 4000));
+    await new Promise((resolve) => setTimeout(resolve, 2000));
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 3 ? { ...step, status: "completed" } : step,
       ),
     );
 
+    // Step 4: Access board privilege
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 4 ? { ...step, status: "running" } : step,
+      ),
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 4 ? { ...step, status: "completed" } : step,
+      ),
+    );
+
     // Show final success message
     setShowDashboard(true);
     setIntegrationMessage(
-      "Failover activation completed successfully! All servers are now synchronized.",
+      "Failover activation completed successfully! Dashboard access granted.",
     );
   };
 
