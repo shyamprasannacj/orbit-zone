@@ -1570,52 +1570,42 @@ export default function FailoverConfig() {
           </button>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-4">
           {activationSteps.map((step, index) => (
             <div
               key={step.id}
-              className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm"
+              className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm"
             >
               <div className="flex items-start gap-4">
-                <div
-                  className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                    step.status === "completed"
-                      ? "bg-green-100 text-green-600"
-                      : step.status === "running"
-                        ? "bg-blue-100 text-blue-600"
-                        : "bg-gray-100 text-gray-400"
-                  }`}
-                >
-                  {step.status === "completed" ? (
-                    <CheckCircle className="w-6 h-6" />
-                  ) : step.status === "running" ? (
-                    showDashboard ? (
-                      <CheckCircle className="w-6 h-6" />
+                {/* Step Number Circle */}
+                <div className="flex-shrink-0">
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
+                      step.status === "completed"
+                        ? "bg-green-100 text-green-600"
+                        : step.status === "running"
+                          ? "bg-blue-100 text-blue-600"
+                          : "bg-gray-100 text-gray-500"
+                    }`}
+                  >
+                    {step.status === "completed" ? (
+                      <CheckCircle className="w-5 h-5" />
+                    ) : step.status === "running" ? (
+                      <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
                     ) : (
-                      <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                    )
-                  ) : (
-                    <div className="scale-125">{step.icon}</div>
-                  )}
+                      step.id
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
-                    <h3 className="text-lg font-semibold text-gray-900">
+                  <div className="flex items-center gap-3 mb-1">
+                    <div className="scale-90 text-blue-600">{step.icon}</div>
+                    <h3 className="text-base font-semibold text-gray-900">
                       {step.title}
                     </h3>
-                    {step.status === "completed" && (
-                      <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
-                        Completed
-                      </span>
-                    )}
-                    {step.status === "running" && !showDashboard && (
-                      <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">
-                        In Progress
-                      </span>
-                    )}
                   </div>
-                  <p className="text-gray-600 mb-4">{step.description}</p>
+                  <p className="text-gray-600 text-sm">{step.description}</p>
 
                   <div className="space-y-4">
                     {/* Action Required box - always visible once shown */}
