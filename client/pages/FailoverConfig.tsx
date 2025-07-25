@@ -1497,35 +1497,52 @@ export default function FailoverConfig() {
   const startActivationProcess = async () => {
     setActivationStarted(true);
 
-    // Immediately show Action Required
-    setShowActionRequired(true);
+    // Step 1: Pull Files from Primary Server
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "running" } : step,
       ),
     );
 
-    // After 10 seconds: mark action as completed and show success
-    await new Promise((resolve) => setTimeout(resolve, 10000));
-    setActionCompleted(true);
-    setShowSuccess(true);
-    setIntegrationMessage("Execution successful! Integration completed.");
-
-    // After 10 more seconds: show failover pulling changes (in progress)
-    await new Promise((resolve) => setTimeout(resolve, 10000));
-    setShowPulling(true);
-    setIntegrationMessage("Failover is pulling the changes...");
-
-    // After 10 more seconds: show setup configured successfully
-    await new Promise((resolve) => setTimeout(resolve, 10000));
-    setShowDashboard(true);
+    await new Promise((resolve) => setTimeout(resolve, 3000));
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "completed" } : step,
       ),
     );
+
+    // Step 2: Extract Files
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 2 ? { ...step, status: "running" } : step,
+      ),
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 2 ? { ...step, status: "completed" } : step,
+      ),
+    );
+
+    // Step 3: Start Secondary Server
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 3 ? { ...step, status: "running" } : step,
+      ),
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 4000));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 3 ? { ...step, status: "completed" } : step,
+      ),
+    );
+
+    // Show final success message
+    setShowDashboard(true);
     setIntegrationMessage(
-      "Setup configured successfully! Click here to access the dashboard.",
+      "Failover activation completed successfully! All servers are now synchronized.",
     );
   };
 
