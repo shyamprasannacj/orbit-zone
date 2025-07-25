@@ -1449,8 +1449,32 @@ export default function FailoverConfig() {
   const [activationSteps, setActivationSteps] = useState([
     {
       id: 1,
-      title: "Run Integration",
-      description: "Execute IntegrateNode.exe on the failover server",
+      title: "Pull Files from Primary Server",
+      description: "Downloading files from primary server (192.168.1.10)",
+      status: "pending" as
+        | "pending"
+        | "running"
+        | "completed"
+        | "pulling"
+        | "success",
+      icon: <FolderOpen className="w-5 h-5" />,
+    },
+    {
+      id: 2,
+      title: "Extract Files",
+      description: "Extracting files in the current server",
+      status: "pending" as
+        | "pending"
+        | "running"
+        | "completed"
+        | "pulling"
+        | "success",
+      icon: <FileText className="w-5 h-5" />,
+    },
+    {
+      id: 3,
+      title: "Start Secondary Server",
+      description: "Starting the secondary server services",
       status: "pending" as
         | "pending"
         | "running"
