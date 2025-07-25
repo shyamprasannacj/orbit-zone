@@ -240,9 +240,6 @@ export default function ServerMigration() {
                         <p className="text-xs text-gray-600 mb-1">IP: {server.ip}</p>
                       )}
                       <p className="text-xs text-gray-500">{getStatusText(server)}</p>
-                      {server.status === "updating" && (
-                        <Progress value={server.progress} className="mt-2 h-2" />
-                      )}
                     </div>
                   ))}
                 </div>
