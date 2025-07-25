@@ -300,7 +300,7 @@ export default function FailoverConfig() {
   };
 
   const isNetworkConfigLocked =
-    formData.primaryServerIP && formData.secondaryServerIP;
+    !!(formData.primaryServerIP && formData.secondaryServerIP);
 
   // Update steps array to place Validate Architecture before Configure Failover
   const steps = [
