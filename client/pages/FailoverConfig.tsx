@@ -1619,6 +1619,33 @@ export default function FailoverConfig() {
                   </div>
                   <p className="text-gray-600 text-sm">{step.description}</p>
 
+                  {/* Progress Bar for Step 2 */}
+                  {step.id === 2 && step.status === "running" && (
+                    <div className="mt-3 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                      <div className="flex items-center gap-2 mb-3">
+                        <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                        <span className="text-blue-800 font-medium">
+                          Downloading files from primary server...
+                        </span>
+                      </div>
+                      <div className="mb-2">
+                        <div className="flex justify-between text-sm text-blue-700 mb-1">
+                          <span>Progress</span>
+                          <span>{progressPercentage}%</span>
+                        </div>
+                        <div className="w-full bg-blue-200 rounded-full h-3">
+                          <div
+                            className="bg-blue-600 h-3 rounded-full transition-all duration-300 ease-out"
+                            style={{ width: `${progressPercentage}%` }}
+                          ></div>
+                        </div>
+                      </div>
+                      <p className="text-blue-700 text-sm">
+                        Transferring configuration files and data from 192.168.1.10
+                      </p>
+                    </div>
+                  )}
+
                   {/* Action Required for Step 1 */}
                   {step.id === 1 && showActionRequired && (
                     <div className={`mt-3 border rounded-lg p-4 transition-all duration-300 ${
