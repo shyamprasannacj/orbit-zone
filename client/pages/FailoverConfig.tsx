@@ -1462,7 +1462,8 @@ export default function FailoverConfig() {
     {
       id: 2,
       title: "Pull server files from primary",
-      description: "Downloading configuration and data files from primary server",
+      description:
+        "Downloading configuration and data files from primary server",
       status: "pending" as
         | "pending"
         | "running"
@@ -1620,131 +1621,190 @@ export default function FailoverConfig() {
                   <p className="text-gray-600 text-sm">{step.description}</p>
 
                   {/* Progress Bar for Step 2 */}
-                  {step.id === 2 && (step.status === "running" || step.status === "completed") && (
-                    <div className={`mt-3 rounded-lg p-4 ${
-                      step.status === "completed"
-                        ? "bg-green-50 border border-green-200"
-                        : "bg-blue-50 border border-blue-200"
-                    }`}>
-                      <div className="flex items-center gap-2 mb-3">
-                        {step.status === "running" ? (
-                          <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                        ) : (
-                          <CheckCircle className="w-4 h-4 text-green-600" />
-                        )}
-                        <span className={`font-medium ${
-                          step.status === "completed" ? "text-green-800" : "text-blue-800"
-                        }`}>
-                          files are getting pulled by the secondary
-                        </span>
-                      </div>
-                      <div className="mb-2">
-                        <div className={`flex justify-between text-sm mb-1 ${
-                          step.status === "completed" ? "text-green-700" : "text-blue-700"
-                        }`}>
-                          <span>Progress</span>
-                          <span>{step.status === "completed" ? "100" : progressPercentage}%</span>
-                        </div>
-                        <div className={`w-full rounded-full h-3 ${
-                          step.status === "completed" ? "bg-green-200" : "bg-blue-200"
-                        }`}>
-                          <div
-                            className={`h-3 rounded-full transition-all duration-300 ease-out ${
-                              step.status === "completed" ? "bg-green-600" : "bg-blue-600"
+                  {step.id === 2 &&
+                    (step.status === "running" ||
+                      step.status === "completed") && (
+                      <div
+                        className={`mt-3 rounded-lg p-4 ${
+                          step.status === "completed"
+                            ? "bg-green-50 border border-green-200"
+                            : "bg-blue-50 border border-blue-200"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 mb-3">
+                          {step.status === "running" ? (
+                            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                          ) : (
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                          )}
+                          <span
+                            className={`font-medium ${
+                              step.status === "completed"
+                                ? "text-green-800"
+                                : "text-blue-800"
                             }`}
-                            style={{ width: `${step.status === "completed" ? "100" : progressPercentage}%` }}
-                          ></div>
+                          >
+                            files are getting pulled by the secondary
+                          </span>
                         </div>
+                        <div className="mb-2">
+                          <div
+                            className={`flex justify-between text-sm mb-1 ${
+                              step.status === "completed"
+                                ? "text-green-700"
+                                : "text-blue-700"
+                            }`}
+                          >
+                            <span>Progress</span>
+                            <span>
+                              {step.status === "completed"
+                                ? "100"
+                                : progressPercentage}
+                              %
+                            </span>
+                          </div>
+                          <div
+                            className={`w-full rounded-full h-3 ${
+                              step.status === "completed"
+                                ? "bg-green-200"
+                                : "bg-blue-200"
+                            }`}
+                          >
+                            <div
+                              className={`h-3 rounded-full transition-all duration-300 ease-out ${
+                                step.status === "completed"
+                                  ? "bg-green-600"
+                                  : "bg-blue-600"
+                              }`}
+                              style={{
+                                width: `${step.status === "completed" ? "100" : progressPercentage}%`,
+                              }}
+                            ></div>
+                          </div>
+                        </div>
+                        <p
+                          className={`text-sm ${
+                            step.status === "completed"
+                              ? "text-green-700"
+                              : "text-blue-700"
+                          }`}
+                        >
+                          Transferring configuration files and data from
+                          192.168.1.10
+                        </p>
                       </div>
-                      <p className={`text-sm ${
-                        step.status === "completed" ? "text-green-700" : "text-blue-700"
-                      }`}>
-                        Transferring configuration files and data from 192.168.1.10
-                      </p>
-                    </div>
-                  )}
+                    )}
 
                   {/* Action Required for Step 1 */}
                   {step.id === 1 && showActionRequired && (
-                    <div className={`mt-3 border rounded-lg p-4 transition-all duration-300 ${
-                      actionCompleted
-                        ? "bg-green-50 border-green-200"
-                        : "bg-yellow-50 border-yellow-200"
-                    }`}>
+                    <div
+                      className={`mt-3 border rounded-lg p-4 transition-all duration-300 ${
+                        actionCompleted
+                          ? "bg-green-50 border-green-200"
+                          : "bg-yellow-50 border-yellow-200"
+                      }`}
+                    >
                       <div className="flex items-center gap-2 mb-3">
                         {actionCompleted ? (
                           <CheckCircle className="w-5 h-5 text-green-600" />
                         ) : (
                           <AlertCircle className="w-5 h-5 text-yellow-600" />
                         )}
-                        <span className={`font-medium ${
-                          actionCompleted
-                            ? "text-green-800"
-                            : "text-yellow-800"
-                        }`}>
-                          {actionCompleted ? "Action Completed" : "Action Required"}
+                        <span
+                          className={`font-medium ${
+                            actionCompleted
+                              ? "text-green-800"
+                              : "text-yellow-800"
+                          }`}
+                        >
+                          {actionCompleted
+                            ? "Action Completed"
+                            : "Action Required"}
                         </span>
                       </div>
-                      <p className={`mb-3 ${
-                        actionCompleted ? "text-green-800" : "text-yellow-800"
-                      }`}>
-                        Please run the following command on your failover server:
+                      <p
+                        className={`mb-3 ${
+                          actionCompleted ? "text-green-800" : "text-yellow-800"
+                        }`}
+                      >
+                        Please run the following command on your failover
+                        server:
                       </p>
-                      <div className={`bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm ${
-                        actionCompleted ? "opacity-60" : ""
-                      }`}>
+                      <div
+                        className={`bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm ${
+                          actionCompleted ? "opacity-60" : ""
+                        }`}
+                      >
                         .\IntegrateNode.exe
                       </div>
-                      <p className={`text-sm mt-2 ${
-                        actionCompleted ? "text-green-700" : "text-yellow-700"
-                      }`}>
-                        Execute this command from the failover server's installation directory
+                      <p
+                        className={`text-sm mt-2 ${
+                          actionCompleted ? "text-green-700" : "text-yellow-700"
+                        }`}
+                      >
+                        Execute this command from the failover server's
+                        installation directory
                       </p>
                     </div>
                   )}
 
                   {/* Server Status for Step 3 */}
-                  {step.id === 3 && (step.status === "running" || step.status === "completed") && (
-                    <div className={`mt-3 rounded-lg p-4 ${
-                      step.status === "completed"
-                        ? "bg-green-50 border border-green-200"
-                        : "bg-blue-50 border border-blue-200"
-                    }`}>
-                      <div className="flex items-center gap-2 mb-3">
-                        {step.status === "running" ? (
-                          <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                        ) : (
-                          <CheckCircle className="w-4 h-4 text-green-600" />
-                        )}
-                        <span className={`font-medium ${
-                          step.status === "completed" ? "text-green-800" : "text-blue-800"
-                        }`}>
-                          {step.status === "completed" ? "Server started successfully" : "Starting secondary server..."}
-                        </span>
-                      </div>
-                      <p className={`text-sm ${
-                        step.status === "completed" ? "text-green-700" : "text-blue-700"
-                      }`}>
-                        {step.status === "completed"
-                          ? "Secondary server is now operational and ready to handle requests."
-                          : "Initializing secondary server services and configurations."
-                        }
-                      </p>
-
-                      {/* Dashboard Access - only when completed */}
-                      {step.status === "completed" && showDashboard && (
-                        <div className="mt-3 pt-3 border-t border-green-200">
-                          <button
-                            onClick={() => (window.location.href = "/dashboard")}
-                            className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
+                  {step.id === 3 &&
+                    (step.status === "running" ||
+                      step.status === "completed") && (
+                      <div
+                        className={`mt-3 rounded-lg p-4 ${
+                          step.status === "completed"
+                            ? "bg-green-50 border border-green-200"
+                            : "bg-blue-50 border border-blue-200"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 mb-3">
+                          {step.status === "running" ? (
+                            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                          ) : (
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                          )}
+                          <span
+                            className={`font-medium ${
+                              step.status === "completed"
+                                ? "text-green-800"
+                                : "text-blue-800"
+                            }`}
                           >
-                            <Monitor className="w-4 h-4" />
-                            Access Dashboard
-                          </button>
+                            {step.status === "completed"
+                              ? "Server started successfully"
+                              : "Starting secondary server..."}
+                          </span>
                         </div>
-                      )}
-                    </div>
-                  )}
+                        <p
+                          className={`text-sm ${
+                            step.status === "completed"
+                              ? "text-green-700"
+                              : "text-blue-700"
+                          }`}
+                        >
+                          {step.status === "completed"
+                            ? "Secondary server is now operational and ready to handle requests."
+                            : "Initializing secondary server services and configurations."}
+                        </p>
+
+                        {/* Dashboard Access - only when completed */}
+                        {step.status === "completed" && showDashboard && (
+                          <div className="mt-3 pt-3 border-t border-green-200">
+                            <button
+                              onClick={() =>
+                                (window.location.href = "/dashboard")
+                              }
+                              className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
+                            >
+                              <Monitor className="w-4 h-4" />
+                              Access Dashboard
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
                 </div>
               </div>
             </div>
