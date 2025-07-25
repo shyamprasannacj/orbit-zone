@@ -17,7 +17,12 @@ import {
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "../components/ui/card";
 import { Progress } from "../components/ui/progress";
 import { Badge } from "../components/ui/badge";
 
@@ -59,11 +64,15 @@ export default function ServerMigration() {
     setMigrationStarted(false);
   }, [selectedServers]);
 
-  const updateServerField = (id: number, field: "ip" | "fqdn", value: string) => {
-    setServers(prev => 
-      prev.map(server => 
-        server.id === id ? { ...server, [field]: value } : server
-      )
+  const updateServerField = (
+    id: number,
+    field: "ip" | "fqdn",
+    value: string,
+  ) => {
+    setServers((prev) =>
+      prev.map((server) =>
+        server.id === id ? { ...server, [field]: value } : server,
+      ),
     );
   };
 
@@ -81,58 +90,69 @@ export default function ServerMigration() {
 
   const startServerMigration = (serverId: number) => {
     // Update server status to updating
-    setServers(prev =>
-      prev.map(server =>
-        server.id === serverId ? { ...server, status: "updating" } : server
-      )
+    setServers((prev) =>
+      prev.map((server) =>
+        server.id === serverId ? { ...server, status: "updating" } : server,
+      ),
     );
 
     // Simulate agent update progress
     const interval = setInterval(() => {
-      setServers(prev =>
-        prev.map(server => {
+      setServers((prev) =>
+        prev.map((server) => {
           if (server.id === serverId && server.status === "updating") {
-            const newAgentsUpdated = Math.min(server.agentsUpdated + Math.floor(Math.random() * 15) + 5, server.totalAgents);
+            const newAgentsUpdated = Math.min(
+              server.agentsUpdated + Math.floor(Math.random() * 15) + 5,
+              server.totalAgents,
+            );
             const newProgress = (newAgentsUpdated / server.totalAgents) * 100;
 
             if (newAgentsUpdated >= server.totalAgents) {
               clearInterval(interval);
               // After 1 second, start EXE phase
               setTimeout(() => {
-                setServers(prev2 =>
-                  prev2.map(s =>
-                    s.id === serverId ? { ...s, status: "exe-running" } : s
-                  )
+                setServers((prev2) =>
+                  prev2.map((s) =>
+                    s.id === serverId ? { ...s, status: "exe-running" } : s,
+                  ),
                 );
 
                 // Complete EXE phase after 10 seconds
                 setTimeout(() => {
-                  setServers(prev3 =>
-                    prev3.map(s =>
-                      s.id === serverId ? { ...s, status: "completed" } : s
-                    )
+                  setServers((prev3) =>
+                    prev3.map((s) =>
+                      s.id === serverId ? { ...s, status: "completed" } : s,
+                    ),
                   );
                 }, 10000);
               }, 1000);
             }
 
-            return { ...server, agentsUpdated: newAgentsUpdated, progress: newProgress };
+            return {
+              ...server,
+              agentsUpdated: newAgentsUpdated,
+              progress: newProgress,
+            };
           }
           return server;
-        })
+        }),
       );
     }, 1000);
 
     // Update overall progress based on all servers
     const progressInterval = setInterval(() => {
-      setServers(current => {
+      setServers((current) => {
         const totalAgents = current.reduce((sum, s) => sum + s.totalAgents, 0);
-        const totalUpdated = current.reduce((sum, s) => sum + s.agentsUpdated, 0);
-        const newOverallProgress = totalAgents > 0 ? (totalUpdated / totalAgents) * 100 : 0;
+        const totalUpdated = current.reduce(
+          (sum, s) => sum + s.agentsUpdated,
+          0,
+        );
+        const newOverallProgress =
+          totalAgents > 0 ? (totalUpdated / totalAgents) * 100 : 0;
         setOverallProgress(newOverallProgress);
 
         // Clear interval when all servers are completed
-        if (current.every(s => s.status === "completed")) {
+        if (current.every((s) => s.status === "completed")) {
           clearInterval(progressInterval);
         }
 
@@ -143,21 +163,31 @@ export default function ServerMigration() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "idle": return "bg-gray-100 text-gray-600";
-      case "updating": return "bg-blue-100 text-blue-600";
-      case "exe-running": return "bg-orange-100 text-orange-600";
-      case "completed": return "bg-green-100 text-green-600";
-      default: return "bg-gray-100 text-gray-600";
+      case "idle":
+        return "bg-gray-100 text-gray-600";
+      case "updating":
+        return "bg-blue-100 text-blue-600";
+      case "exe-running":
+        return "bg-orange-100 text-orange-600";
+      case "completed":
+        return "bg-green-100 text-green-600";
+      default:
+        return "bg-gray-100 text-gray-600";
     }
   };
 
   const getStatusText = (server: ServerStatus) => {
     switch (server.status) {
-      case "idle": return "Ready to migrate";
-      case "updating": return "Updating new server IP to agents";
-      case "exe-running": return "EXE run successful. Server switched.";
-      case "completed": return "Migration completed";
-      default: return "Unknown status";
+      case "idle":
+        return "Ready to migrate";
+      case "updating":
+        return "Updating new server IP to agents";
+      case "exe-running":
+        return "EXE run successful. Server switched.";
+      case "completed":
+        return "Migration completed";
+      default:
+        return "Unknown status";
     }
   };
 
@@ -181,8 +211,12 @@ export default function ServerMigration() {
                   <RefreshCw className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-xl font-semibold text-gray-900">Server Migration</h1>
-                  <p className="text-sm text-gray-600">Update agents with new server configuration</p>
+                  <h1 className="text-xl font-semibold text-gray-900">
+                    Server Migration
+                  </h1>
+                  <p className="text-sm text-gray-600">
+                    Update agents with new server configuration
+                  </p>
                 </div>
               </div>
             </div>
@@ -205,12 +239,16 @@ export default function ServerMigration() {
               <CardContent className="space-y-4">
                 {/* Server Count Selector */}
                 <div>
-                  <Label className="text-sm font-medium mb-3 block">Number of Servers</Label>
+                  <Label className="text-sm font-medium mb-3 block">
+                    Number of Servers
+                  </Label>
                   <div className="grid grid-cols-2 gap-2">
                     {[1, 2, 3, 4].map((count) => (
                       <Button
                         key={count}
-                        variant={selectedServers === count ? "default" : "outline"}
+                        variant={
+                          selectedServers === count ? "default" : "outline"
+                        }
                         size="sm"
                         onClick={() => setSelectedServers(count)}
                         disabled={migrationStarted}
@@ -226,10 +264,18 @@ export default function ServerMigration() {
                 <div className="space-y-3">
                   <Label className="text-sm font-medium">Server Status</Label>
                   {servers.map((server) => (
-                    <div key={server.id} className="p-3 border rounded-lg bg-white">
+                    <div
+                      key={server.id}
+                      className="p-3 border rounded-lg bg-white"
+                    >
                       <div className="flex items-center justify-between mb-2">
-                        <span className="font-medium text-sm">{server.name}</span>
-                        <Badge variant="outline" className={getStatusColor(server.status)}>
+                        <span className="font-medium text-sm">
+                          {server.name}
+                        </span>
+                        <Badge
+                          variant="outline"
+                          className={getStatusColor(server.status)}
+                        >
                           {server.status === "idle" && "Ready"}
                           {server.status === "updating" && "Updating"}
                           {server.status === "exe-running" && "EXE Running"}
@@ -237,9 +283,13 @@ export default function ServerMigration() {
                         </Badge>
                       </div>
                       {server.ip && (
-                        <p className="text-xs text-gray-600 mb-1">IP: {server.ip}</p>
+                        <p className="text-xs text-gray-600 mb-1">
+                          IP: {server.ip}
+                        </p>
                       )}
-                      <p className="text-xs text-gray-500">{getStatusText(server)}</p>
+                      <p className="text-xs text-gray-500">
+                        {getStatusText(server)}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -249,7 +299,7 @@ export default function ServerMigration() {
                   <Button
                     onClick={() => setShowMigrationInputs(true)}
                     className="w-full"
-                    disabled={servers.some(s => !s.ip || !s.fqdn)}
+                    disabled={servers.some((s) => !s.ip || !s.fqdn)}
                   >
                     <Play className="w-4 h-4 mr-2" />
                     Start Migration
@@ -266,37 +316,57 @@ export default function ServerMigration() {
                 <CardHeader>
                   <CardTitle>Server Configuration</CardTitle>
                   <p className="text-sm text-gray-600">
-                    Enter the new IP and FQDN for each server you want to migrate.
+                    Enter the new IP and FQDN for each server you want to
+                    migrate.
                   </p>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {servers.map((server) => (
-                      <div key={server.id} className="space-y-4 p-4 border rounded-lg">
+                      <div
+                        key={server.id}
+                        className="space-y-4 p-4 border rounded-lg"
+                      >
                         <div className="flex items-center gap-3 mb-4">
                           <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
                             <Monitor className="w-5 h-5 text-blue-600" />
                           </div>
                           <h3 className="font-semibold">{server.name}</h3>
                         </div>
-                        
+
                         <div className="space-y-3">
                           <div>
-                            <Label htmlFor={`ip-${server.id}`}>New IP Address</Label>
+                            <Label htmlFor={`ip-${server.id}`}>
+                              New IP Address
+                            </Label>
                             <Input
                               id={`ip-${server.id}`}
                               placeholder="e.g., 192.168.1.100"
                               value={server.ip}
-                              onChange={(e) => updateServerField(server.id, "ip", e.target.value)}
+                              onChange={(e) =>
+                                updateServerField(
+                                  server.id,
+                                  "ip",
+                                  e.target.value,
+                                )
+                              }
                             />
                           </div>
                           <div>
-                            <Label htmlFor={`fqdn-${server.id}`}>New FQDN</Label>
+                            <Label htmlFor={`fqdn-${server.id}`}>
+                              New FQDN
+                            </Label>
                             <Input
                               id={`fqdn-${server.id}`}
                               placeholder="e.g., server1.company.com"
                               value={server.fqdn}
-                              onChange={(e) => updateServerField(server.id, "fqdn", e.target.value)}
+                              onChange={(e) =>
+                                updateServerField(
+                                  server.id,
+                                  "fqdn",
+                                  e.target.value,
+                                )
+                              }
                             />
                           </div>
                         </div>
@@ -319,19 +389,29 @@ export default function ServerMigration() {
                 <CardContent>
                   <div className="space-y-4">
                     {servers.map((server) => (
-                      <div key={server.id} className="flex items-center justify-between p-4 border rounded-lg">
+                      <div
+                        key={server.id}
+                        className="flex items-center justify-between p-4 border rounded-lg"
+                      >
                         <div>
                           <h4 className="font-medium">{server.name}</h4>
-                          <p className="text-sm text-gray-600">IP: {server.ip}</p>
-                          <p className="text-sm text-gray-600">FQDN: {server.fqdn}</p>
+                          <p className="text-sm text-gray-600">
+                            IP: {server.ip}
+                          </p>
+                          <p className="text-sm text-gray-600">
+                            FQDN: {server.fqdn}
+                          </p>
                         </div>
                         <Badge variant="outline">Ready</Badge>
                       </div>
                     ))}
                   </div>
-                  
+
                   <div className="flex gap-3 mt-6">
-                    <Button variant="outline" onClick={() => setShowMigrationInputs(false)}>
+                    <Button
+                      variant="outline"
+                      onClick={() => setShowMigrationInputs(false)}
+                    >
                       Back to Edit
                     </Button>
                     <Button onClick={startMigration} className="flex-1">
@@ -367,10 +447,18 @@ export default function ServerMigration() {
 
                       {/* Agent Update Details */}
                       <div className="mt-4 pt-4 border-t border-gray-200">
-                        <h4 className="text-sm font-medium mb-3">Agent Updates</h4>
+                        <h4 className="text-sm font-medium mb-3">
+                          Agent Updates
+                        </h4>
                         <div className="text-sm">
                           <span className="font-medium">
-                            {servers.reduce((sum, s) => sum + s.agentsUpdated, 0)} of {servers.reduce((sum, s) => sum + s.totalAgents, 0)} agents updated
+                            {servers.reduce(
+                              (sum, s) => sum + s.agentsUpdated,
+                              0,
+                            )}{" "}
+                            of{" "}
+                            {servers.reduce((sum, s) => sum + s.totalAgents, 0)}{" "}
+                            agents updated
                           </span>
                         </div>
                       </div>
@@ -396,7 +484,9 @@ export default function ServerMigration() {
                         </Badge>
                       </div>
                       <div className="text-sm text-gray-600">
-                        <p>IP: {server.ip} | FQDN: {server.fqdn}</p>
+                        <p>
+                          IP: {server.ip} | FQDN: {server.fqdn}
+                        </p>
                       </div>
                     </CardHeader>
                     <CardContent>
@@ -409,7 +499,8 @@ export default function ServerMigration() {
                             </span>
                           </div>
                           <p className="text-xs text-gray-500">
-                            Agents are being updated with new server configuration...
+                            Agents are being updated with new server
+                            configuration...
                           </p>
                         </div>
                       )}
@@ -418,14 +509,17 @@ export default function ServerMigration() {
                         <div className="space-y-3">
                           <div className="flex items-center gap-2">
                             <Settings className="w-4 h-4 text-orange-600" />
-                            <span className="text-sm font-medium">All agents updated</span>
+                            <span className="text-sm font-medium">
+                              All agents updated
+                            </span>
                           </div>
                           <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
                             <p className="text-sm text-orange-800 font-medium mb-2">
                               Run EXE on this server
                             </p>
                             <p className="text-xs text-orange-700">
-                              Please execute the server switch command on {server.name}
+                              Please execute the server switch command on{" "}
+                              {server.name}
                             </p>
                           </div>
                         </div>
