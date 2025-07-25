@@ -28,6 +28,7 @@ const App = () => (
           <Route path="/failover" element={<FailoverConfig />} />
           <Route path="/standby" element={<StandbyPage />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/server-migration" element={<ServerMigration />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
