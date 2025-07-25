@@ -9,8 +9,14 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import PreCheck from "./pages/PreCheck";
 import FailoverConfig from "./pages/FailoverConfig";
+<<<<<<< HEAD
 import ValidateArchitecture from "./pages/ValidateArchitecture";
 import Test from "./pages/Test";
+=======
+import StandbyPage from "./pages/StandbyPage";
+import Dashboard from "./pages/Dashboard";
+import ServerMigration from "./pages/ServerMigration";
+>>>>>>> origin/main
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -25,8 +31,14 @@ const App = () => (
           <Route path="/" element={<PreCheck />} />
           <Route path="/troubleshoot" element={<Index />} />
           <Route path="/failover" element={<FailoverConfig />} />
+<<<<<<< HEAD
           <Route path="/validate-architecture" element={<ValidateArchitecture />} />
           <Route path="/test" element={<Test />} />
+=======
+          <Route path="/standby" element={<StandbyPage />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/server-migration" element={<ServerMigration />} />
+>>>>>>> origin/main
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

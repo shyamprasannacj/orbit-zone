@@ -653,106 +653,204 @@ export default function FailoverConfig() {
             {/* Dynamic diagram layout */}
             <div className="flex flex-col items-center gap-8">
               {/* Server Groups */}
-              <div className="flex justify-center gap-12">
-                {/* Server Group 1 - Primary & Secondary */}
-                <div className="relative">
-                  {/* Virtual IP 1 Group Box */}
-                  <div className="absolute -inset-4 border-2 border-dashed border-purple-300 rounded-xl bg-purple-50/30">
-                    <div className="absolute -top-3 left-4 bg-purple-100 px-3 py-1 rounded-full text-xs font-semibold text-purple-700">
-                      Virtual IP 1 Group
-                    </div>
-                  </div>
-
-                  <div className="bg-white rounded-2xl border-2 border-blue-200 p-6 shadow-lg min-w-[320px]">
-                    <div className="space-y-6">
-                      {/* Primary Server */}
-                      <div className="flex flex-col items-center">
-                        <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-md mb-3">
-                          <Monitor className="w-8 h-8 text-white" />
-                          <div className="absolute top-1 right-1 w-2 h-2 bg-emerald-300 rounded-full animate-pulse"></div>
-                        </div>
-                        <span className="font-bold text-sm text-center mb-3">
-                          Primary Server
-                        </span>
-                        <div className="w-full space-y-2">
-                          <input
-                            type="text"
-                            placeholder="IP Address"
-                            value={formData.primaryServerIP}
-                            onChange={(e) =>
-                              setFormData({
-                                ...formData,
-                                primaryServerIP: e.target.value,
-                              })
-                            }
-                            className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                          />
-                          <input
-                            type="text"
-                            placeholder="FQDN"
-                            value={formData.primaryFQDN}
-                            onChange={(e) =>
-                              setFormData({
-                                ...formData,
-                                primaryFQDN: e.target.value,
-                              })
-                            }
-                            className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                          />
+              <div
+                className={`flex justify-center ${subnetConfiguration === "different" ? "flex-col gap-8" : "gap-12"}`}
+              >
+                {subnetConfiguration === "different" ? (
+                  <>
+                    {/* Group 1 - Primary Server Only */}
+                    <div className="relative w-full max-w-md">
+                      <div className="absolute -inset-4 border-2 border-dashed border-green-300 rounded-xl bg-green-50/30">
+                        <div className="absolute -top-3 left-4 bg-green-100 px-3 py-1 rounded-full text-xs font-semibold text-green-700">
+                          Primary Group
                         </div>
                       </div>
 
-                      {/* Secondary Server */}
-                      <div className="flex flex-col items-center">
-                        <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-md mb-3">
-                          <Monitor className="w-8 h-8 text-white" />
-                        </div>
-                        <span className="font-bold text-sm text-center mb-3">
-                          Secondary Server
-                        </span>
-                        <div className="w-full space-y-2">
-                          <input
-                            type="text"
-                            placeholder="IP Address"
-                            value={formData.secondaryServerIP}
-                            onChange={(e) =>
-                              handleSecondaryIPChange(e.target.value)
-                            }
-                            className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                          />
-                          <input
-                            type="text"
-                            placeholder="FQDN"
-                            value={formData.secondaryFQDN}
-                            onChange={(e) =>
-                              setFormData({
-                                ...formData,
-                                secondaryFQDN: e.target.value,
-                              })
-                            }
-                            className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                          />
+                      <div className="bg-white rounded-2xl border-2 border-green-200 p-6 shadow-lg">
+                        <div className="flex flex-col items-center">
+                          <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-md mb-3 relative">
+                            <Monitor className="w-8 h-8 text-white" />
+                            <div className="absolute top-1 right-1 w-2 h-2 bg-emerald-300 rounded-full animate-pulse"></div>
+                          </div>
+                          <span className="font-bold text-sm text-center mb-3">
+                            Primary Server
+                          </span>
+                          <div className="w-full space-y-2">
+                            <input
+                              type="text"
+                              placeholder="IP Address"
+                              value={formData.primaryServerIP}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  primaryServerIP: e.target.value,
+                                })
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            />
+                            <input
+                              type="text"
+                              placeholder="FQDN"
+                              value={formData.primaryFQDN}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  primaryFQDN: e.target.value,
+                                })
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            />
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Virtual IP 1 Input */}
-                  {numServers >= 2 && (
-                    <div className="mt-4 bg-purple-100 border border-purple-300 rounded-lg p-3">
-                      <label className="block text-xs font-medium text-purple-800 mb-1">
-                        Virtual IP 1
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g., 192.168.1.150"
-                        value={formData.virtualIP}
-                        onChange={(e) => handleVirtualIPChange(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-purple-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                      />
+                    {/* Group 2 - Secondary Server Only */}
+                    <div className="relative w-full max-w-md">
+                      <div className="absolute -inset-4 border-2 border-dashed border-orange-300 rounded-xl bg-orange-50/30">
+                        <div className="absolute -top-3 left-4 bg-orange-100 px-3 py-1 rounded-full text-xs font-semibold text-orange-700">
+                          Secondary Group
+                        </div>
+                      </div>
+
+                      <div className="bg-white rounded-2xl border-2 border-orange-200 p-6 shadow-lg">
+                        <div className="flex flex-col items-center">
+                          <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-md mb-3">
+                            <Monitor className="w-8 h-8 text-white" />
+                          </div>
+                          <span className="font-bold text-sm text-center mb-3">
+                            Secondary Server
+                          </span>
+                          <div className="w-full space-y-2">
+                            <input
+                              type="text"
+                              placeholder="IP Address"
+                              value={formData.secondaryServerIP}
+                              onChange={(e) =>
+                                handleSecondaryIPChange(e.target.value)
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            />
+                            <input
+                              type="text"
+                              placeholder="FQDN"
+                              value={formData.secondaryFQDN}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  secondaryFQDN: e.target.value,
+                                })
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            />
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  )}
-                </div>
+                  </>
+                ) : (
+                  /* Same Subnet - Single Group */
+                  <div className="relative">
+                    {/* Virtual IP 1 Group Box */}
+                    <div className="absolute -inset-4 border-2 border-dashed border-purple-300 rounded-xl bg-purple-50/30">
+                      <div className="absolute -top-3 left-4 bg-purple-100 px-3 py-1 rounded-full text-xs font-semibold text-purple-700">
+                        Virtual IP 1 Group
+                      </div>
+                    </div>
+
+                    <div className="bg-white rounded-2xl border-2 border-blue-200 p-6 shadow-lg min-w-[320px]">
+                      <div className="space-y-6">
+                        {/* Primary Server */}
+                        <div className="flex flex-col items-center">
+                          <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-md mb-3">
+                            <Monitor className="w-8 h-8 text-white" />
+                            <div className="absolute top-1 right-1 w-2 h-2 bg-emerald-300 rounded-full animate-pulse"></div>
+                          </div>
+                          <span className="font-bold text-sm text-center mb-3">
+                            Primary Server
+                          </span>
+                          <div className="w-full space-y-2">
+                            <input
+                              type="text"
+                              placeholder="IP Address"
+                              value={formData.primaryServerIP}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  primaryServerIP: e.target.value,
+                                })
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            />
+                            <input
+                              type="text"
+                              placeholder="FQDN"
+                              value={formData.primaryFQDN}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  primaryFQDN: e.target.value,
+                                })
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            />
+                          </div>
+                        </div>
+
+                        {/* Secondary Server */}
+                        <div className="flex flex-col items-center">
+                          <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-md mb-3">
+                            <Monitor className="w-8 h-8 text-white" />
+                          </div>
+                          <span className="font-bold text-sm text-center mb-3">
+                            Secondary Server
+                          </span>
+                          <div className="w-full space-y-2">
+                            <input
+                              type="text"
+                              placeholder="IP Address"
+                              value={formData.secondaryServerIP}
+                              onChange={(e) =>
+                                handleSecondaryIPChange(e.target.value)
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            />
+                            <input
+                              type="text"
+                              placeholder="FQDN"
+                              value={formData.secondaryFQDN}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  secondaryFQDN: e.target.value,
+                                })
+                              }
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Virtual IP 1 Input */}
+                    {numServers >= 2 && subnetConfiguration === "same" && (
+                      <div className="mt-4 bg-purple-100 border border-purple-300 rounded-lg p-3">
+                        <label className="block text-xs font-medium text-purple-800 mb-1">
+                          Virtual IP 1
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g., 192.168.1.150"
+                          value={formData.virtualIP}
+                          onChange={(e) =>
+                            handleVirtualIPChange(e.target.value)
+                          }
+                          className="w-full px-3 py-2 text-xs border border-purple-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* Server Group 2 - Third & Fourth (for 3+ servers) */}
                 {numServers >= 3 && (
@@ -1351,51 +1449,120 @@ export default function FailoverConfig() {
   const [activationSteps, setActivationSteps] = useState([
     {
       id: 1,
-      title: "Clone Server",
-      description: "Automatically cloning server configuration and data",
-      status: "pending" as "pending" | "running" | "completed",
-      icon: <Database className="w-5 h-5" />,
+      title: "Run Integration exe",
+      description: "Executing integration process on the failover server",
+      status: "pending" as
+        | "pending"
+        | "running"
+        | "completed"
+        | "pulling"
+        | "success",
+      icon: <Play className="w-5 h-5" />,
     },
     {
       id: 2,
-      title: "Run Integration",
-      description: "Execute IntegrateNode.exe on the failover server",
-      status: "pending" as "pending" | "running" | "completed",
-      icon: <Play className="w-5 h-5" />,
+      title: "Pull server files from primary",
+      description:
+        "Downloading configuration and data files from primary server",
+      status: "pending" as
+        | "pending"
+        | "running"
+        | "completed"
+        | "pulling"
+        | "success",
+      icon: <FolderOpen className="w-5 h-5" />,
+    },
+    {
+      id: 3,
+      title: "Secondary server status",
+      description: "Failover server services are now running and operational",
+      status: "pending" as
+        | "pending"
+        | "running"
+        | "completed"
+        | "pulling"
+        | "success",
+      icon: <CheckCircle className="w-5 h-5" />,
     },
   ]);
+
+  const [integrationMessage, setIntegrationMessage] = useState<string>("");
+  const [showActionRequired, setShowActionRequired] = useState(false);
+  const [actionCompleted, setActionCompleted] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [showPulling, setShowPulling] = useState(false);
+  const [showDashboard, setShowDashboard] = useState(false);
+  const [progressPercentage, setProgressPercentage] = useState(0);
 
   const [activationStarted, setActivationStarted] = useState(false);
 
   const startActivationProcess = async () => {
     setActivationStarted(true);
 
-    // Step 1: Clone Server
+    // Step 1: Run Integration exe - show action required
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "running" } : step,
       ),
     );
+    setShowActionRequired(true);
 
-    // Simulate cloning process
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-
+    await new Promise((resolve) => setTimeout(resolve, 8000));
+    setActionCompleted(true);
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "completed" } : step,
       ),
     );
 
-    // Step 2: Ready for IntegrateNode.exe
+    // Step 2: Pull server files from primary
     setActivationSteps((prev) =>
       prev.map((step) =>
-        step.id === 2 ? { ...step, status: "pending" } : step,
+        step.id === 2 ? { ...step, status: "running" } : step,
       ),
+    );
+
+    // Animate progress bar from 0% to 100%
+    setProgressPercentage(0);
+    const progressInterval = setInterval(() => {
+      setProgressPercentage((prev) => {
+        if (prev >= 100) {
+          clearInterval(progressInterval);
+          return 100;
+        }
+        return prev + 2;
+      });
+    }, 80); // Updates every 80ms to reach 100% in 4 seconds
+
+    await new Promise((resolve) => setTimeout(resolve, 4000));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 2 ? { ...step, status: "completed" } : step,
+      ),
+    );
+
+    // Step 3: Server started successfully - show dashboard access
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 3 ? { ...step, status: "running" } : step,
+      ),
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 3 ? { ...step, status: "completed" } : step,
+      ),
+    );
+    setShowDashboard(true);
+
+    setIntegrationMessage(
+      "Failover activation completed successfully! Dashboard access granted.",
     );
   };
 
   React.useEffect(() => {
-    if (currentStep === 3 && !activationStarted) {
+    if (currentStep === 4 && !activationStarted) {
       startActivationProcess();
     }
   }, [currentStep]);
@@ -1418,99 +1585,224 @@ export default function FailoverConfig() {
           </button>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-4">
           {activationSteps.map((step, index) => (
             <div
               key={step.id}
-              className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm"
+              className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm"
             >
               <div className="flex items-start gap-4">
-                <div
-                  className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                    step.status === "completed"
-                      ? "bg-green-100 text-green-600"
-                      : step.status === "running"
-                        ? "bg-blue-100 text-blue-600"
-                        : "bg-gray-100 text-gray-400"
-                  }`}
-                >
-                  {step.status === "completed" ? (
-                    <CheckCircle className="w-6 h-6" />
-                  ) : step.status === "running" ? (
-                    <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                  ) : (
-                    <div className="scale-125">{step.icon}</div>
-                  )}
+                {/* Step Number Circle */}
+                <div className="flex-shrink-0">
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
+                      step.status === "completed"
+                        ? "bg-green-100 text-green-600"
+                        : step.status === "running"
+                          ? "bg-blue-100 text-blue-600"
+                          : "bg-gray-100 text-gray-500"
+                    }`}
+                  >
+                    {step.status === "running" ? (
+                      <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                    ) : (
+                      step.id
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
-                    <h3 className="text-lg font-semibold text-gray-900">
-                      Step {step.id}: {step.title}
+                  <div className="flex items-center gap-3 mb-1">
+                    <div className="scale-90 text-blue-600">{step.icon}</div>
+                    <h3 className="text-base font-semibold text-gray-900">
+                      {step.title}
                     </h3>
-                    {step.status === "completed" && (
-                      <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
-                        Completed
-                      </span>
-                    )}
-                    {step.status === "running" && (
-                      <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">
-                        In Progress
-                      </span>
-                    )}
                   </div>
-                  <p className="text-gray-600 mb-4">{step.description}</p>
+                  <p className="text-gray-600 text-sm">{step.description}</p>
 
-                  {step.id === 1 && step.status === "running" && (
-                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                        <span className="text-blue-800 font-medium">
-                          Cloning in progress...
-                        </span>
-                      </div>
-                      <p className="text-blue-700 text-sm">
-                        Copying server configuration, database, and application
-                        files to failover server
-                      </p>
-                    </div>
-                  )}
-
-                  {step.id === 1 && step.status === "completed" && (
-                    <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                      <div className="flex items-center gap-2 mb-2">
-                        <CheckCircle className="w-4 h-4 text-green-600" />
-                        <span className="text-green-800 font-medium">
-                          Server cloned successfully
-                        </span>
-                      </div>
-                      <p className="text-green-700 text-sm">
-                        All server data has been replicated to the failover
-                        server
-                      </p>
-                    </div>
-                  )}
-
+                  {/* Progress Bar for Step 2 */}
                   {step.id === 2 &&
-                    activationSteps[0].status === "completed" && (
-                      <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    (step.status === "running" ||
+                      step.status === "completed") && (
+                      <div
+                        className={`mt-3 rounded-lg p-4 ${
+                          step.status === "completed"
+                            ? "bg-green-50 border border-green-200"
+                            : "bg-blue-50 border border-blue-200"
+                        }`}
+                      >
                         <div className="flex items-center gap-2 mb-3">
-                          <AlertCircle className="w-5 h-5 text-yellow-600" />
-                          <span className="text-yellow-800 font-medium">
-                            Action Required
+                          {step.status === "running" ? (
+                            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                          ) : (
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                          )}
+                          <span
+                            className={`font-medium ${
+                              step.status === "completed"
+                                ? "text-green-800"
+                                : "text-blue-800"
+                            }`}
+                          >
+                            files are getting pulled by the secondary
                           </span>
                         </div>
-                        <p className="text-yellow-800 mb-3">
-                          Please run the following command on your failover
-                          server:
-                        </p>
-                        <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm">
-                          .\IntegrateNode.exe
+                        <div className="mb-2">
+                          <div
+                            className={`flex justify-between text-sm mb-1 ${
+                              step.status === "completed"
+                                ? "text-green-700"
+                                : "text-blue-700"
+                            }`}
+                          >
+                            <span>Progress</span>
+                            <span>
+                              {step.status === "completed"
+                                ? "100"
+                                : progressPercentage}
+                              %
+                            </span>
+                          </div>
+                          <div
+                            className={`w-full rounded-full h-3 ${
+                              step.status === "completed"
+                                ? "bg-green-200"
+                                : "bg-blue-200"
+                            }`}
+                          >
+                            <div
+                              className={`h-3 rounded-full transition-all duration-300 ease-out ${
+                                step.status === "completed"
+                                  ? "bg-green-600"
+                                  : "bg-blue-600"
+                              }`}
+                              style={{
+                                width: `${step.status === "completed" ? "100" : progressPercentage}%`,
+                              }}
+                            ></div>
+                          </div>
                         </div>
-                        <p className="text-yellow-700 text-sm mt-2">
-                          Execute this command from the failover server's
-                          installation directory
+                        <p
+                          className={`text-sm ${
+                            step.status === "completed"
+                              ? "text-green-700"
+                              : "text-blue-700"
+                          }`}
+                        >
+                          Transferring configuration files and data from
+                          192.168.1.10
                         </p>
+                      </div>
+                    )}
+
+                  {/* Action Required for Step 1 */}
+                  {step.id === 1 && showActionRequired && (
+                    <div
+                      className={`mt-3 border rounded-lg p-4 transition-all duration-300 ${
+                        actionCompleted
+                          ? "bg-green-50 border-green-200"
+                          : "bg-yellow-50 border-yellow-200"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 mb-3">
+                        {actionCompleted ? (
+                          <CheckCircle className="w-5 h-5 text-green-600" />
+                        ) : (
+                          <AlertCircle className="w-5 h-5 text-yellow-600" />
+                        )}
+                        <span
+                          className={`font-medium ${
+                            actionCompleted
+                              ? "text-green-800"
+                              : "text-yellow-800"
+                          }`}
+                        >
+                          {actionCompleted
+                            ? "Action Completed"
+                            : "Action Required"}
+                        </span>
+                      </div>
+                      <p
+                        className={`mb-3 ${
+                          actionCompleted ? "text-green-800" : "text-yellow-800"
+                        }`}
+                      >
+                        Please run the following command on your failover
+                        server:
+                      </p>
+                      <div
+                        className={`bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm ${
+                          actionCompleted ? "opacity-60" : ""
+                        }`}
+                      >
+                        .\IntegrateNode.exe
+                      </div>
+                      <p
+                        className={`text-sm mt-2 ${
+                          actionCompleted ? "text-green-700" : "text-yellow-700"
+                        }`}
+                      >
+                        Execute this command from the failover server's
+                        installation directory
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Server Status for Step 3 */}
+                  {step.id === 3 &&
+                    (step.status === "running" ||
+                      step.status === "completed") && (
+                      <div
+                        className={`mt-3 rounded-lg p-4 ${
+                          step.status === "completed"
+                            ? "bg-green-50 border border-green-200"
+                            : "bg-blue-50 border border-blue-200"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 mb-3">
+                          {step.status === "running" ? (
+                            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                          ) : (
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                          )}
+                          <span
+                            className={`font-medium ${
+                              step.status === "completed"
+                                ? "text-green-800"
+                                : "text-blue-800"
+                            }`}
+                          >
+                            {step.status === "completed"
+                              ? "Server started successfully"
+                              : "Starting secondary server..."}
+                          </span>
+                        </div>
+                        <p
+                          className={`text-sm ${
+                            step.status === "completed"
+                              ? "text-green-700"
+                              : "text-blue-700"
+                          }`}
+                        >
+                          {step.status === "completed"
+                            ? "Secondary server is now operational and ready to handle requests."
+                            : "Initializing secondary server services and configurations."}
+                        </p>
+
+                        {/* Dashboard Access - only when completed */}
+                        {step.status === "completed" && showDashboard && (
+                          <div className="mt-3 pt-3 border-t border-green-200">
+                            <button
+                              onClick={() =>
+                                (window.location.href = "/dashboard")
+                              }
+                              className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
+                            >
+                              <Monitor className="w-4 h-4" />
+                              Access Dashboard
+                            </button>
+                          </div>
+                        )}
                       </div>
                     )}
                 </div>
