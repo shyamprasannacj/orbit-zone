@@ -1620,27 +1620,45 @@ export default function FailoverConfig() {
                   <p className="text-gray-600 text-sm">{step.description}</p>
 
                   {/* Progress Bar for Step 2 */}
-                  {step.id === 2 && step.status === "running" && (
-                    <div className="mt-3 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  {step.id === 2 && (step.status === "running" || step.status === "completed") && (
+                    <div className={`mt-3 rounded-lg p-4 ${
+                      step.status === "completed"
+                        ? "bg-green-50 border border-green-200"
+                        : "bg-blue-50 border border-blue-200"
+                    }`}>
                       <div className="flex items-center gap-2 mb-3">
-                        <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                        <span className="text-blue-800 font-medium">
-                          Downloading files from primary server...
+                        {step.status === "running" ? (
+                          <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                        ) : (
+                          <CheckCircle className="w-4 h-4 text-green-600" />
+                        )}
+                        <span className={`font-medium ${
+                          step.status === "completed" ? "text-green-800" : "text-blue-800"
+                        }`}>
+                          files are getting pulled by the secondary
                         </span>
                       </div>
                       <div className="mb-2">
-                        <div className="flex justify-between text-sm text-blue-700 mb-1">
+                        <div className={`flex justify-between text-sm mb-1 ${
+                          step.status === "completed" ? "text-green-700" : "text-blue-700"
+                        }`}>
                           <span>Progress</span>
-                          <span>{progressPercentage}%</span>
+                          <span>{step.status === "completed" ? "100" : progressPercentage}%</span>
                         </div>
-                        <div className="w-full bg-blue-200 rounded-full h-3">
+                        <div className={`w-full rounded-full h-3 ${
+                          step.status === "completed" ? "bg-green-200" : "bg-blue-200"
+                        }`}>
                           <div
-                            className="bg-blue-600 h-3 rounded-full transition-all duration-300 ease-out"
-                            style={{ width: `${progressPercentage}%` }}
+                            className={`h-3 rounded-full transition-all duration-300 ease-out ${
+                              step.status === "completed" ? "bg-green-600" : "bg-blue-600"
+                            }`}
+                            style={{ width: `${step.status === "completed" ? "100" : progressPercentage}%` }}
                           ></div>
                         </div>
                       </div>
-                      <p className="text-blue-700 text-sm">
+                      <p className={`text-sm ${
+                        step.status === "completed" ? "text-green-700" : "text-blue-700"
+                      }`}>
                         Transferring configuration files and data from 192.168.1.10
                       </p>
                     </div>
