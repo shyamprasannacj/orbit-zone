@@ -398,7 +398,6 @@ export default function ServerMigration() {
                               Updating agents: {server.agentsUpdated} of {server.totalAgents}
                             </span>
                           </div>
-                          <Progress value={server.progress} className="h-3" />
                           <p className="text-xs text-gray-500">
                             Agents are being updated with new server configuration...
                           </p>
