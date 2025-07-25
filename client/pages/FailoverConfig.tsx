@@ -1449,8 +1449,8 @@ export default function FailoverConfig() {
   const [activationSteps, setActivationSteps] = useState([
     {
       id: 1,
-      title: "Run Integration",
-      description: "Execute IntegrateNode.exe on the failover server",
+      title: "Run Integration exe",
+      description: "Executing integration process on the failover server",
       status: "pending" as
         | "pending"
         | "running"
@@ -1458,6 +1458,31 @@ export default function FailoverConfig() {
         | "pulling"
         | "success",
       icon: <Play className="w-5 h-5" />,
+    },
+    {
+      id: 2,
+      title: "Pull server files from primary",
+      description:
+        "Downloading configuration and data files from primary server",
+      status: "pending" as
+        | "pending"
+        | "running"
+        | "completed"
+        | "pulling"
+        | "success",
+      icon: <FolderOpen className="w-5 h-5" />,
+    },
+    {
+      id: 3,
+      title: "Secondary server status",
+      description: "Failover server services are now running and operational",
+      status: "pending" as
+        | "pending"
+        | "running"
+        | "completed"
+        | "pulling"
+        | "success",
+      icon: <CheckCircle className="w-5 h-5" />,
     },
   ]);
 
@@ -1467,41 +1492,72 @@ export default function FailoverConfig() {
   const [showSuccess, setShowSuccess] = useState(false);
   const [showPulling, setShowPulling] = useState(false);
   const [showDashboard, setShowDashboard] = useState(false);
+  const [progressPercentage, setProgressPercentage] = useState(0);
 
   const [activationStarted, setActivationStarted] = useState(false);
 
   const startActivationProcess = async () => {
     setActivationStarted(true);
 
-    // Immediately show Action Required
-    setShowActionRequired(true);
+    // Step 1: Run Integration exe - show action required
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "running" } : step,
       ),
     );
+    setShowActionRequired(true);
 
-    // After 10 seconds: mark action as completed and show success
-    await new Promise((resolve) => setTimeout(resolve, 10000));
+    await new Promise((resolve) => setTimeout(resolve, 8000));
     setActionCompleted(true);
-    setShowSuccess(true);
-    setIntegrationMessage("Execution successful! Integration completed.");
-
-    // After 10 more seconds: show failover pulling changes (in progress)
-    await new Promise((resolve) => setTimeout(resolve, 10000));
-    setShowPulling(true);
-    setIntegrationMessage("Failover is pulling the changes...");
-
-    // After 10 more seconds: show setup configured successfully
-    await new Promise((resolve) => setTimeout(resolve, 10000));
-    setShowDashboard(true);
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "completed" } : step,
       ),
     );
+
+    // Step 2: Pull server files from primary
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 2 ? { ...step, status: "running" } : step,
+      ),
+    );
+
+    // Animate progress bar from 0% to 100%
+    setProgressPercentage(0);
+    const progressInterval = setInterval(() => {
+      setProgressPercentage((prev) => {
+        if (prev >= 100) {
+          clearInterval(progressInterval);
+          return 100;
+        }
+        return prev + 2;
+      });
+    }, 80); // Updates every 80ms to reach 100% in 4 seconds
+
+    await new Promise((resolve) => setTimeout(resolve, 4000));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 2 ? { ...step, status: "completed" } : step,
+      ),
+    );
+
+    // Step 3: Server started successfully - show dashboard access
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 3 ? { ...step, status: "running" } : step,
+      ),
+    );
+
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 3 ? { ...step, status: "completed" } : step,
+      ),
+    );
+    setShowDashboard(true);
+
     setIntegrationMessage(
-      "Setup configured successfully! Click here to access the dashboard.",
+      "Failover activation completed successfully! Dashboard access granted.",
     );
   };
 
@@ -1529,167 +1585,226 @@ export default function FailoverConfig() {
           </button>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-4">
           {activationSteps.map((step, index) => (
             <div
               key={step.id}
-              className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm"
+              className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm"
             >
               <div className="flex items-start gap-4">
-                <div
-                  className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                    step.status === "completed"
-                      ? "bg-green-100 text-green-600"
-                      : step.status === "running"
-                        ? "bg-blue-100 text-blue-600"
-                        : "bg-gray-100 text-gray-400"
-                  }`}
-                >
-                  {step.status === "completed" ? (
-                    <CheckCircle className="w-6 h-6" />
-                  ) : step.status === "running" ? (
-                    showDashboard ? (
-                      <CheckCircle className="w-6 h-6" />
+                {/* Step Number Circle */}
+                <div className="flex-shrink-0">
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
+                      step.status === "completed"
+                        ? "bg-green-100 text-green-600"
+                        : step.status === "running"
+                          ? "bg-blue-100 text-blue-600"
+                          : "bg-gray-100 text-gray-500"
+                    }`}
+                  >
+                    {step.status === "running" ? (
+                      <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
                     ) : (
-                      <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                    )
-                  ) : (
-                    <div className="scale-125">{step.icon}</div>
-                  )}
+                      step.id
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
-                    <h3 className="text-lg font-semibold text-gray-900">
+                  <div className="flex items-center gap-3 mb-1">
+                    <div className="scale-90 text-blue-600">{step.icon}</div>
+                    <h3 className="text-base font-semibold text-gray-900">
                       {step.title}
                     </h3>
-                    {step.status === "completed" && (
-                      <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
-                        Completed
-                      </span>
-                    )}
-                    {step.status === "running" && !showDashboard && (
-                      <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">
-                        In Progress
-                      </span>
-                    )}
                   </div>
-                  <p className="text-gray-600 mb-4">{step.description}</p>
+                  <p className="text-gray-600 text-sm">{step.description}</p>
 
-                  <div className="space-y-4">
-                    {/* Action Required box - always visible once shown */}
-                    {showActionRequired && (
+                  {/* Progress Bar for Step 2 */}
+                  {step.id === 2 &&
+                    (step.status === "running" ||
+                      step.status === "completed") && (
                       <div
-                        className={`border rounded-lg p-4 transition-all duration-300 ${
-                          actionCompleted
-                            ? "bg-green-50 border-green-200"
-                            : "bg-yellow-50 border-yellow-200"
+                        className={`mt-3 rounded-lg p-4 ${
+                          step.status === "completed"
+                            ? "bg-green-50 border border-green-200"
+                            : "bg-blue-50 border border-blue-200"
                         }`}
                       >
                         <div className="flex items-center gap-2 mb-3">
-                          {actionCompleted ? (
-                            <CheckCircle className="w-5 h-5 text-green-600" />
+                          {step.status === "running" ? (
+                            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
                           ) : (
-                            <AlertCircle className="w-5 h-5 text-yellow-600" />
+                            <CheckCircle className="w-4 h-4 text-green-600" />
                           )}
                           <span
                             className={`font-medium ${
-                              actionCompleted
-                                ? "text-green-800 line-through"
-                                : "text-yellow-800"
+                              step.status === "completed"
+                                ? "text-green-800"
+                                : "text-blue-800"
                             }`}
                           >
-                            {actionCompleted
-                              ? "Action Completed"
-                              : "Action Required"}
+                            files are getting pulled by the secondary
                           </span>
                         </div>
+                        <div className="mb-2">
+                          <div
+                            className={`flex justify-between text-sm mb-1 ${
+                              step.status === "completed"
+                                ? "text-green-700"
+                                : "text-blue-700"
+                            }`}
+                          >
+                            <span>Progress</span>
+                            <span>
+                              {step.status === "completed"
+                                ? "100"
+                                : progressPercentage}
+                              %
+                            </span>
+                          </div>
+                          <div
+                            className={`w-full rounded-full h-3 ${
+                              step.status === "completed"
+                                ? "bg-green-200"
+                                : "bg-blue-200"
+                            }`}
+                          >
+                            <div
+                              className={`h-3 rounded-full transition-all duration-300 ease-out ${
+                                step.status === "completed"
+                                  ? "bg-green-600"
+                                  : "bg-blue-600"
+                              }`}
+                              style={{
+                                width: `${step.status === "completed" ? "100" : progressPercentage}%`,
+                              }}
+                            ></div>
+                          </div>
+                        </div>
                         <p
-                          className={`mb-3 ${
+                          className={`text-sm ${
+                            step.status === "completed"
+                              ? "text-green-700"
+                              : "text-blue-700"
+                          }`}
+                        >
+                          Transferring configuration files and data from
+                          192.168.1.10
+                        </p>
+                      </div>
+                    )}
+
+                  {/* Action Required for Step 1 */}
+                  {step.id === 1 && showActionRequired && (
+                    <div
+                      className={`mt-3 border rounded-lg p-4 transition-all duration-300 ${
+                        actionCompleted
+                          ? "bg-green-50 border-green-200"
+                          : "bg-yellow-50 border-yellow-200"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 mb-3">
+                        {actionCompleted ? (
+                          <CheckCircle className="w-5 h-5 text-green-600" />
+                        ) : (
+                          <AlertCircle className="w-5 h-5 text-yellow-600" />
+                        )}
+                        <span
+                          className={`font-medium ${
                             actionCompleted
-                              ? "text-green-800 line-through"
+                              ? "text-green-800"
                               : "text-yellow-800"
                           }`}
                         >
-                          Please run the following command on your failover
-                          server:
-                        </p>
-                        <div
-                          className={`bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm ${
-                            actionCompleted ? "opacity-60" : ""
-                          }`}
-                        >
-                          .\IntegrateNode.exe
+                          {actionCompleted
+                            ? "Action Completed"
+                            : "Action Required"}
+                        </span>
+                      </div>
+                      <p
+                        className={`mb-3 ${
+                          actionCompleted ? "text-green-800" : "text-yellow-800"
+                        }`}
+                      >
+                        Please run the following command on your failover
+                        server:
+                      </p>
+                      <div
+                        className={`bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm ${
+                          actionCompleted ? "opacity-60" : ""
+                        }`}
+                      >
+                        .\IntegrateNode.exe
+                      </div>
+                      <p
+                        className={`text-sm mt-2 ${
+                          actionCompleted ? "text-green-700" : "text-yellow-700"
+                        }`}
+                      >
+                        Execute this command from the failover server's
+                        installation directory
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Server Status for Step 3 */}
+                  {step.id === 3 &&
+                    (step.status === "running" ||
+                      step.status === "completed") && (
+                      <div
+                        className={`mt-3 rounded-lg p-4 ${
+                          step.status === "completed"
+                            ? "bg-green-50 border border-green-200"
+                            : "bg-blue-50 border border-blue-200"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 mb-3">
+                          {step.status === "running" ? (
+                            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                          ) : (
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                          )}
+                          <span
+                            className={`font-medium ${
+                              step.status === "completed"
+                                ? "text-green-800"
+                                : "text-blue-800"
+                            }`}
+                          >
+                            {step.status === "completed"
+                              ? "Server started successfully"
+                              : "Starting secondary server..."}
+                          </span>
                         </div>
                         <p
-                          className={`text-sm mt-2 ${
-                            actionCompleted
-                              ? "text-green-700 line-through"
-                              : "text-yellow-700"
+                          className={`text-sm ${
+                            step.status === "completed"
+                              ? "text-green-700"
+                              : "text-blue-700"
                           }`}
                         >
-                          Execute this command from the failover server's
-                          installation directory
+                          {step.status === "completed"
+                            ? "Secondary server is now operational and ready to handle requests."
+                            : "Initializing secondary server services and configurations."}
                         </p>
-                        {actionCompleted && (
-                          <div className="mt-3 px-3 py-2 bg-green-100 border border-green-300 rounded-lg">
-                            <span className="text-green-800 font-medium text-sm">
-                              ✓ Command executed successfully
-                            </span>
+
+                        {/* Dashboard Access - only when completed */}
+                        {step.status === "completed" && showDashboard && (
+                          <div className="mt-3 pt-3 border-t border-green-200">
+                            <button
+                              onClick={() =>
+                                (window.location.href = "/dashboard")
+                              }
+                              className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
+                            >
+                              <Monitor className="w-4 h-4" />
+                              Access Dashboard
+                            </button>
                           </div>
                         )}
                       </div>
                     )}
-
-                    {/* Success message box */}
-                    {showSuccess && (
-                      <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <CheckCircle className="w-4 h-4 text-green-600" />
-                          <span className="text-green-800 font-medium">
-                            Execution successful! Integration completed.
-                          </span>
-                        </div>
-                        <p className="text-green-700 text-sm">
-                          Integration executed successfully
-                        </p>
-                      </div>
-                    )}
-
-                    {/* Pulling changes box */}
-                    {showPulling && (
-                      <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <div className="w-4 h-4 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
-                          <span className="text-orange-800 font-medium">
-                            Failover is pulling the changes...
-                          </span>
-                        </div>
-                        <p className="text-orange-700 text-sm">
-                          Synchronizing configuration changes
-                        </p>
-                      </div>
-                    )}
-
-                    {/* Dashboard access box */}
-                    {showDashboard && (
-                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <CheckCircle className="w-4 h-4 text-blue-600" />
-                          <span className="text-blue-800 font-medium">
-                            Setup configured successfully! Click here to access
-                            the dashboard.
-                          </span>
-                        </div>
-                        <button
-                          onClick={() => window.open("/dashboard", "_blank")}
-                          className="mt-3 bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
-                        >
-                          Access Dashboard
-                        </button>
-                      </div>
-                    )}
-                  </div>
                 </div>
               </div>
             </div>

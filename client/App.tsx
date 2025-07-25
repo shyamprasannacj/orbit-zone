@@ -9,6 +9,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import PreCheck from "./pages/PreCheck";
 import FailoverConfig from "./pages/FailoverConfig";
+import StandbyPage from "./pages/StandbyPage";
+import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,6 +25,8 @@ const App = () => (
           <Route path="/" element={<PreCheck />} />
           <Route path="/troubleshoot" element={<Index />} />
           <Route path="/failover" element={<FailoverConfig />} />
+          <Route path="/standby" element={<StandbyPage />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
