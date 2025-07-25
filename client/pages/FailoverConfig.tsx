@@ -1703,25 +1703,46 @@ export default function FailoverConfig() {
                     </div>
                   )}
 
-                  {/* Dashboard Access for Step 3 */}
-                  {step.id === 3 && step.status === "completed" && showDashboard && (
-                    <div className="mt-3 bg-green-50 border border-green-200 rounded-lg p-4">
+                  {/* Server Status for Step 3 */}
+                  {step.id === 3 && (step.status === "running" || step.status === "completed") && (
+                    <div className={`mt-3 rounded-lg p-4 ${
+                      step.status === "completed"
+                        ? "bg-green-50 border border-green-200"
+                        : "bg-blue-50 border border-blue-200"
+                    }`}>
                       <div className="flex items-center gap-2 mb-3">
-                        <CheckCircle className="w-5 h-5 text-green-600" />
-                        <span className="text-green-800 font-medium">
-                          Dashboard Access Ready
+                        {step.status === "running" ? (
+                          <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                        ) : (
+                          <CheckCircle className="w-4 h-4 text-green-600" />
+                        )}
+                        <span className={`font-medium ${
+                          step.status === "completed" ? "text-green-800" : "text-blue-800"
+                        }`}>
+                          {step.status === "completed" ? "Server started successfully" : "Starting secondary server..."}
                         </span>
                       </div>
-                      <p className="text-green-700 text-sm mb-3">
-                        Server is now operational. You can access the dashboard.
+                      <p className={`text-sm ${
+                        step.status === "completed" ? "text-green-700" : "text-blue-700"
+                      }`}>
+                        {step.status === "completed"
+                          ? "Secondary server is now operational and ready to handle requests."
+                          : "Initializing secondary server services and configurations."
+                        }
                       </p>
-                      <button
-                        onClick={() => (window.location.href = "/dashboard")}
-                        className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
-                      >
-                        <Monitor className="w-4 h-4" />
-                        Access Dashboard
-                      </button>
+
+                      {/* Dashboard Access - only when completed */}
+                      {step.status === "completed" && showDashboard && (
+                        <div className="mt-3 pt-3 border-t border-green-200">
+                          <button
+                            onClick={() => (window.location.href = "/dashboard")}
+                            className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
+                          >
+                            <Monitor className="w-4 h-4" />
+                            Access Dashboard
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
