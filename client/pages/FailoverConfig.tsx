@@ -1717,36 +1717,59 @@ export default function FailoverConfig() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {integrationSteps.map((step, index) => (
-                        <div key={step.id} className="border border-gray-200 rounded-lg p-3 bg-gray-50">
-                          <div className="flex items-start gap-3">
-                            {/* Step Number Circle */}
-                            <div className="flex-shrink-0">
-                              <div
-                                className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-                                  step.status === "completed"
-                                    ? "bg-green-100 text-green-600"
-                                    : step.status === "running"
-                                      ? "bg-blue-100 text-blue-600"
-                                      : "bg-gray-100 text-gray-500"
-                                }`}
-                              >
-                                {step.status === "running" ? (
-                                  <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                                ) : (
-                                  step.id
-                                )}
-                              </div>
+                        <div key={step.id} className={`border-2 rounded-lg p-4 transition-all duration-300 ${
+                          step.status === "completed"
+                            ? "border-green-300 bg-green-50"
+                            : step.status === "running"
+                              ? "border-blue-300 bg-blue-50"
+                              : "border-gray-300 bg-gray-50"
+                        }`}>
+                          <div className="space-y-3">
+                            {/* Server IP and Icon */}
+                            <div className="flex items-center gap-2">
+                              <div className="scale-75 text-blue-600">{step.icon}</div>
+                              <h4 className="text-sm font-semibold text-gray-900">
+                                {step.title}
+                              </h4>
                             </div>
 
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2 mb-1">
-                                <div className="scale-75 text-blue-600">{step.icon}</div>
-                                <h4 className="text-sm font-semibold text-gray-900">
-                                  {step.title}
-                                </h4>
-                              </div>
-                              <p className="text-gray-600 text-xs">{step.description}</p>
+                            {/* Status Indicator */}
+                            <div className="flex items-center gap-2">
+                              <div className={`w-3 h-3 rounded-full ${
+                                step.status === "completed"
+                                  ? "bg-green-500"
+                                  : step.status === "running"
+                                    ? "bg-blue-500 animate-pulse"
+                                    : "bg-gray-400"
+                              }`}></div>
+                              <span className={`text-xs font-medium ${
+                                step.status === "completed"
+                                  ? "text-green-700"
+                                  : step.status === "running"
+                                    ? "text-blue-700"
+                                    : "text-gray-600"
+                              }`}>
+                                {step.status === "completed"
+                                  ? "Completed"
+                                  : step.status === "running"
+                                    ? "Running..."
+                                    : "Yet to run"
+                                }
+                              </span>
                             </div>
+
+                            {/* Progress Indicator */}
+                            <div className="w-full bg-gray-200 rounded-full h-2">
+                              <div className={`h-2 rounded-full transition-all duration-500 ${
+                                step.status === "completed"
+                                  ? "bg-green-500 w-full"
+                                  : step.status === "running"
+                                    ? "bg-blue-500 w-1/2"
+                                    : "bg-gray-400 w-0"
+                              }`}></div>
+                            </div>
+
+                            <p className="text-gray-600 text-xs">{step.description}</p>
                           </div>
                         </div>
                       ))}
