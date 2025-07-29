@@ -978,30 +978,7 @@ export default function PreCheck() {
             ))}
           </div>
 
-          {/* Quick Actions */}
-          {completedChecks === checks.length && allChecksPassed && (
-            <div className="mt-8 p-6 bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-xl">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-lg font-semibold text-green-800 mb-1">
-                    🎉 All Prerequisites Passed!
-                  </h3>
-                  <p className="text-green-700 text-sm">
-                    Your system is ready for secondary server setup. You can now
-                    proceed with the next steps.
-                  </p>
-                </div>
-                <div className="flex gap-3">
-                  <Link
-                    to="/failover"
-                    className="bg-orange-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-600 transition-all duration-200 shadow-lg hover:shadow-xl"
-                  >
-                    Configure Failover
-                  </Link>
-                </div>
-              </div>
-            </div>
-          )}
+
         </div>
       </div>
 
