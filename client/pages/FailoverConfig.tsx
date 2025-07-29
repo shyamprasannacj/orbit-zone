@@ -1690,291 +1690,349 @@ export default function FailoverConfig() {
         </div>
 
         <div className="space-y-4">
-          {activationSteps.map((step, index) => (
-            <div
-              key={step.id}
-              className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm"
-            >
-              <div className="flex items-start gap-4">
-                {/* Step Number Circle */}
-                <div className="flex-shrink-0">
-                  <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-                      step.status === "completed"
-                        ? "bg-green-100 text-green-600"
-                        : step.status === "running"
-                          ? "bg-blue-100 text-blue-600"
-                          : "bg-gray-100 text-gray-500"
-                    }`}
-                  >
-                    {step.status === "running" ? (
-                      <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                    ) : (
-                      step.id
-                    )}
-                  </div>
-                </div>
+          {/* Group Run Integration exe steps horizontally */}
+          {(() => {
+            const integrationSteps = activationSteps.filter(step => step.title.includes('Run Integration exe'));
+            const otherSteps = activationSteps.filter(step => !step.title.includes('Run Integration exe'));
 
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-1">
-                    <div className="scale-90 text-blue-600">{step.icon}</div>
-                    <h3 className="text-base font-semibold text-gray-900">
-                      {step.title}
-                    </h3>
-                  </div>
-                  <p className="text-gray-600 text-sm">{step.description}</p>
+            return (
+              <>
+                {/* Integration exe steps grouped horizontally */}
+                {integrationSteps.length > 0 && (
+                  <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+                    <div className="mb-4">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-2">Run Integration exe</h3>
+                      <p className="text-gray-600 text-sm">Execute integration processes on all failover servers</p>
+                    </div>
 
-                  {/* Progress Bar for Pull server files step */}
-                  {step.title.includes('Pull server files') &&
-                    (step.status === "running" ||
-                      step.status === "completed") && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {integrationSteps.map((step, index) => (
+                        <div key={step.id} className="border border-gray-200 rounded-lg p-3 bg-gray-50">
+                          <div className="flex items-start gap-3">
+                            {/* Step Number Circle */}
+                            <div className="flex-shrink-0">
+                              <div
+                                className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
+                                  step.status === "completed"
+                                    ? "bg-green-100 text-green-600"
+                                    : step.status === "running"
+                                      ? "bg-blue-100 text-blue-600"
+                                      : "bg-gray-100 text-gray-500"
+                                }`}
+                              >
+                                {step.status === "running" ? (
+                                  <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                                ) : (
+                                  step.id
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-1">
+                                <div className="scale-75 text-blue-600">{step.icon}</div>
+                                <h4 className="text-sm font-semibold text-gray-900">
+                                  {step.title}
+                                </h4>
+                              </div>
+                              <p className="text-gray-600 text-xs">{step.description}</p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Action Required for Integration exe steps */}
+                    {integrationSteps.some(step => step.id === 1) && showActionRequired && (
                       <div
-                        className={`mt-3 rounded-lg p-4 ${
-                          step.status === "completed"
-                            ? "bg-green-50 border border-green-200"
-                            : "bg-blue-50 border border-blue-200"
+                        className={`mt-4 border rounded-lg p-4 transition-all duration-300 ${
+                          actionCompleted
+                            ? "bg-green-50 border-green-200"
+                            : "bg-yellow-50 border-yellow-200"
                         }`}
                       >
                         <div className="flex items-center gap-2 mb-3">
-                          {step.status === "running" ? (
-                            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                          {actionCompleted ? (
+                            <CheckCircle className="w-5 h-5 text-green-600" />
                           ) : (
-                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <AlertCircle className="w-5 h-5 text-yellow-600" />
                           )}
                           <span
                             className={`font-medium ${
-                              step.status === "completed"
+                              actionCompleted
                                 ? "text-green-800"
-                                : "text-blue-800"
+                                : "text-yellow-800"
                             }`}
                           >
-                            files are getting pulled by the secondary
+                            {actionCompleted
+                              ? "Action Completed"
+                              : "Action Required"}
                           </span>
                         </div>
-                        <div className="mb-2">
-                          <div
-                            className={`flex justify-between text-sm mb-1 ${
-                              step.status === "completed"
-                                ? "text-green-700"
-                                : "text-blue-700"
-                            }`}
-                          >
-                            <span>Progress</span>
-                            <span>
-                              {step.status === "completed"
-                                ? "100"
-                                : progressPercentage}
-                              %
-                            </span>
-                          </div>
-                          <div
-                            className={`w-full rounded-full h-3 ${
-                              step.status === "completed"
-                                ? "bg-green-200"
-                                : "bg-blue-200"
-                            }`}
-                          >
-                            <div
-                              className={`h-3 rounded-full transition-all duration-300 ease-out ${
-                                step.status === "completed"
-                                  ? "bg-green-600"
-                                  : "bg-blue-600"
-                              }`}
-                              style={{
-                                width: `${step.status === "completed" ? "100" : progressPercentage}%`,
-                              }}
-                            ></div>
-                          </div>
-                        </div>
                         <p
-                          className={`text-sm ${
-                            step.status === "completed"
-                              ? "text-green-700"
-                              : "text-blue-700"
+                          className={`mb-3 ${
+                            actionCompleted ? "text-green-800" : "text-yellow-800"
                           }`}
                         >
-                          Transferring configuration files and data from
-                          192.168.1.10
+                          Please run the following command on {numServers >= 3 ? 'all failover servers' : 'your failover server'}:
+                        </p>
+                        <div
+                          className={`bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm ${
+                            actionCompleted ? "opacity-60" : ""
+                          }`}
+                        >
+                          .\IntegrateNode.exe
+                        </div>
+                        <p
+                          className={`text-sm mt-2 ${
+                            actionCompleted ? "text-green-700" : "text-yellow-700"
+                          }`}
+                        >
+                          Execute this command from {numServers >= 3 ? 'each failover server\'s' : 'the failover server\'s'} installation directory {numServers >= 3 ? 'simultaneously' : ''}
                         </p>
                       </div>
                     )}
+                  </div>
+                )}
 
-                  {/* Action Required for first Run Integration exe step */}
-                  {step.id === 1 && step.title.includes('Run Integration exe') && showActionRequired && (
-                    <div
-                      className={`mt-3 border rounded-lg p-4 transition-all duration-300 ${
-                        actionCompleted
-                          ? "bg-green-50 border-green-200"
-                          : "bg-yellow-50 border-yellow-200"
-                      }`}
-                    >
-                      <div className="flex items-center gap-2 mb-3">
-                        {actionCompleted ? (
-                          <CheckCircle className="w-5 h-5 text-green-600" />
-                        ) : (
-                          <AlertCircle className="w-5 h-5 text-yellow-600" />
-                        )}
-                        <span
-                          className={`font-medium ${
-                            actionCompleted
-                              ? "text-green-800"
-                              : "text-yellow-800"
+                {/* Other steps (Pull server files, Secondary server status) */}
+                {otherSteps.map((step, index) => (
+                  <div
+                    key={step.id}
+                    className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm"
+                  >
+                    <div className="flex items-start gap-4">
+                      {/* Step Number Circle */}
+                      <div className="flex-shrink-0">
+                        <div
+                          className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
+                            step.status === "completed"
+                              ? "bg-green-100 text-green-600"
+                              : step.status === "running"
+                                ? "bg-blue-100 text-blue-600"
+                                : "bg-gray-100 text-gray-500"
                           }`}
                         >
-                          {actionCompleted
-                            ? "Action Completed"
-                            : "Action Required"}
-                        </span>
+                          {step.status === "running" ? (
+                            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                          ) : (
+                            step.id
+                          )}
+                        </div>
                       </div>
-                      <p
-                        className={`mb-3 ${
-                          actionCompleted ? "text-green-800" : "text-yellow-800"
-                        }`}
-                      >
-                        Please run the following command on {numServers >= 3 ? 'all failover servers' : 'your failover server'}:
-                      </p>
-                      <div
-                        className={`bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm ${
-                          actionCompleted ? "opacity-60" : ""
-                        }`}
-                      >
-                        .\IntegrateNode.exe
-                      </div>
-                      <p
-                        className={`text-sm mt-2 ${
-                          actionCompleted ? "text-green-700" : "text-yellow-700"
-                        }`}
-                      >
-                        Execute this command from {numServers >= 3 ? 'each failover server\'s' : 'the failover server\'s'} installation directory {numServers >= 3 ? 'simultaneously' : ''}
-                      </p>
-                    </div>
-                  )}
 
-                  {/* Server Status and Agent Update for Secondary server status step */}
-                  {step.title.includes('Secondary server status') &&
-                    (step.status === "running" ||
-                      step.status === "completed") && (
-                      <div
-                        className={`mt-3 rounded-lg p-4 ${
-                          step.status === "completed"
-                            ? "bg-green-50 border border-green-200"
-                            : "bg-blue-50 border border-blue-200"
-                        }`}
-                      >
-                        {/* Server Starting Phase */}
-                        {serverPhase === "starting" && (
-                          <>
-                            <div className="flex items-center gap-2 mb-3">
-                              <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                              <span className="font-medium text-blue-800">
-                                Starting secondary server...
-                              </span>
-                            </div>
-                            <p className="text-sm text-blue-700">
-                              Initializing secondary server services and
-                              configurations.
-                            </p>
-                          </>
-                        )}
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-1">
+                          <div className="scale-90 text-blue-600">{step.icon}</div>
+                          <h3 className="text-base font-semibold text-gray-900">
+                            {step.title}
+                          </h3>
+                        </div>
+                        <p className="text-gray-600 text-sm">{step.description}</p>
 
-                        {/* Agent Update Phase */}
-                        {serverPhase === "waiting-agents" && (
-                          <>
-                            <div className="flex items-center gap-2 mb-3">
-                              <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                              <span className="font-medium text-blue-800">
-                                Waiting for agents to update server details
-                              </span>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-4 mb-4">
-                              <div className="text-center p-3 bg-white rounded-lg border">
-                                <div className="text-2xl font-bold text-blue-600">
-                                  {totalAgents}
-                                </div>
-                                <div className="text-xs text-gray-600">
-                                  Total Agents
-                                </div>
+                        {/* Progress Bar for Pull server files step */}
+                        {step.title.includes('Pull server files') &&
+                          (step.status === "running" ||
+                            step.status === "completed") && (
+                            <div
+                              className={`mt-3 rounded-lg p-4 ${
+                                step.status === "completed"
+                                  ? "bg-green-50 border border-green-200"
+                                  : "bg-blue-50 border border-blue-200"
+                              }`}
+                            >
+                              <div className="flex items-center gap-2 mb-3">
+                                {step.status === "running" ? (
+                                  <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                                ) : (
+                                  <CheckCircle className="w-4 h-4 text-green-600" />
+                                )}
+                                <span
+                                  className={`font-medium ${
+                                    step.status === "completed"
+                                      ? "text-green-800"
+                                      : "text-blue-800"
+                                  }`}
+                                >
+                                  files are getting pulled by the secondary
+                                </span>
                               </div>
-                              <div className="text-center p-3 bg-white rounded-lg border">
-                                <div className="text-2xl font-bold text-green-600">
-                                  {updatedAgents}
-                                </div>
-                                <div className="text-xs text-gray-600">
-                                  Updated
-                                </div>
-                              </div>
-                            </div>
-
-                            <div className="mb-3">
-                              <div className="flex justify-between text-sm mb-1 text-blue-700">
-                                <span>Agent Update Progress</span>
-                                <span>{Math.round(agentUpdateProgress)}%</span>
-                              </div>
-                              <div className="w-full rounded-full h-3 bg-blue-200">
+                              <div className="mb-2">
                                 <div
-                                  className="h-3 rounded-full transition-all duration-300 ease-out bg-blue-600"
-                                  style={{ width: `${agentUpdateProgress}%` }}
-                                ></div>
+                                  className={`flex justify-between text-sm mb-1 ${
+                                    step.status === "completed"
+                                      ? "text-green-700"
+                                      : "text-blue-700"
+                                  }`}
+                                >
+                                  <span>Progress</span>
+                                  <span>
+                                    {step.status === "completed"
+                                      ? "100"
+                                      : progressPercentage}
+                                    %
+                                  </span>
+                                </div>
+                                <div
+                                  className={`w-full rounded-full h-3 ${
+                                    step.status === "completed"
+                                      ? "bg-green-200"
+                                      : "bg-blue-200"
+                                  }`}
+                                >
+                                  <div
+                                    className={`h-3 rounded-full transition-all duration-300 ease-out ${
+                                      step.status === "completed"
+                                        ? "bg-green-600"
+                                        : "bg-blue-600"
+                                    }`}
+                                    style={{
+                                      width: `${step.status === "completed" ? "100" : progressPercentage}%`,
+                                    }}
+                                  ></div>
+                                </div>
                               </div>
-                            </div>
-
-                            <div className="mb-3">
-                              <p className="text-sm text-blue-700">
-                                Agents contact server every 90 minutes to update
-                                their configuration
+                              <p
+                                className={`text-sm ${
+                                  step.status === "completed"
+                                    ? "text-green-700"
+                                    : "text-blue-700"
+                                }`}
+                              >
+                                Transferring configuration files and data from
+                                192.168.1.10
                               </p>
                             </div>
+                          )}
 
-                            {/* Continue Button */}
-                            <div className="mt-3 pt-3 border-t border-gray-200 text-center">
-                              <button
-                                onClick={() => setShowContinueConfirm(true)}
-                                className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-lg font-medium transition-colors flex items-center gap-2 mx-auto"
-                              >
-                                <ChevronRight className="w-4 h-4" />
-                                Continue
-                              </button>
+                        {/* Server Status and Agent Update for Secondary server status step */}
+                        {step.title.includes('Secondary server status') &&
+                          (step.status === "running" ||
+                            step.status === "completed") && (
+                            <div
+                              className={`mt-3 rounded-lg p-4 ${
+                                step.status === "completed"
+                                  ? "bg-green-50 border border-green-200"
+                                  : "bg-blue-50 border border-blue-200"
+                              }`}
+                            >
+                              {/* Server Starting Phase */}
+                              {serverPhase === "starting" && (
+                                <>
+                                  <div className="flex items-center gap-2 mb-3">
+                                    <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                                    <span className="font-medium text-blue-800">
+                                      Starting secondary server...
+                                    </span>
+                                  </div>
+                                  <p className="text-sm text-blue-700">
+                                    Initializing secondary server services and
+                                    configurations.
+                                  </p>
+                                </>
+                              )}
+
+                              {/* Agent Update Phase */}
+                              {serverPhase === "waiting-agents" && (
+                                <>
+                                  <div className="flex items-center gap-2 mb-3">
+                                    <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                                    <span className="font-medium text-blue-800">
+                                      Waiting for agents to update server details
+                                    </span>
+                                  </div>
+
+                                  <div className="grid grid-cols-2 gap-4 mb-4">
+                                    <div className="text-center p-3 bg-white rounded-lg border">
+                                      <div className="text-2xl font-bold text-blue-600">
+                                        {totalAgents}
+                                      </div>
+                                      <div className="text-xs text-gray-600">
+                                        Total Agents
+                                      </div>
+                                    </div>
+                                    <div className="text-center p-3 bg-white rounded-lg border">
+                                      <div className="text-2xl font-bold text-green-600">
+                                        {updatedAgents}
+                                      </div>
+                                      <div className="text-xs text-gray-600">
+                                        Updated
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div className="mb-3">
+                                    <div className="flex justify-between text-sm mb-1 text-blue-700">
+                                      <span>Agent Update Progress</span>
+                                      <span>{Math.round(agentUpdateProgress)}%</span>
+                                    </div>
+                                    <div className="w-full rounded-full h-3 bg-blue-200">
+                                      <div
+                                        className="h-3 rounded-full transition-all duration-300 ease-out bg-blue-600"
+                                        style={{ width: `${agentUpdateProgress}%` }}
+                                      ></div>
+                                    </div>
+                                  </div>
+
+                                  <div className="mb-3">
+                                    <p className="text-sm text-blue-700">
+                                      Agents contact server every 90 minutes to update
+                                      their configuration
+                                    </p>
+                                  </div>
+
+                                  {/* Continue Button */}
+                                  <div className="mt-3 pt-3 border-t border-gray-200 text-center">
+                                    <button
+                                      onClick={() => setShowContinueConfirm(true)}
+                                      className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-lg font-medium transition-colors flex items-center gap-2 mx-auto"
+                                    >
+                                      <ChevronRight className="w-4 h-4" />
+                                      Continue
+                                    </button>
+                                  </div>
+                                </>
+                              )}
+
+                              {/* Completed Phase */}
+                              {serverPhase === "completed" && (
+                                <>
+                                  <div className="flex items-center gap-2 mb-3">
+                                    <CheckCircle className="w-4 h-4 text-green-600" />
+                                    <span className="font-medium text-green-800">
+                                      Server started and agents updated successfully
+                                    </span>
+                                  </div>
+                                  <p className="text-sm text-green-700">
+                                    Secondary server is now operational and agents
+                                    have updated their configurations.
+                                  </p>
+
+                                  {/* Dashboard Access */}
+                                  {showDashboard && (
+                                    <div className="mt-3 pt-3 border-t border-green-200">
+                                      <button
+                                        onClick={() =>
+                                          (window.location.href = "/dashboard")
+                                        }
+                                        className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
+                                      >
+                                        <Monitor className="w-4 h-4" />
+                                        Access Dashboard
+                                      </button>
+                                    </div>
+                                  )}
+                                </>
+                              )}
                             </div>
-                          </>
-                        )}
-
-                        {/* Completed Phase */}
-                        {serverPhase === "completed" && (
-                          <>
-                            <div className="flex items-center gap-2 mb-3">
-                              <CheckCircle className="w-4 h-4 text-green-600" />
-                              <span className="font-medium text-green-800">
-                                Server started and agents updated successfully
-                              </span>
-                            </div>
-                            <p className="text-sm text-green-700">
-                              Secondary server is now operational and agents
-                              have updated their configurations.
-                            </p>
-
-                            {/* Dashboard Access */}
-                            {showDashboard && (
-                              <div className="mt-3 pt-3 border-t border-green-200">
-                                <button
-                                  onClick={() =>
-                                    (window.location.href = "/dashboard")
-                                  }
-                                  className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
-                                >
-                                  <Monitor className="w-4 h-4" />
-                                  Access Dashboard
-                                </button>
-                              </div>
-                            )}
-                          </>
-                        )}
+                          )}
                       </div>
-                    )}
-                </div>
-              </div>
-            </div>
-          ))}
+                    </div>
+                  </div>
+                ))}
+              </>
+            );
+          })()}
         </div>
       </div>
 
