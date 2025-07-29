@@ -270,128 +270,128 @@ const Dashboard: React.FC = () => {
           </div>
           <div className="p-4">
             <div className="space-y-4">
-              {/* Horizontal Connection Display by Server */}
-              <div className="space-y-3">
+              {/* Grouped Connection Display by Server Type */}
+              <div className="space-y-4">
 
-                {/* DC Server 1 Connections */}
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-                  <div className="flex items-center space-x-2 mb-2">
+                {/* DC Servers Connections */}
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <div className="flex items-center space-x-2 mb-3">
                     <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                    <h4 className="font-medium text-blue-700">DC Server 1 Connections</h4>
+                    <h4 className="font-medium text-blue-700">DC Servers Connections</h4>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                      <span className="text-gray-700">DC Server 1 ↔ DC Server 2</span>
-                      <div className="flex items-center space-x-1 ml-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-green-600 font-medium text-xs">Connected</span>
+                  <div className="space-y-3">
+                    <div>
+                      <span className="text-xs text-blue-600 font-medium mb-2 block">DC Server 1:</span>
+                      <div className="flex flex-wrap gap-2">
+                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                          <span className="text-gray-700">DC Server 1 ↔ DC Server 2</span>
+                          <div className="flex items-center space-x-1 ml-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                          <span className="text-gray-700">DC Server 1 ↔ DR Server 1</span>
+                          <div className="flex items-center space-x-1 ml-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                          <span className="text-gray-700">DC Server 1 ↔ DR Server 2</span>
+                          <div className="flex items-center space-x-1 ml-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
-                    <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                      <span className="text-gray-700">DC Server 1 ↔ DR Server 1</span>
-                      <div className="flex items-center space-x-1 ml-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-green-600 font-medium text-xs">Connected</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                      <span className="text-gray-700">DC Server 1 ↔ DR Server 2</span>
-                      <div className="flex items-center space-x-1 ml-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-green-600 font-medium text-xs">Connected</span>
+                    <div>
+                      <span className="text-xs text-blue-600 font-medium mb-2 block">DC Server 2:</span>
+                      <div className="flex flex-wrap gap-2">
+                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                          <span className="text-gray-700">DC Server 2 ↔ DC Server 1</span>
+                          <div className="flex items-center space-x-1 ml-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                          <span className="text-gray-700">DC Server 2 ↔ DR Server 1</span>
+                          <div className="flex items-center space-x-1 ml-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                          <span className="text-gray-700">DC Server 2 ↔ DR Server 2</span>
+                          <div className="flex items-center space-x-1 ml-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* DC Server 2 Connections */}
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-                  <div className="flex items-center space-x-2 mb-2">
-                    <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                    <h4 className="font-medium text-blue-700">DC Server 2 Connections</h4>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                      <span className="text-gray-700">DC Server 2 ↔ DC Server 1</span>
-                      <div className="flex items-center space-x-1 ml-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-green-600 font-medium text-xs">Connected</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                      <span className="text-gray-700">DC Server 2 ↔ DR Server 1</span>
-                      <div className="flex items-center space-x-1 ml-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-green-600 font-medium text-xs">Connected</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                      <span className="text-gray-700">DC Server 2 ↔ DR Server 2</span>
-                      <div className="flex items-center space-x-1 ml-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-green-600 font-medium text-xs">Connected</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* DR Server 1 Connections */}
-                <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
-                  <div className="flex items-center space-x-2 mb-2">
+                {/* DR Servers Connections */}
+                <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                  <div className="flex items-center space-x-2 mb-3">
                     <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
-                    <h4 className="font-medium text-purple-700">DR Server 1 Connections</h4>
+                    <h4 className="font-medium text-purple-700">DR Servers Connections</h4>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                      <span className="text-gray-700">DR Server 1 ↔ DC Server 1</span>
-                      <div className="flex items-center space-x-1 ml-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-green-600 font-medium text-xs">Connected</span>
+                  <div className="space-y-3">
+                    <div>
+                      <span className="text-xs text-purple-600 font-medium mb-2 block">DR Server 1:</span>
+                      <div className="flex flex-wrap gap-2">
+                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                          <span className="text-gray-700">DR Server 1 ↔ DC Server 1</span>
+                          <div className="flex items-center space-x-1 ml-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                          <span className="text-gray-700">DR Server 1 ↔ DC Server 2</span>
+                          <div className="flex items-center space-x-1 ml-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                          <span className="text-gray-700">DR Server 1 ↔ DR Server 2</span>
+                          <div className="flex items-center space-x-1 ml-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
-                    <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                      <span className="text-gray-700">DR Server 1 ↔ DC Server 2</span>
-                      <div className="flex items-center space-x-1 ml-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-green-600 font-medium text-xs">Connected</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                      <span className="text-gray-700">DR Server 1 ↔ DR Server 2</span>
-                      <div className="flex items-center space-x-1 ml-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-green-600 font-medium text-xs">Connected</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* DR Server 2 Connections */}
-                <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
-                  <div className="flex items-center space-x-2 mb-2">
-                    <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
-                    <h4 className="font-medium text-purple-700">DR Server 2 Connections</h4>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                      <span className="text-gray-700">DR Server 2 ↔ DC Server 1</span>
-                      <div className="flex items-center space-x-1 ml-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-green-600 font-medium text-xs">Connected</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                      <span className="text-gray-700">DR Server 2 ↔ DC Server 2</span>
-                      <div className="flex items-center space-x-1 ml-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-green-600 font-medium text-xs">Connected</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                      <span className="text-gray-700">DR Server 2 ↔ DR Server 1</span>
-                      <div className="flex items-center space-x-1 ml-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-green-600 font-medium text-xs">Connected</span>
+                    <div>
+                      <span className="text-xs text-purple-600 font-medium mb-2 block">DR Server 2:</span>
+                      <div className="flex flex-wrap gap-2">
+                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                          <span className="text-gray-700">DR Server 2 ↔ DC Server 1</span>
+                          <div className="flex items-center space-x-1 ml-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                          <span className="text-gray-700">DR Server 2 ↔ DC Server 2</span>
+                          <div className="flex items-center space-x-1 ml-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                          <span className="text-gray-700">DR Server 2 ↔ DR Server 1</span>
+                          <div className="flex items-center space-x-1 ml-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
