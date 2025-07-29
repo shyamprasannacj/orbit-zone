@@ -1497,56 +1497,12 @@ export default function FailoverConfig() {
     </div>
   );
 
-  // Dynamic activation steps based on number of servers
-  const getActivationSteps = () => {
-    const steps = [];
-
-    // Add multiple "Run Integration exe" steps based on server count
-    if (numServers >= 3) {
-      for (let i = 1; i <= (numServers === 3 ? 2 : 3); i++) {
-        steps.push({
-          id: i,
-          title: `Run Integration exe ${i}`,
-          description: `Executing integration process on ${i === 1 ? 'secondary' : i === 2 ? 'disaster recovery' : 'disaster recovery 2'} server`,
-          status: "pending" as "pending" | "running" | "completed" | "pulling" | "success",
-          icon: <Play className="w-5 h-5" />,
-        });
-      }
-    } else {
-      // For 2 servers, keep the original single step
-      steps.push({
-        id: 1,
-        title: "Run Integration exe",
-        description: "Executing integration process on the failover server",
-        status: "pending" as "pending" | "running" | "completed" | "pulling" | "success",
-        icon: <Play className="w-5 h-5" />,
-      });
-    }
-
-    // Add "Pull server files from primary" step
-    const pullStepId = steps.length + 1;
-    steps.push({
-      id: pullStepId,
-      title: "Pull server files from primary",
-      description: "Downloading configuration and data files from primary server",
-      status: "pending" as "pending" | "running" | "completed" | "pulling" | "success",
-      icon: <FolderOpen className="w-5 h-5" />,
-    });
-
-    // Add "Secondary server status" step (common for all configurations)
-    const statusStepId = steps.length + 1;
-    steps.push({
-      id: statusStepId,
-      title: "Secondary server status",
-      description: "Starting server and waiting for agents to update their details",
-      status: "pending" as "pending" | "running" | "completed" | "pulling" | "success",
-      icon: <CheckCircle className="w-5 h-5" />,
-    });
-
-    return steps;
-  };
-
   const [activationSteps, setActivationSteps] = useState(getActivationSteps());
+
+  // Update activation steps when number of servers changes
+  React.useEffect(() => {
+    setActivationSteps(getActivationSteps());
+  }, [numServers]);
 
   const [integrationMessage, setIntegrationMessage] = useState<string>("");
   const [showActionRequired, setShowActionRequired] = useState(false);
