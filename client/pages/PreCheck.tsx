@@ -422,9 +422,11 @@ export default function PreCheck() {
     const completed = checks.filter(
       (c) => c.status !== "pending" && c.status !== "checking",
     );
+    const checking = checks.filter((c) => c.status === "checking");
 
-    if (completed.length === 0) return "pending";
-    if (completed.length < checks.length) return "checking";
+    if (completed.length === 0 && checking.length === 0) return "pending";
+    if (checking.length > 0) return "checking";
+    if (completed.length < checks.length) return "pending";
 
     const hasErrors = completed.some((c) => c.status === "error");
     const hasWarnings = completed.some((c) => c.status === "warning");
