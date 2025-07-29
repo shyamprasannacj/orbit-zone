@@ -416,19 +416,24 @@ const Dashboard: React.FC = () => {
 
                 {/* DR Servers Connections */}
                 <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-                  <div className="flex items-center space-x-2 mb-3">
+                  <div className="flex items-center space-x-2 mb-4">
                     <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
                     <h4 className="font-medium text-purple-700">
                       DR Servers Connections
                     </h4>
                   </div>
-                  <div className="space-y-3">
-                    <div>
-                      <span className="text-xs text-purple-600 font-medium mb-2 block">
-                        DR Server 1:
-                      </span>
+
+                  <div className="space-y-4">
+                    {/* DR Server 1 Inner Section */}
+                    <div className="bg-white border border-purple-200 rounded-lg p-3">
+                      <div className="flex items-center space-x-2 mb-3">
+                        <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
+                        <h5 className="text-sm font-semibold text-purple-600">
+                          DR Server 1 Connections
+                        </h5>
+                      </div>
                       <div className="flex flex-wrap gap-2">
-                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                        <div className="flex items-center bg-purple-50 rounded px-3 py-1 border border-purple-100 text-sm">
                           <span className="text-gray-700">
                             DR Server 1 ↔ DC Server 1
                           </span>
@@ -439,7 +444,7 @@ const Dashboard: React.FC = () => {
                             </span>
                           </div>
                         </div>
-                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                        <div className="flex items-center bg-purple-50 rounded px-3 py-1 border border-purple-100 text-sm">
                           <span className="text-gray-700">
                             DR Server 1 ↔ DC Server 2
                           </span>
@@ -450,7 +455,7 @@ const Dashboard: React.FC = () => {
                             </span>
                           </div>
                         </div>
-                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                        <div className="flex items-center bg-purple-50 rounded px-3 py-1 border border-purple-100 text-sm">
                           <span className="text-gray-700">
                             DR Server 1 ↔ DR Server 2
                           </span>
@@ -463,12 +468,17 @@ const Dashboard: React.FC = () => {
                         </div>
                       </div>
                     </div>
-                    <div>
-                      <span className="text-xs text-purple-600 font-medium mb-2 block">
-                        DR Server 2:
-                      </span>
+
+                    {/* DR Server 2 Inner Section */}
+                    <div className="bg-white border border-purple-200 rounded-lg p-3">
+                      <div className="flex items-center space-x-2 mb-3">
+                        <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
+                        <h5 className="text-sm font-semibold text-purple-600">
+                          DR Server 2 Connections
+                        </h5>
+                      </div>
                       <div className="flex flex-wrap gap-2">
-                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                        <div className="flex items-center bg-purple-50 rounded px-3 py-1 border border-purple-100 text-sm">
                           <span className="text-gray-700">
                             DR Server 2 ↔ DC Server 1
                           </span>
@@ -479,7 +489,7 @@ const Dashboard: React.FC = () => {
                             </span>
                           </div>
                         </div>
-                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                        <div className="flex items-center bg-purple-50 rounded px-3 py-1 border border-purple-100 text-sm">
                           <span className="text-gray-700">
                             DR Server 2 ↔ DC Server 2
                           </span>
@@ -490,7 +500,7 @@ const Dashboard: React.FC = () => {
                             </span>
                           </div>
                         </div>
-                        <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
+                        <div className="flex items-center bg-purple-50 rounded px-3 py-1 border border-purple-100 text-sm">
                           <span className="text-gray-700">
                             DR Server 2 ↔ DR Server 1
                           </span>
