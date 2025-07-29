@@ -1359,18 +1359,8 @@ export default function FailoverConfig() {
                         placeholder="e.g., 192.168.1.150"
                         value={formData.virtualIP}
                         disabled
-                        className="w-full px-3 py-2 pr-8 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                       />
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setFormData({ ...formData, virtualIP: "" });
-                          setIpAvailabilityMessage(null);
-                        }}
-                        className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
                     </div>
                     {ipAvailabilityMessage && (
                       <div className="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
