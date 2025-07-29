@@ -1517,10 +1517,43 @@ export default function FailoverConfig() {
   const startActivationProcess = async () => {
     setActivationStarted(true);
 
-    // Step 1: Run Integration exe - show action required
+    // Step 1: Wait for agents and DS to update
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "running" } : step,
+      ),
+    );
+
+    // Simulate agent updates over time
+    setAgentUpdateProgress(0);
+    setUpdatedAgents(0);
+    const agentUpdateInterval = setInterval(() => {
+      setUpdatedAgents((prev) => {
+        const increment = Math.floor(Math.random() * 8) + 2; // 2-9 agents per update
+        const newCount = Math.min(prev + increment, totalAgents - zombieAgents);
+        const progressPercent = (newCount / (totalAgents - zombieAgents)) * 100;
+        setAgentUpdateProgress(progressPercent);
+
+        if (newCount >= totalAgents - zombieAgents) {
+          clearInterval(agentUpdateInterval);
+          setShowIgnoreZombies(true);
+        }
+        return newCount;
+      });
+    }, 800);
+
+    await new Promise((resolve) => setTimeout(resolve, 12000));
+    clearInterval(agentUpdateInterval);
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 1 ? { ...step, status: "completed" } : step,
+      ),
+    );
+
+    // Step 2: Run Integration exe - show action required
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 2 ? { ...step, status: "running" } : step,
       ),
     );
     setShowActionRequired(true);
@@ -1529,11 +1562,11 @@ export default function FailoverConfig() {
     setActionCompleted(true);
     setActivationSteps((prev) =>
       prev.map((step) =>
-        step.id === 1 ? { ...step, status: "completed" } : step,
+        step.id === 2 ? { ...step, status: "completed" } : step,
       ),
     );
 
-    // Step 2: Pull server files from primary
+    // Step 3: Pull server files from primary
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 2 ? { ...step, status: "running" } : step,
