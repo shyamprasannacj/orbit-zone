@@ -1983,6 +1983,42 @@ export default function FailoverConfig() {
           ))}
         </div>
       </div>
+
+      {/* Continue Confirmation Dialog */}
+      {showContinueConfirm && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
+            <div className="p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+                  <AlertCircle className="w-6 h-6 text-orange-600" />
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900">
+                  Agent Update Incomplete
+                </h3>
+              </div>
+              <p className="text-gray-600 mb-6">
+                The agent upgrade progress is not fully completed. Some agents may still be updating their server details.
+                Are you sure you want to continue with the failover activation process?
+              </p>
+              <div className="flex gap-3 justify-end">
+                <button
+                  onClick={() => setShowContinueConfirm(false)}
+                  className="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleContinueConfirm}
+                  className="bg-orange-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-700 transition-colors"
+                >
+                  OK, Continue
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 
