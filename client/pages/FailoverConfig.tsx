@@ -120,11 +120,6 @@ export default function FailoverConfig() {
 
   // Add state for number of servers and slide animation
   const [numServers, setNumServers] = useState(2);
-
-  // Update activation steps when number of servers changes
-  React.useEffect(() => {
-    setActivationSteps(getActivationSteps());
-  }, [numServers]);
   const [isSliding, setIsSliding] = useState(false);
   const [slideDirection, setSlideDirection] = useState("next");
 
