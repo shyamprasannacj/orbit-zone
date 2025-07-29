@@ -1877,7 +1877,7 @@ export default function FailoverConfig() {
                           </span>
                         </div>
                         <p className="text-blue-800 mb-3">
-                          Run the following exe on all failover servers simultaneously:
+                          Download the integration exe and executed in each machines:
                         </p>
                         <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm">
                           .\IntegrateNode.exe
