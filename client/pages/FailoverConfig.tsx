@@ -905,10 +905,8 @@ export default function FailoverConfig() {
                           type="text"
                           placeholder="e.g., 192.168.1.150"
                           value={formData.virtualIP}
-                          onChange={(e) =>
-                            handleVirtualIPChange(e.target.value)
-                          }
-                          className="w-full px-3 py-2 text-xs border border-purple-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                          disabled
+                          className="w-full px-3 py-2 text-xs border border-purple-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                         />
                       </div>
                     )}
