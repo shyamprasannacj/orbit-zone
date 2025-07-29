@@ -398,20 +398,7 @@ const Dashboard: React.FC = () => {
                 </div>
               </div>
 
-              {/* Server Status Summary */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-                {servers.map((server) => (
-                  <div key={server.id} className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-center">
-                    <div className="flex items-center justify-center space-x-2 mb-1">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
-                      <span className="font-medium text-blue-700 text-sm">{server.name}</span>
-                    </div>
-                    <span className="text-xs text-blue-600 bg-white px-2 py-1 rounded border">
-                      {server.reachability}
-                    </span>
-                  </div>
-                ))}
-              </div>
+
             </div>
           </div>
         </div>
