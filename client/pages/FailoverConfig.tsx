@@ -300,8 +300,9 @@ export default function FailoverConfig() {
     }
   };
 
-  const isNetworkConfigLocked =
-    !!(formData.primaryServerIP && formData.secondaryServerIP);
+  const isNetworkConfigLocked = !!(
+    formData.primaryServerIP && formData.secondaryServerIP
+  );
 
   // Update steps array to place Validate Architecture before Configure Failover
   const steps = [
@@ -1476,7 +1477,8 @@ export default function FailoverConfig() {
     {
       id: 3,
       title: "Secondary server status",
-      description: "Starting server and waiting for agents to update their details",
+      description:
+        "Starting server and waiting for agents to update their details",
       status: "pending" as
         | "pending"
         | "running"
@@ -1500,7 +1502,9 @@ export default function FailoverConfig() {
   const [zombieAgents, setZombieAgents] = useState(12);
   const [showIgnoreZombies, setShowIgnoreZombies] = useState(false);
   const [showContinueConfirm, setShowContinueConfirm] = useState(false);
-  const [serverPhase, setServerPhase] = useState<"starting" | "waiting-agents" | "completed">("starting");
+  const [serverPhase, setServerPhase] = useState<
+    "starting" | "waiting-agents" | "completed"
+  >("starting");
 
   const [activationStarted, setActivationStarted] = useState(false);
 
@@ -1676,8 +1680,6 @@ export default function FailoverConfig() {
                   </div>
                   <p className="text-gray-600 text-sm">{step.description}</p>
 
-
-
                   {/* Progress Bar for Step 2 */}
                   {step.id === 2 &&
                     (step.status === "running" ||
@@ -1827,7 +1829,8 @@ export default function FailoverConfig() {
                               </span>
                             </div>
                             <p className="text-sm text-blue-700">
-                              Initializing secondary server services and configurations.
+                              Initializing secondary server services and
+                              configurations.
                             </p>
                           </>
                         )}
@@ -1844,12 +1847,20 @@ export default function FailoverConfig() {
 
                             <div className="grid grid-cols-2 gap-4 mb-4">
                               <div className="text-center p-3 bg-white rounded-lg border">
-                                <div className="text-2xl font-bold text-blue-600">{totalAgents}</div>
-                                <div className="text-xs text-gray-600">Total Agents</div>
+                                <div className="text-2xl font-bold text-blue-600">
+                                  {totalAgents}
+                                </div>
+                                <div className="text-xs text-gray-600">
+                                  Total Agents
+                                </div>
                               </div>
                               <div className="text-center p-3 bg-white rounded-lg border">
-                                <div className="text-2xl font-bold text-green-600">{updatedAgents}</div>
-                                <div className="text-xs text-gray-600">Updated</div>
+                                <div className="text-2xl font-bold text-green-600">
+                                  {updatedAgents}
+                                </div>
+                                <div className="text-xs text-gray-600">
+                                  Updated
+                                </div>
                               </div>
                             </div>
 
@@ -1868,7 +1879,8 @@ export default function FailoverConfig() {
 
                             <div className="mb-3">
                               <p className="text-sm text-blue-700">
-                                Agents contact server every 90 minutes to update their configuration
+                                Agents contact server every 90 minutes to update
+                                their configuration
                               </p>
                             </div>
 
@@ -1895,14 +1907,17 @@ export default function FailoverConfig() {
                               </span>
                             </div>
                             <p className="text-sm text-green-700">
-                              Secondary server is now operational and agents have updated their configurations.
+                              Secondary server is now operational and agents
+                              have updated their configurations.
                             </p>
 
                             {/* Dashboard Access */}
                             {showDashboard && (
                               <div className="mt-3 pt-3 border-t border-green-200">
                                 <button
-                                  onClick={() => (window.location.href = "/dashboard")}
+                                  onClick={() =>
+                                    (window.location.href = "/dashboard")
+                                  }
                                   className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
                                 >
                                   <Monitor className="w-4 h-4" />
@@ -1935,8 +1950,9 @@ export default function FailoverConfig() {
                 </h3>
               </div>
               <p className="text-gray-600 mb-6">
-                The agent upgrade progress is not fully completed. Some agents may still be updating their server details.
-                Are you sure you want to continue with the failover activation process?
+                The agent upgrade progress is not fully completed. Some agents
+                may still be updating their server details. Are you sure you
+                want to continue with the failover activation process?
               </p>
               <div className="flex gap-3 justify-end">
                 <button

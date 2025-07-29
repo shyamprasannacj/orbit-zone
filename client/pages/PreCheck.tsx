@@ -133,12 +133,9 @@ const CheckItem: React.FC<{
                   ⚠ Warning
                 </span>
               )}
-
             </div>
           </div>
         </div>
-
-
       </div>
 
       {/* Progress bar for checking status */}
@@ -353,8 +350,9 @@ export default function PreCheck() {
     }
   };
 
-  const isNetworkConfigLocked =
-    !!(serverFormData.primaryServerIP && serverFormData.secondaryServerIP);
+  const isNetworkConfigLocked = !!(
+    serverFormData.primaryServerIP && serverFormData.secondaryServerIP
+  );
 
   const runSingleCheck = async (checkId: string) => {
     setChecks((prev) =>
@@ -579,7 +577,6 @@ export default function PreCheck() {
       <div className="bg-tool-header text-white px-4 md:px-6 py-4">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="flex items-center gap-4">
-
             <div className="flex items-center gap-2">
               <Monitor className="w-5 h-5 md:w-6 md:h-6" />
               <span className="text-base md:text-lg font-semibold">
@@ -705,8 +702,6 @@ export default function PreCheck() {
               server. Run all checks to validate all requirements.
             </p>
           </div>
-
-
 
           {/* Network Configuration - Only show when 2 servers selected */}
           {numServers === 2 && (
@@ -973,8 +968,6 @@ export default function PreCheck() {
               />
             ))}
           </div>
-
-
         </div>
       </div>
 
