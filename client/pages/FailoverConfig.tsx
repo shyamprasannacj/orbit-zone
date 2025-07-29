@@ -2079,15 +2079,31 @@ export default function FailoverConfig() {
                             {/* Progress Indicator */}
                             <div className="w-full bg-gray-200 rounded-full h-2">
                               <div
-                                className={`h-2 rounded-full transition-all duration-500 ${
+                                className={`h-2 rounded-full transition-all duration-300 ${
                                   step.status === "completed"
-                                    ? "bg-green-500 w-full"
+                                    ? "bg-green-500"
                                     : step.status === "running"
-                                      ? "bg-blue-500 w-1/2"
-                                      : "bg-gray-400 w-0"
+                                      ? "bg-blue-500"
+                                      : "bg-gray-400"
                                 }`}
+                                style={{
+                                  width: `${
+                                    step.status === "completed"
+                                      ? 100
+                                      : step.status === "running"
+                                        ? pullProgressMap[step.id] || 0
+                                        : 0
+                                  }%`,
+                                }}
                               ></div>
                             </div>
+
+                            {/* Progress Percentage */}
+                            {step.status === "running" && (
+                              <div className="text-xs text-blue-600 font-medium">
+                                {Math.round(pullProgressMap[step.id] || 0)}% pulled
+                              </div>
+                            )}
 
                             <p className="text-gray-600 text-xs">
                               {step.description}
