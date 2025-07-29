@@ -48,7 +48,7 @@ const Dashboard: React.FC = () => {
       diskUnit: "GB",
       reachability: "Reachable",
       repositoryDetails: {
-        patchStore: "Successful",
+        patchStore: "Reachable",
         softwareRepository: "Reachable",
       },
       isPrimary: true,
@@ -58,17 +58,17 @@ const Dashboard: React.FC = () => {
       id: "secondary",
       name: "DC Server 2",
       ip: "192.168.1.11",
-      status: "Active",
+      status: "Standby",
       color: "blue",
-      icon: <Play className="h-3 w-3" />,
-      statusIndicator: "animate-pulse",
+      icon: <Pause className="h-3 w-3" />,
+      statusIndicator: "",
       diskUsed: 104.2,
       diskTotal: 149.4,
       diskFree: 45.2,
       diskUnit: "GB",
       reachability: "Reachable",
       repositoryDetails: {
-        patchStore: "Successful",
+        patchStore: "Reachable",
         softwareRepository: "Reachable",
       },
       isPrimary: false,
@@ -90,8 +90,8 @@ const Dashboard: React.FC = () => {
       diskUnit: "GB",
       reachability: "Standby",
       repositoryDetails: {
-        patchStore: "Ready",
-        softwareRepository: "Synced",
+        patchStore: "Reachable",
+        softwareRepository: "Reachable",
       },
       isPrimary: false,
       lastReplication: "5 minutes ago",
@@ -102,18 +102,18 @@ const Dashboard: React.FC = () => {
       id: "archive",
       name: "DR Server 2",
       ip: "192.168.1.13",
-      status: "Storage",
-      color: "blue",
-      icon: <Database className="h-3 w-3" />,
+      status: "Standby",
+      color: "purple",
+      icon: <Pause className="h-3 w-3" />,
       statusIndicator: "",
       diskUsed: 201.2,
       diskTotal: 500.0,
       diskFree: 298.8,
       diskUnit: "GB",
-      reachability: "Available",
+      reachability: "Reachable",
       repositoryDetails: {
-        archiveStore: "Active",
-        backupRepository: "Available",
+        archiveStore: "Reachable",
+        backupRepository: "Reachable",
       },
       isPrimary: false,
       lastReplication: "3 minutes ago",
@@ -219,8 +219,8 @@ const Dashboard: React.FC = () => {
                       <span className="font-medium text-gray-700">
                         DC Server 2
                       </span>
-                      <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">
-                        Secondary
+                      <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">
+                        Standby
                       </span>
                     </div>
                     <p className="text-sm text-gray-600 font-mono">
@@ -270,8 +270,8 @@ const Dashboard: React.FC = () => {
                       <span className="font-medium text-gray-700">
                         DR Server 2
                       </span>
-                      <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">
-                        Storage
+                      <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">
+                        Standby
                       </span>
                     </div>
                     <p className="text-sm text-gray-600 font-mono">
