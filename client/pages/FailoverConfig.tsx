@@ -42,17 +42,17 @@ interface PrerequisiteItem {
 export default function FailoverConfig() {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
-    primaryServerIP: "",
-    secondaryServerIP: "",
-    virtualIP: "",
-    virtualIP2: "",
-    emailAddress: "",
-    primaryFQDN: "",
-    secondaryFQDN: "",
-    server3IP: "",
-    server3FQDN: "",
-    server4IP: "",
-    server4FQDN: "",
+    primaryServerIP: "192.168.1.100",
+    secondaryServerIP: "192.168.1.101",
+    virtualIP: "192.168.1.150",
+    virtualIP2: "192.168.1.151",
+    emailAddress: "admin@company.com",
+    primaryFQDN: "primary.company.com",
+    secondaryFQDN: "secondary.company.com",
+    server3IP: "192.168.1.102",
+    server3FQDN: "third.company.com",
+    server4IP: "192.168.1.103",
+    server4FQDN: "fourth.company.com",
   });
 
   const [subnetConfiguration, setSubnetConfiguration] = useState<
@@ -693,7 +693,8 @@ export default function FailoverConfig() {
       steps.push({
         id: pullStepId,
         title: `Pull files by ${serverIP}`,
-        description: "Downloading configuration and data files from primary server",
+        description:
+          "Downloading configuration and data files from primary server",
         status: "pending" as
           | "pending"
           | "running"
@@ -704,8 +705,6 @@ export default function FailoverConfig() {
         serverIP: serverIP,
       });
     }
-
-
 
     return steps;
   };
@@ -777,25 +776,15 @@ export default function FailoverConfig() {
                               type="text"
                               placeholder="IP Address"
                               value={formData.primaryServerIP}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  primaryServerIP: e.target.value,
-                                })
-                              }
-                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                              disabled
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                             />
                             <input
                               type="text"
                               placeholder="FQDN"
                               value={formData.primaryFQDN}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  primaryFQDN: e.target.value,
-                                })
-                              }
-                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                              disabled
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                             />
                           </div>
                         </div>
@@ -823,22 +812,15 @@ export default function FailoverConfig() {
                               type="text"
                               placeholder="IP Address"
                               value={formData.secondaryServerIP}
-                              onChange={(e) =>
-                                handleSecondaryIPChange(e.target.value)
-                              }
-                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                              disabled
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                             />
                             <input
                               type="text"
                               placeholder="FQDN"
                               value={formData.secondaryFQDN}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  secondaryFQDN: e.target.value,
-                                })
-                              }
-                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                              disabled
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                             />
                           </div>
                         </div>
@@ -871,25 +853,15 @@ export default function FailoverConfig() {
                               type="text"
                               placeholder="IP Address"
                               value={formData.primaryServerIP}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  primaryServerIP: e.target.value,
-                                })
-                              }
-                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                              disabled
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                             />
                             <input
                               type="text"
                               placeholder="FQDN"
                               value={formData.primaryFQDN}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  primaryFQDN: e.target.value,
-                                })
-                              }
-                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                              disabled
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                             />
                           </div>
                         </div>
@@ -907,22 +879,15 @@ export default function FailoverConfig() {
                               type="text"
                               placeholder="IP Address"
                               value={formData.secondaryServerIP}
-                              onChange={(e) =>
-                                handleSecondaryIPChange(e.target.value)
-                              }
-                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                              disabled
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                             />
                             <input
                               type="text"
                               placeholder="FQDN"
                               value={formData.secondaryFQDN}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  secondaryFQDN: e.target.value,
-                                })
-                              }
-                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                              disabled
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                             />
                           </div>
                         </div>
@@ -939,10 +904,8 @@ export default function FailoverConfig() {
                           type="text"
                           placeholder="e.g., 192.168.1.150"
                           value={formData.virtualIP}
-                          onChange={(e) =>
-                            handleVirtualIPChange(e.target.value)
-                          }
-                          className="w-full px-3 py-2 text-xs border border-purple-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                          disabled
+                          className="w-full px-3 py-2 text-xs border border-purple-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                         />
                       </div>
                     )}
@@ -976,25 +939,15 @@ export default function FailoverConfig() {
                               type="text"
                               placeholder="IP Address"
                               value={formData.server3IP}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  server3IP: e.target.value,
-                                })
-                              }
-                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                              disabled
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                             />
                             <input
                               type="text"
                               placeholder="FQDN"
                               value={formData.server3FQDN}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  server3FQDN: e.target.value,
-                                })
-                              }
-                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                              disabled
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                             />
                           </div>
                         </div>
@@ -1013,25 +966,15 @@ export default function FailoverConfig() {
                                 type="text"
                                 placeholder="IP Address"
                                 value={formData.server4IP}
-                                onChange={(e) =>
-                                  setFormData({
-                                    ...formData,
-                                    server4IP: e.target.value,
-                                  })
-                                }
-                                className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent"
+                                disabled
+                                className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                               />
                               <input
                                 type="text"
                                 placeholder="FQDN"
                                 value={formData.server4FQDN}
-                                onChange={(e) =>
-                                  setFormData({
-                                    ...formData,
-                                    server4FQDN: e.target.value,
-                                  })
-                                }
-                                className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent"
+                                disabled
+                                className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                               />
                             </div>
                           </div>
@@ -1048,14 +991,8 @@ export default function FailoverConfig() {
                         type="text"
                         placeholder="e.g., 192.168.1.151"
                         value={formData.virtualIP2}
-                        onChange={(e) => {
-                          setFormData({
-                            ...formData,
-                            virtualIP2: e.target.value,
-                          });
-                          checkIPAvailability(e.target.value);
-                        }}
-                        className="w-full px-3 py-2 text-xs border border-indigo-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        disabled
+                        className="w-full px-3 py-2 text-xs border border-indigo-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                       />
                     </div>
                   </div>
@@ -1290,252 +1227,6 @@ export default function FailoverConfig() {
                   </p>
                 </div>
               )}
-
-              {/* Dynamic server input fields based on selected server count */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Primary Server */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Primary Server IP *
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g., 192.168.1.100"
-                    value={formData.primaryServerIP}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        primaryServerIP: e.target.value,
-                      })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Primary Server FQDN *
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g., primary.company.com"
-                    value={formData.primaryFQDN}
-                    onChange={(e) =>
-                      setFormData({ ...formData, primaryFQDN: e.target.value })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-                  />
-                </div>
-
-                {/* Secondary Server */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Secondary Server IP *
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g., 192.168.1.101"
-                    value={formData.secondaryServerIP}
-                    onChange={(e) => handleSecondaryIPChange(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Secondary Server FQDN *
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g., secondary.company.com"
-                    value={formData.secondaryFQDN}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        secondaryFQDN: e.target.value,
-                      })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-                  />
-                </div>
-
-                {/* Third Server (for 3+ servers) */}
-                {numServers >= 3 && (
-                  <>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Third Server IP *
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g., 192.168.1.102"
-                        value={formData.server3IP}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            server3IP: e.target.value,
-                          })
-                        }
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Third Server FQDN *
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g., third.company.com"
-                        value={formData.server3FQDN}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            server3FQDN: e.target.value,
-                          })
-                        }
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-                      />
-                    </div>
-                  </>
-                )}
-
-                {/* Fourth Server (for 4 servers) */}
-                {numServers >= 4 && (
-                  <>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Fourth Server IP *
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g., 192.168.1.103"
-                        value={formData.server4IP}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            server4IP: e.target.value,
-                          })
-                        }
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Fourth Server FQDN *
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g., fourth.company.com"
-                        value={formData.server4FQDN}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            server4FQDN: e.target.value,
-                          })
-                        }
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-                      />
-                    </div>
-                  </>
-                )}
-
-                {/* Virtual IP fields */}
-                {numServers === 2 && subnetConfiguration === "same" && (
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Virtual IP *
-                    </label>
-                    <div className="relative">
-                      <input
-                        type="text"
-                        placeholder="e.g., 192.168.1.150"
-                        value={formData.virtualIP}
-                        onChange={(e) => handleVirtualIPChange(e.target.value)}
-                        className={`w-full px-3 py-2 pr-8 border rounded-md focus:outline-none focus:ring-2 focus:border-transparent ${
-                          ipAvailabilityMessage
-                            ? "border-red-500 focus:ring-red-500"
-                            : "border-gray-300 focus:ring-tool-blue"
-                        }`}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setFormData({ ...formData, virtualIP: "" });
-                          setIpAvailabilityMessage(null);
-                        }}
-                        className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    </div>
-                    {ipAvailabilityMessage && (
-                      <div className="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg">
-                        <div className="flex items-center gap-2">
-                          <XCircle className="w-4 h-4 text-red-500" />
-                          <span className="text-red-700 text-sm font-medium">
-                            {ipAvailabilityMessage}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Two Virtual IPs for 3+ servers */}
-                {numServers >= 3 && (
-                  <>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Virtual IP 1 *
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g., 192.168.1.150"
-                        value={formData.virtualIP}
-                        onChange={(e) => handleVirtualIPChange(e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Virtual IP 2 *
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g., 192.168.1.151"
-                        value={formData.virtualIP2}
-                        onChange={(e) => {
-                          setFormData({
-                            ...formData,
-                            virtualIP2: e.target.value,
-                          });
-                          checkIPAvailability(e.target.value);
-                        }}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-                      />
-                    </div>
-                  </>
-                )}
-
-                {/* Email Address */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="admin@company.com"
-                    value={formData.emailAddress}
-                    onChange={(e) =>
-                      setFormData({ ...formData, emailAddress: e.target.value })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -1557,7 +1248,9 @@ export default function FailoverConfig() {
   const [showPulling, setShowPulling] = useState(false);
   const [showDashboard, setShowDashboard] = useState(false);
   const [progressPercentage, setProgressPercentage] = useState(0);
-  const [pullProgressMap, setPullProgressMap] = useState<Record<number, number>>({});
+  const [pullProgressMap, setPullProgressMap] = useState<
+    Record<number, number>
+  >({});
   const [agentUpdateProgress, setAgentUpdateProgress] = useState(0);
   const [totalAgents] = useState(245);
   const [updatedAgents, setUpdatedAgents] = useState(0);
@@ -1680,38 +1373,43 @@ export default function FailoverConfig() {
       const pullDelays = [5000, 8000, 10000]; // 5s, 8s, 10s delays (added 3s to each)
 
       pullSteps.forEach((pullStep, index) => {
-        setTimeout(() => {
-          // Start this specific pull step
-          setActivationSteps((prev) =>
-            prev.map((step) =>
-              step.id === pullStep.id ? { ...step, status: "running" } : step,
-            ),
-          );
-
-          // Animate individual progress for this pull step
-          setPullProgressMap((prev) => ({ ...prev, [pullStep.id]: 0 }));
-          const individualProgressInterval = setInterval(() => {
-            setPullProgressMap((prev) => {
-              const currentProgress = prev[pullStep.id] || 0;
-              if (currentProgress >= 100) {
-                clearInterval(individualProgressInterval);
-                return prev;
-              }
-              return { ...prev, [pullStep.id]: currentProgress + 2.5 };
-            });
-          }, 100); // Updates every 100ms to reach 100% in 4 seconds
-
-          // Complete this pull step after 4 seconds
-          setTimeout(() => {
-            setPullProgressMap((prev) => ({ ...prev, [pullStep.id]: 100 }));
+        setTimeout(
+          () => {
+            // Start this specific pull step
             setActivationSteps((prev) =>
               prev.map((step) =>
-                step.id === pullStep.id ? { ...step, status: "completed" } : step,
+                step.id === pullStep.id ? { ...step, status: "running" } : step,
               ),
             );
-            clearInterval(individualProgressInterval);
-          }, 4000);
-        }, pullDelays[index] || (index + 1) * 2000); // Use predefined delays or fallback
+
+            // Animate individual progress for this pull step
+            setPullProgressMap((prev) => ({ ...prev, [pullStep.id]: 0 }));
+            const individualProgressInterval = setInterval(() => {
+              setPullProgressMap((prev) => {
+                const currentProgress = prev[pullStep.id] || 0;
+                if (currentProgress >= 100) {
+                  clearInterval(individualProgressInterval);
+                  return prev;
+                }
+                return { ...prev, [pullStep.id]: currentProgress + 2.5 };
+              });
+            }, 100); // Updates every 100ms to reach 100% in 4 seconds
+
+            // Complete this pull step after 4 seconds
+            setTimeout(() => {
+              setPullProgressMap((prev) => ({ ...prev, [pullStep.id]: 100 }));
+              setActivationSteps((prev) =>
+                prev.map((step) =>
+                  step.id === pullStep.id
+                    ? { ...step, status: "completed" }
+                    : step,
+                ),
+              );
+              clearInterval(individualProgressInterval);
+            }, 4000);
+          },
+          pullDelays[index] || (index + 1) * 2000,
+        ); // Use predefined delays or fallback
       });
 
       // Animate progress bar from 0% to 100%
@@ -1775,7 +1473,9 @@ export default function FailoverConfig() {
               step.title.includes("Pull files by"),
             );
             const otherSteps = activationSteps.filter(
-              (step) => !step.title.includes("Run exe on") && !step.title.includes("Pull files by"),
+              (step) =>
+                !step.title.includes("Run exe on") &&
+                !step.title.includes("Pull files by"),
             );
 
             return (
@@ -1866,41 +1566,56 @@ export default function FailoverConfig() {
 
                     {/* Action section - shows Required initially, then Completed after integration */}
                     {integrationSteps.length > 0 && (
-                      <div className={`mt-4 border rounded-lg p-4 ${
-                        integrationSteps.every((step) => step.status === "completed")
-                          ? "bg-green-50 border-green-200"
-                          : "bg-blue-50 border-blue-200"
-                      }`}>
+                      <div
+                        className={`mt-4 border rounded-lg p-4 ${
+                          integrationSteps.every(
+                            (step) => step.status === "completed",
+                          )
+                            ? "bg-green-50 border-green-200"
+                            : "bg-blue-50 border-blue-200"
+                        }`}
+                      >
                         <div className="flex items-center gap-2 mb-3">
-                          {integrationSteps.every((step) => step.status === "completed") ? (
+                          {integrationSteps.every(
+                            (step) => step.status === "completed",
+                          ) ? (
                             <CheckCircle className="w-5 h-5 text-green-600" />
                           ) : (
                             <Play className="w-5 h-5 text-blue-600" />
                           )}
-                          <span className={`font-medium ${
-                            integrationSteps.every((step) => step.status === "completed")
-                              ? "text-green-800"
-                              : "text-blue-800"
-                          }`}>
-                            {integrationSteps.every((step) => step.status === "completed")
+                          <span
+                            className={`font-medium ${
+                              integrationSteps.every(
+                                (step) => step.status === "completed",
+                              )
+                                ? "text-green-800"
+                                : "text-blue-800"
+                            }`}
+                          >
+                            {integrationSteps.every(
+                              (step) => step.status === "completed",
+                            )
                               ? "Action Completed"
                               : "Action Required"}
                           </span>
                         </div>
-                        <p className={`mb-3 ${
-                          integrationSteps.every((step) => step.status === "completed")
-                            ? "text-green-800"
-                            : "text-blue-800"
-                        }`}>
-                          Download the integration exe and executed in each machines:
+                        <p
+                          className={`mb-3 ${
+                            integrationSteps.every(
+                              (step) => step.status === "completed",
+                            )
+                              ? "text-green-800"
+                              : "text-blue-800"
+                          }`}
+                        >
+                          Download the integration exe and executed in each
+                          machines:
                         </p>
                         <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm">
                           .\IntegrateNode.exe
                         </div>
                       </div>
                     )}
-
-
                   </div>
                 )}
 
@@ -1912,7 +1627,8 @@ export default function FailoverConfig() {
                         Pull server files from primary
                       </h3>
                       <p className="text-gray-600 text-sm">
-                        Download configuration and data files from primary server to each failover server
+                        Download configuration and data files from primary
+                        server to each failover server
                       </p>
                     </div>
 
@@ -1992,7 +1708,8 @@ export default function FailoverConfig() {
                             {/* Progress Percentage */}
                             {step.status === "running" && (
                               <div className="text-xs text-blue-600 font-medium">
-                                {Math.round(pullProgressMap[step.id] || 0)}% pulled
+                                {Math.round(pullProgressMap[step.id] || 0)}%
+                                pulled
                               </div>
                             )}
 
@@ -2007,29 +1724,31 @@ export default function FailoverConfig() {
                 )}
 
                 {/* Dashboard Access after all pull steps are completed */}
-                {pullSteps.length > 0 && pullSteps.every((step) => step.status === "completed") && (
-                  <div className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
-                    <div className="text-center">
-                      <div className="mb-4">
-                        <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-3" />
-                        <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                          Failover Activation Complete!
-                        </h3>
-                        <p className="text-gray-600">
-                          All integration and file pull operations have been completed successfully.
-                          Your failover system is now ready.
-                        </p>
+                {pullSteps.length > 0 &&
+                  pullSteps.every((step) => step.status === "completed") && (
+                    <div className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                      <div className="text-center">
+                        <div className="mb-4">
+                          <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-3" />
+                          <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                            Failover Activation Complete!
+                          </h3>
+                          <p className="text-gray-600">
+                            All integration and file pull operations have been
+                            completed successfully. Your failover system is now
+                            ready.
+                          </p>
+                        </div>
+                        <button
+                          onClick={() => (window.location.href = "/dashboard")}
+                          className="bg-green-600 hover:bg-green-700 text-white py-3 px-8 rounded-lg font-medium transition-colors flex items-center gap-3 shadow-lg mx-auto"
+                        >
+                          <Monitor className="w-5 h-5" />
+                          Access Dashboard
+                        </button>
                       </div>
-                      <button
-                        onClick={() => (window.location.href = "/dashboard")}
-                        className="bg-green-600 hover:bg-green-700 text-white py-3 px-8 rounded-lg font-medium transition-colors flex items-center gap-3 shadow-lg mx-auto"
-                      >
-                        <Monitor className="w-5 h-5" />
-                        Access Dashboard
-                      </button>
                     </div>
-                  </div>
-                )}
+                  )}
 
                 {/* Other steps */}
                 {otherSteps.map((step, index) => (
@@ -2144,8 +1863,6 @@ export default function FailoverConfig() {
                               </p>
                             </div>
                           )}
-
-
                       </div>
                     </div>
                   </div>
