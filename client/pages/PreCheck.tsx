@@ -1310,11 +1310,12 @@ export default function PreCheck() {
                               </div>
                             )}
 
-                          {step.details && step.details !== "setup-completed" && (
-                            <div className="text-sm text-gray-700 bg-white p-2 rounded border mt-2">
-                              {step.details}
-                            </div>
-                          )}
+                          {step.details &&
+                            step.details !== "setup-completed" && (
+                              <div className="text-sm text-gray-700 bg-white p-2 rounded border mt-2">
+                                {step.details}
+                              </div>
+                            )}
 
                           {/* Special UI for completed start-server step */}
                           {step.id === "start-server" &&
@@ -1329,7 +1330,8 @@ export default function PreCheck() {
                                     </span>
                                   </div>
                                   <p className="text-green-700 text-sm">
-                                    Your secondary server is now running and ready to use.
+                                    Your secondary server is now running and
+                                    ready to use.
                                   </p>
                                 </div>
                                 <button className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium flex items-center gap-2 mx-auto transition-colors shadow-lg">
