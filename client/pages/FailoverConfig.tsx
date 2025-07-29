@@ -1983,7 +1983,93 @@ export default function FailoverConfig() {
                   </div>
                 )}
 
-                {/* Other steps (Pull server files, Secondary server status) */}
+                {/* Pull steps grouped horizontally */}
+                {pullSteps.length > 0 && (
+                  <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+                    <div className="mb-4">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                        Pull server files from primary
+                      </h3>
+                      <p className="text-gray-600 text-sm">
+                        Download configuration and data files from primary server to each failover server
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {pullSteps.map((step, index) => (
+                        <div
+                          key={step.id}
+                          className={`border-2 rounded-lg p-4 transition-all duration-300 ${
+                            step.status === "completed"
+                              ? "border-green-300 bg-green-50"
+                              : step.status === "running"
+                                ? "border-blue-300 bg-blue-50"
+                                : "border-gray-300 bg-gray-50"
+                          }`}
+                        >
+                          <div className="space-y-3">
+                            {/* Server IP and Icon */}
+                            <div className="flex items-center gap-2">
+                              <div className="scale-75 text-purple-600">
+                                {step.icon}
+                              </div>
+                              <h4 className="text-sm font-semibold text-gray-900">
+                                {step.title}
+                              </h4>
+                            </div>
+
+                            {/* Status Indicator */}
+                            <div className="flex items-center gap-2">
+                              <div
+                                className={`w-3 h-3 rounded-full ${
+                                  step.status === "completed"
+                                    ? "bg-green-500"
+                                    : step.status === "running"
+                                      ? "bg-blue-500 animate-pulse"
+                                      : "bg-gray-400"
+                                }`}
+                              ></div>
+                              <span
+                                className={`text-xs font-medium ${
+                                  step.status === "completed"
+                                    ? "text-green-700"
+                                    : step.status === "running"
+                                      ? "text-blue-700"
+                                      : "text-gray-600"
+                                }`}
+                              >
+                                {step.status === "completed"
+                                  ? "Completed"
+                                  : step.status === "running"
+                                    ? "Pulling..."
+                                    : "Pending"}
+                              </span>
+                            </div>
+
+                            {/* Progress Indicator */}
+                            <div className="w-full bg-gray-200 rounded-full h-2">
+                              <div
+                                className={`h-2 rounded-full transition-all duration-500 ${
+                                  step.status === "completed"
+                                    ? "bg-green-500 w-full"
+                                    : step.status === "running"
+                                      ? "bg-blue-500 w-1/2"
+                                      : "bg-gray-400 w-0"
+                                }`}
+                              ></div>
+                            </div>
+
+                            <p className="text-gray-600 text-xs">
+                              {step.description}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Other steps (Secondary server status) */}
                 {otherSteps.map((step, index) => (
                   <div
                     key={step.id}
