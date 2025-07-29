@@ -1767,7 +1767,7 @@ export default function FailoverConfig() {
     }
 
     setIntegrationMessage(
-      "Failover activation completed successfully! Dashboard access granted.",
+      "Failover activation completed successfully!",
     );
   };
 
