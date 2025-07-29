@@ -1868,7 +1868,8 @@ export default function FailoverConfig() {
                     </div>
 
                     {/* Action for Run exe steps */}
-                    {integrationSteps.length > 0 && !runExeStarted && (
+                    {integrationSteps.length > 0 &&
+                     !integrationSteps.every((step) => step.status === "completed") && (
                       <div className="mt-4 border rounded-lg p-4 bg-blue-50 border-blue-200">
                         <div className="flex items-center gap-2 mb-3">
                           <Play className="w-5 h-5 text-blue-600" />
