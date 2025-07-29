@@ -197,6 +197,51 @@ const Dashboard: React.FC = () => {
           </div>
         </div>
 
+        {/* Network Topology & Connection Status */}
+        <div className="mb-6 bg-white rounded-lg shadow-lg border border-gray-200">
+          <div className="border-b border-gray-100 p-4">
+            <h3 className="text-lg font-bold text-gray-800 flex items-center">
+              <Wifi className="h-5 w-5 mr-2 text-blue-600" />
+              Network Topology & Connection Status
+            </h3>
+            <p className="text-gray-600 text-sm mt-1">Inter-server connectivity status across all nodes</p>
+          </div>
+          <div className="p-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {servers.map((server) => (
+                <div key={server.id} className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
+                      <span className="font-medium text-blue-700">{server.name}</span>
+                      <span className="text-xs text-blue-600 bg-white px-2 py-1 rounded border">
+                        {server.reachability}
+                      </span>
+                    </div>
+                  </div>
+
+                  {server.connectedServers && (
+                    <div className="space-y-2">
+                      <span className="text-xs text-blue-600 font-medium">Connected to:</span>
+                      <div className="space-y-1">
+                        {server.connectedServers.map((connectedServer, index) => (
+                          <div key={index} className="flex items-center justify-between text-xs bg-white rounded p-2 border">
+                            <span className="text-gray-700">{server.name} ↔ {connectedServer}</span>
+                            <div className="flex items-center space-x-1">
+                              <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+                              <span className="text-green-600 font-medium">Connected</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
         {/* Server Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {servers.map((server) => {
