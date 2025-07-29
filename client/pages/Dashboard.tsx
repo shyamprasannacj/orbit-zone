@@ -305,6 +305,31 @@ const Dashboard: React.FC = () => {
                     </div>
                   </div>
 
+                  {/* Replication Status for Non-Primary Servers */}
+                  {!server.isPrimary && (
+                    <div className={`${colors.bg} border ${colors.border} rounded-lg p-3`}>
+                      <div className="flex items-center space-x-2 mb-2">
+                        <RefreshCw className={`h-4 w-4 ${colors.accent}`} />
+                        <span className="font-medium text-gray-700">Replication Status</span>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600">Replicated from DC Server 1</span>
+                          <div className="flex items-center space-x-1">
+                            <CheckCircle className="h-3 w-3 text-green-600" />
+                            <span className={`${colors.accent} font-semibold text-xs`}>{server.replicationStatus}</span>
+                          </div>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600">Last replication</span>
+                          <span className="text-xs text-gray-700 bg-white px-2 py-1 rounded border">
+                            {server.lastReplication}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Performance Metrics */}
                   <div className={`${colors.bg} border ${colors.border} rounded-lg p-3`}>
                     <div className="flex items-center space-x-2 mb-2">
