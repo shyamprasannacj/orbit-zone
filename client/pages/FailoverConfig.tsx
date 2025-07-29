@@ -1867,42 +1867,23 @@ export default function FailoverConfig() {
                       ))}
                     </div>
 
-                    {/* Action for Run exe steps */}
-                    {integrationSteps.length > 0 &&
-                      !integrationSteps.every(
-                        (step) => step.status === "completed",
-                      ) && (
-                        <div className="mt-4 border rounded-lg p-4 bg-blue-50 border-blue-200">
-                          <div className="flex items-center gap-2 mb-3">
-                            <Play className="w-5 h-5 text-blue-600" />
-                            <span className="font-medium text-blue-800">
-                              Action Required
-                            </span>
-                          </div>
-                          <p className="text-blue-800 mb-3">
-                            Download the integration exe and executed in each
-                            machines:
-                          </p>
-                          <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm">
-                            .\IntegrateNode.exe
-                          </div>
+                    {/* Action Completed section */}
+                    {integrationSteps.length > 0 && (
+                      <div className="mt-4 border rounded-lg p-4 bg-green-50 border-green-200">
+                        <div className="flex items-center gap-2 mb-3">
+                          <CheckCircle className="w-5 h-5 text-green-600" />
+                          <span className="font-medium text-green-800">
+                            Action Completed
+                          </span>
                         </div>
-                      )}
-
-                    {/* Progress indicator when all completed */}
-                    {integrationSteps.length > 0 &&
-                      integrationSteps.every(
-                        (step) => step.status === "completed",
-                      ) && (
-                        <div className="mt-4 border rounded-lg p-4 bg-green-50 border-green-200">
-                          <div className="flex items-center gap-2">
-                            <CheckCircle className="w-5 h-5 text-green-600" />
-                            <span className="font-medium text-green-800">
-                              Action Completed
-                            </span>
-                          </div>
+                        <p className="text-green-800 mb-3">
+                          Download the integration exe and executed in each machines:
+                        </p>
+                        <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm">
+                          .\IntegrateNode.exe
                         </div>
-                      )}
+                      </div>
+                    )}
 
                     {/* Action Required for Integration exe steps */}
                     {integrationSteps.some((step) => step.id === 1) &&
