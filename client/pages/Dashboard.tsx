@@ -197,6 +197,83 @@ const Dashboard: React.FC = () => {
           </div>
         </div>
 
+        {/* Configuration Details */}
+        <div className="mb-6 bg-white rounded-lg shadow-lg border border-gray-200">
+          <div className="border-b border-gray-100 p-4">
+            <h3 className="text-lg font-bold text-gray-800 flex items-center">
+              <Settings className="h-5 w-5 mr-2 text-indigo-600" />
+              Configuration Details
+            </h3>
+            <p className="text-gray-600 text-sm mt-1">Server network configuration and IP addresses</p>
+          </div>
+          <div className="p-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              {/* DC Servers Section */}
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <div className="flex items-center space-x-2 mb-4">
+                  <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                  <h4 className="font-bold text-blue-700">Data Center (DC) Servers</h4>
+                </div>
+                <div className="space-y-3">
+                  <div className="bg-white border border-blue-200 rounded p-3">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium text-gray-700">DC Server 1</span>
+                      <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">Primary</span>
+                    </div>
+                    <p className="text-sm text-gray-600 font-mono">IP: 192.168.1.10</p>
+                  </div>
+                  <div className="bg-white border border-blue-200 rounded p-3">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium text-gray-700">DC Server 2</span>
+                      <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">Secondary</span>
+                    </div>
+                    <p className="text-sm text-gray-600 font-mono">IP: 192.168.1.11</p>
+                  </div>
+                  <div className="bg-indigo-50 border border-indigo-200 rounded p-3">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium text-indigo-700">DC Virtual IP</span>
+                      <span className="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded">Active</span>
+                    </div>
+                    <p className="text-sm text-indigo-600 font-mono">IP: 172.24.150.60</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* DR Servers Section */}
+              <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                <div className="flex items-center space-x-2 mb-4">
+                  <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                  <h4 className="font-bold text-purple-700">Disaster Recovery (DR) Servers</h4>
+                </div>
+                <div className="space-y-3">
+                  <div className="bg-white border border-purple-200 rounded p-3">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium text-gray-700">DR Server 1</span>
+                      <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">Standby</span>
+                    </div>
+                    <p className="text-sm text-gray-600 font-mono">IP: 192.168.1.12</p>
+                  </div>
+                  <div className="bg-white border border-purple-200 rounded p-3">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium text-gray-700">DR Server 2</span>
+                      <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">Storage</span>
+                    </div>
+                    <p className="text-sm text-gray-600 font-mono">IP: 192.168.1.13</p>
+                  </div>
+                  <div className="bg-purple-50 border border-purple-200 rounded p-3">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium text-purple-700">DR Virtual IP</span>
+                      <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">Standby</span>
+                    </div>
+                    <p className="text-sm text-purple-600 font-mono">IP: 172.24.150.61</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Network Topology & Connection Status */}
         <div className="mb-6 bg-white rounded-lg shadow-lg border border-gray-200">
           <div className="border-b border-gray-100 p-4">
@@ -346,27 +423,7 @@ const Dashboard: React.FC = () => {
                     </div>
                   )}
 
-                  {/* Performance Metrics */}
-                  <div className={`${colors.bg} border ${colors.border} rounded-lg p-3`}>
-                    <div className="flex items-center space-x-2 mb-2">
-                      <Activity className={`h-4 w-4 ${colors.accent}`} />
-                      <span className="font-medium text-gray-700">Performance</span>
-                    </div>
-                    <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="bg-white p-2 rounded border">
-                        <div className="text-gray-600">CPU</div>
-                        <div className={`${colors.accent} font-semibold`}>
-                          {server.status === 'Active' ? '12%' : '5%'}
-                        </div>
-                      </div>
-                      <div className="bg-white p-2 rounded border">
-                        <div className="text-gray-600">Memory</div>
-                        <div className={`${colors.accent} font-semibold`}>
-                          {server.status === 'Active' ? '34%' : '15%'}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+
 
                 </div>
               </div>
