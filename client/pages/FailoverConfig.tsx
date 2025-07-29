@@ -1897,16 +1897,34 @@ export default function FailoverConfig() {
                       ))}
                     </div>
 
-                    {/* Action Completed section */}
+                    {/* Action section - shows Required initially, then Completed after integration */}
                     {integrationSteps.length > 0 && (
-                      <div className="mt-4 border rounded-lg p-4 bg-green-50 border-green-200">
+                      <div className={`mt-4 border rounded-lg p-4 ${
+                        integrationSteps.every((step) => step.status === "completed")
+                          ? "bg-green-50 border-green-200"
+                          : "bg-blue-50 border-blue-200"
+                      }`}>
                         <div className="flex items-center gap-2 mb-3">
-                          <CheckCircle className="w-5 h-5 text-green-600" />
-                          <span className="font-medium text-green-800">
-                            Action Completed
+                          {integrationSteps.every((step) => step.status === "completed") ? (
+                            <CheckCircle className="w-5 h-5 text-green-600" />
+                          ) : (
+                            <Play className="w-5 h-5 text-blue-600" />
+                          )}
+                          <span className={`font-medium ${
+                            integrationSteps.every((step) => step.status === "completed")
+                              ? "text-green-800"
+                              : "text-blue-800"
+                          }`}>
+                            {integrationSteps.every((step) => step.status === "completed")
+                              ? "Action Completed"
+                              : "Action Required"}
                           </span>
                         </div>
-                        <p className="text-green-800 mb-3">
+                        <p className={`mb-3 ${
+                          integrationSteps.every((step) => step.status === "completed")
+                            ? "text-green-800"
+                            : "text-blue-800"
+                        }`}>
                           Download the integration exe and executed in each machines:
                         </p>
                         <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm">
