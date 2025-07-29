@@ -693,7 +693,8 @@ export default function FailoverConfig() {
       steps.push({
         id: pullStepId,
         title: `Pull files by ${serverIP}`,
-        description: "Downloading configuration and data files from primary server",
+        description:
+          "Downloading configuration and data files from primary server",
         status: "pending" as
           | "pending"
           | "running"
@@ -704,8 +705,6 @@ export default function FailoverConfig() {
         serverIP: serverIP,
       });
     }
-
-
 
     return steps;
   };
@@ -1228,8 +1227,6 @@ export default function FailoverConfig() {
                   </p>
                 </div>
               )}
-
-
             </div>
           </div>
         </div>
@@ -1251,7 +1248,9 @@ export default function FailoverConfig() {
   const [showPulling, setShowPulling] = useState(false);
   const [showDashboard, setShowDashboard] = useState(false);
   const [progressPercentage, setProgressPercentage] = useState(0);
-  const [pullProgressMap, setPullProgressMap] = useState<Record<number, number>>({});
+  const [pullProgressMap, setPullProgressMap] = useState<
+    Record<number, number>
+  >({});
   const [agentUpdateProgress, setAgentUpdateProgress] = useState(0);
   const [totalAgents] = useState(245);
   const [updatedAgents, setUpdatedAgents] = useState(0);
@@ -1374,38 +1373,43 @@ export default function FailoverConfig() {
       const pullDelays = [5000, 8000, 10000]; // 5s, 8s, 10s delays (added 3s to each)
 
       pullSteps.forEach((pullStep, index) => {
-        setTimeout(() => {
-          // Start this specific pull step
-          setActivationSteps((prev) =>
-            prev.map((step) =>
-              step.id === pullStep.id ? { ...step, status: "running" } : step,
-            ),
-          );
-
-          // Animate individual progress for this pull step
-          setPullProgressMap((prev) => ({ ...prev, [pullStep.id]: 0 }));
-          const individualProgressInterval = setInterval(() => {
-            setPullProgressMap((prev) => {
-              const currentProgress = prev[pullStep.id] || 0;
-              if (currentProgress >= 100) {
-                clearInterval(individualProgressInterval);
-                return prev;
-              }
-              return { ...prev, [pullStep.id]: currentProgress + 2.5 };
-            });
-          }, 100); // Updates every 100ms to reach 100% in 4 seconds
-
-          // Complete this pull step after 4 seconds
-          setTimeout(() => {
-            setPullProgressMap((prev) => ({ ...prev, [pullStep.id]: 100 }));
+        setTimeout(
+          () => {
+            // Start this specific pull step
             setActivationSteps((prev) =>
               prev.map((step) =>
-                step.id === pullStep.id ? { ...step, status: "completed" } : step,
+                step.id === pullStep.id ? { ...step, status: "running" } : step,
               ),
             );
-            clearInterval(individualProgressInterval);
-          }, 4000);
-        }, pullDelays[index] || (index + 1) * 2000); // Use predefined delays or fallback
+
+            // Animate individual progress for this pull step
+            setPullProgressMap((prev) => ({ ...prev, [pullStep.id]: 0 }));
+            const individualProgressInterval = setInterval(() => {
+              setPullProgressMap((prev) => {
+                const currentProgress = prev[pullStep.id] || 0;
+                if (currentProgress >= 100) {
+                  clearInterval(individualProgressInterval);
+                  return prev;
+                }
+                return { ...prev, [pullStep.id]: currentProgress + 2.5 };
+              });
+            }, 100); // Updates every 100ms to reach 100% in 4 seconds
+
+            // Complete this pull step after 4 seconds
+            setTimeout(() => {
+              setPullProgressMap((prev) => ({ ...prev, [pullStep.id]: 100 }));
+              setActivationSteps((prev) =>
+                prev.map((step) =>
+                  step.id === pullStep.id
+                    ? { ...step, status: "completed" }
+                    : step,
+                ),
+              );
+              clearInterval(individualProgressInterval);
+            }, 4000);
+          },
+          pullDelays[index] || (index + 1) * 2000,
+        ); // Use predefined delays or fallback
       });
 
       // Animate progress bar from 0% to 100%
@@ -1469,7 +1473,9 @@ export default function FailoverConfig() {
               step.title.includes("Pull files by"),
             );
             const otherSteps = activationSteps.filter(
-              (step) => !step.title.includes("Run exe on") && !step.title.includes("Pull files by"),
+              (step) =>
+                !step.title.includes("Run exe on") &&
+                !step.title.includes("Pull files by"),
             );
 
             return (
@@ -1560,41 +1566,56 @@ export default function FailoverConfig() {
 
                     {/* Action section - shows Required initially, then Completed after integration */}
                     {integrationSteps.length > 0 && (
-                      <div className={`mt-4 border rounded-lg p-4 ${
-                        integrationSteps.every((step) => step.status === "completed")
-                          ? "bg-green-50 border-green-200"
-                          : "bg-blue-50 border-blue-200"
-                      }`}>
+                      <div
+                        className={`mt-4 border rounded-lg p-4 ${
+                          integrationSteps.every(
+                            (step) => step.status === "completed",
+                          )
+                            ? "bg-green-50 border-green-200"
+                            : "bg-blue-50 border-blue-200"
+                        }`}
+                      >
                         <div className="flex items-center gap-2 mb-3">
-                          {integrationSteps.every((step) => step.status === "completed") ? (
+                          {integrationSteps.every(
+                            (step) => step.status === "completed",
+                          ) ? (
                             <CheckCircle className="w-5 h-5 text-green-600" />
                           ) : (
                             <Play className="w-5 h-5 text-blue-600" />
                           )}
-                          <span className={`font-medium ${
-                            integrationSteps.every((step) => step.status === "completed")
-                              ? "text-green-800"
-                              : "text-blue-800"
-                          }`}>
-                            {integrationSteps.every((step) => step.status === "completed")
+                          <span
+                            className={`font-medium ${
+                              integrationSteps.every(
+                                (step) => step.status === "completed",
+                              )
+                                ? "text-green-800"
+                                : "text-blue-800"
+                            }`}
+                          >
+                            {integrationSteps.every(
+                              (step) => step.status === "completed",
+                            )
                               ? "Action Completed"
                               : "Action Required"}
                           </span>
                         </div>
-                        <p className={`mb-3 ${
-                          integrationSteps.every((step) => step.status === "completed")
-                            ? "text-green-800"
-                            : "text-blue-800"
-                        }`}>
-                          Download the integration exe and executed in each machines:
+                        <p
+                          className={`mb-3 ${
+                            integrationSteps.every(
+                              (step) => step.status === "completed",
+                            )
+                              ? "text-green-800"
+                              : "text-blue-800"
+                          }`}
+                        >
+                          Download the integration exe and executed in each
+                          machines:
                         </p>
                         <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm">
                           .\IntegrateNode.exe
                         </div>
                       </div>
                     )}
-
-
                   </div>
                 )}
 
@@ -1606,7 +1627,8 @@ export default function FailoverConfig() {
                         Pull server files from primary
                       </h3>
                       <p className="text-gray-600 text-sm">
-                        Download configuration and data files from primary server to each failover server
+                        Download configuration and data files from primary
+                        server to each failover server
                       </p>
                     </div>
 
@@ -1686,7 +1708,8 @@ export default function FailoverConfig() {
                             {/* Progress Percentage */}
                             {step.status === "running" && (
                               <div className="text-xs text-blue-600 font-medium">
-                                {Math.round(pullProgressMap[step.id] || 0)}% pulled
+                                {Math.round(pullProgressMap[step.id] || 0)}%
+                                pulled
                               </div>
                             )}
 
@@ -1701,29 +1724,31 @@ export default function FailoverConfig() {
                 )}
 
                 {/* Dashboard Access after all pull steps are completed */}
-                {pullSteps.length > 0 && pullSteps.every((step) => step.status === "completed") && (
-                  <div className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
-                    <div className="text-center">
-                      <div className="mb-4">
-                        <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-3" />
-                        <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                          Failover Activation Complete!
-                        </h3>
-                        <p className="text-gray-600">
-                          All integration and file pull operations have been completed successfully.
-                          Your failover system is now ready.
-                        </p>
+                {pullSteps.length > 0 &&
+                  pullSteps.every((step) => step.status === "completed") && (
+                    <div className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                      <div className="text-center">
+                        <div className="mb-4">
+                          <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-3" />
+                          <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                            Failover Activation Complete!
+                          </h3>
+                          <p className="text-gray-600">
+                            All integration and file pull operations have been
+                            completed successfully. Your failover system is now
+                            ready.
+                          </p>
+                        </div>
+                        <button
+                          onClick={() => (window.location.href = "/dashboard")}
+                          className="bg-green-600 hover:bg-green-700 text-white py-3 px-8 rounded-lg font-medium transition-colors flex items-center gap-3 shadow-lg mx-auto"
+                        >
+                          <Monitor className="w-5 h-5" />
+                          Access Dashboard
+                        </button>
                       </div>
-                      <button
-                        onClick={() => (window.location.href = "/dashboard")}
-                        className="bg-green-600 hover:bg-green-700 text-white py-3 px-8 rounded-lg font-medium transition-colors flex items-center gap-3 shadow-lg mx-auto"
-                      >
-                        <Monitor className="w-5 h-5" />
-                        Access Dashboard
-                      </button>
                     </div>
-                  </div>
-                )}
+                  )}
 
                 {/* Other steps */}
                 {otherSteps.map((step, index) => (
@@ -1838,8 +1863,6 @@ export default function FailoverConfig() {
                               </p>
                             </div>
                           )}
-
-
                       </div>
                     </div>
                   </div>
