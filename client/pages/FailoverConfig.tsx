@@ -1876,16 +1876,9 @@ export default function FailoverConfig() {
                         <p className="text-blue-800 mb-3">
                           Run the following exe on all failover servers simultaneously:
                         </p>
-                        <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm mb-3">
+                        <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm">
                           .\IntegrateNode.exe
                         </div>
-                        <button
-                          onClick={startRunExeSequence}
-                          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2"
-                        >
-                          <Play className="w-4 h-4" />
-                          Start Execution
-                        </button>
                       </div>
                     )}
 
