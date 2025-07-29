@@ -1831,8 +1831,7 @@ export default function FailoverConfig() {
                           actionCompleted ? "text-green-800" : "text-yellow-800"
                         }`}
                       >
-                        Please run the following command on your failover
-                        server:
+                        Please run the following command on {numServers >= 3 ? 'all failover servers' : 'your failover server'}:
                       </p>
                       <div
                         className={`bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm ${
@@ -1846,8 +1845,7 @@ export default function FailoverConfig() {
                           actionCompleted ? "text-green-700" : "text-yellow-700"
                         }`}
                       >
-                        Execute this command from the failover server's
-                        installation directory
+                        Execute this command from {numServers >= 3 ? 'each failover server\'s' : 'the failover server\'s'} installation directory {numServers >= 3 ? 'simultaneously' : ''}
                       </p>
                     </div>
                   )}
