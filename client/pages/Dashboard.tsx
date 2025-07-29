@@ -233,7 +233,7 @@ const Dashboard: React.FC = () => {
                   
                   {/* Connection Status */}
                   <div className={`${colors.bg} border ${colors.border} rounded-lg p-3`}>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center space-x-2">
                         <Wifi className={`h-4 w-4 ${colors.accent}`} />
                         <span className="font-medium text-gray-700">Connection Status</span>
@@ -243,6 +243,24 @@ const Dashboard: React.FC = () => {
                         <span className={`${colors.accent} font-semibold text-sm`}>{server.reachability}</span>
                       </div>
                     </div>
+
+                    {/* Connected Servers for Primary */}
+                    {server.isPrimary && server.connectedServers && (
+                      <div className="mt-2 pt-2 border-t border-gray-200">
+                        <span className="text-xs text-gray-600 mb-1 block">Connected to:</span>
+                        <div className="space-y-1">
+                          {server.connectedServers.map((connectedServer, index) => (
+                            <div key={index} className="flex items-center justify-between text-xs">
+                              <span className="text-gray-600">{server.name} → {connectedServer}</span>
+                              <div className="flex items-center space-x-1">
+                                <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+                                <span className="text-green-600 font-medium">Connected</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* Disk Usage */}
