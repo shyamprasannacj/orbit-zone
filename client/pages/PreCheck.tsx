@@ -133,62 +133,8 @@ const CheckItem: React.FC<{
                   ⚠ Warning
                 </span>
               )}
-              {check.status === "pending" && (
-                <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-                  ⏳ Ready
-                </span>
-              )}
             </div>
           </div>
-        </div>
-
-        {/* Action buttons */}
-        <div className="flex flex-col items-end gap-2 ml-4">
-          {check.status === "pending" && (
-            <button
-              onClick={() => onRunCheck(check.id)}
-              className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:from-blue-600 hover:to-blue-700 transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 flex items-center gap-2"
-            >
-              <Play className="w-4 h-4" />
-              Check Now
-            </button>
-          )}
-
-          {check.status === "success" && (
-            <button
-              onClick={() => onRunCheck(check.id)}
-              className="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-all duration-200 flex items-center gap-2"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Re-check
-            </button>
-          )}
-
-          {check.status === "warning" && (
-            <button
-              onClick={() => onRunCheck(check.id)}
-              className="bg-orange-100 text-orange-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-200 transition-all duration-200 flex items-center gap-2"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Re-check
-            </button>
-          )}
-
-          {check.status === "error" && (
-            <button
-              onClick={() => onRunCheck(check.id)}
-              className="bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-600 transition-all duration-200 flex items-center gap-2 shadow-md"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Retry
-            </button>
-          )}
-
-          {check.status === "checking" && (
-            <div className="px-4 py-2 text-sm text-blue-600 font-medium">
-              Running...
-            </div>
-          )}
         </div>
       </div>
 
@@ -404,8 +350,9 @@ export default function PreCheck() {
     }
   };
 
-  const isNetworkConfigLocked =
-    serverFormData.primaryServerIP && serverFormData.secondaryServerIP;
+  const isNetworkConfigLocked = !!(
+    serverFormData.primaryServerIP && serverFormData.secondaryServerIP
+  );
 
   const runSingleCheck = async (checkId: string) => {
     setChecks((prev) =>
@@ -630,13 +577,6 @@ export default function PreCheck() {
       <div className="bg-tool-header text-white px-4 md:px-6 py-4">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="flex items-center gap-4">
-            <Link
-              to="/troubleshoot"
-              className="flex items-center gap-2 text-white hover:text-blue-200 transition-colors"
-            >
-              <Monitor className="w-5 h-5" />
-              <span>Troubleshooting Tool</span>
-            </Link>
             <div className="flex items-center gap-2">
               <Monitor className="w-5 h-5 md:w-6 md:h-6" />
               <span className="text-base md:text-lg font-semibold">
@@ -656,13 +596,7 @@ export default function PreCheck() {
               <Play className="w-4 h-4" />
               {isRunningAll ? "Running..." : "Run All Checks"}
             </button>
-            <button
-              onClick={resetChecks}
-              className="bg-gray-600 text-white px-4 py-2 rounded text-sm hover:bg-gray-700 transition-colors flex items-center gap-2"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Reset
-            </button>
+
             {hasFailedChecks && (
               <button
                 onClick={retryFailedChecks}
@@ -672,13 +606,7 @@ export default function PreCheck() {
                 Retry Failed
               </button>
             )}
-            <Link
-              to="/failover"
-              className="bg-orange-600 text-white px-4 py-2 rounded text-sm hover:bg-orange-700 transition-colors flex items-center gap-2"
-            >
-              <Shield className="w-4 h-4" />
-              Failover Config
-            </Link>
+
             <button
               onClick={() => setShowSetupWizard(true)}
               disabled={!allChecksPassed}
@@ -771,55 +699,8 @@ export default function PreCheck() {
             </h2>
             <p className="text-gray-600">
               Ensure all prerequisites are met before setting up the secondary
-              server. Click "Check Now" to validate each requirement
-              individually.
+              server. Run all checks to validate all requirements.
             </p>
-          </div>
-
-          {/* Server Selection */}
-          <div className="mb-8">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-              <Server className="w-5 h-5 text-blue-600" />
-              Server Configuration
-            </h3>
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                  <Monitor className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <h4 className="text-base font-semibold text-gray-800">
-                    Number of Servers
-                  </h4>
-                  <p className="text-sm text-gray-600">
-                    Select how many servers you plan to configure
-                  </p>
-                </div>
-              </div>
-              <div className="grid grid-cols-3 gap-4 max-w-md">
-                {[1, 2, 3].map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => setNumServers(n)}
-                    className={`flex items-center gap-2 p-3 rounded-lg border-2 transition-all duration-200 font-medium text-sm ${
-                      numServers === n
-                        ? "border-blue-500 bg-blue-100 text-blue-800 shadow-md"
-                        : "border-gray-300 bg-white text-gray-700 hover:border-blue-300"
-                    }`}
-                  >
-                    <Monitor
-                      className={`w-4 h-4 ${
-                        numServers === n ? "text-blue-600" : "text-gray-500"
-                      }`}
-                    />
-                    <span>
-                      {n} Server{n > 1 ? "s" : ""}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* Network Configuration - Only show when 2 servers selected */}
@@ -1087,31 +968,6 @@ export default function PreCheck() {
               />
             ))}
           </div>
-
-          {/* Quick Actions */}
-          {completedChecks === checks.length && allChecksPassed && (
-            <div className="mt-8 p-6 bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-xl">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-lg font-semibold text-green-800 mb-1">
-                    🎉 All Prerequisites Passed!
-                  </h3>
-                  <p className="text-green-700 text-sm">
-                    Your system is ready for secondary server setup. You can now
-                    proceed with the next steps.
-                  </p>
-                </div>
-                <div className="flex gap-3">
-                  <Link
-                    to="/failover"
-                    className="bg-orange-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-600 transition-all duration-200 shadow-lg hover:shadow-xl"
-                  >
-                    Configure Failover
-                  </Link>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </div>
 

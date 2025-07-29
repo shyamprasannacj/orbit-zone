@@ -18,6 +18,7 @@ import {
   X,
   XCircle,
   RotateCcw,
+  Users,
 } from "lucide-react";
 import {
   Dialog,
@@ -299,8 +300,9 @@ export default function FailoverConfig() {
     }
   };
 
-  const isNetworkConfigLocked =
-    formData.primaryServerIP && formData.secondaryServerIP;
+  const isNetworkConfigLocked = !!(
+    formData.primaryServerIP && formData.secondaryServerIP
+  );
 
   // Update steps array to place Validate Architecture before Configure Failover
   const steps = [
@@ -1475,7 +1477,8 @@ export default function FailoverConfig() {
     {
       id: 3,
       title: "Secondary server status",
-      description: "Failover server services are now running and operational",
+      description:
+        "Starting server and waiting for agents to update their details",
       status: "pending" as
         | "pending"
         | "running"
@@ -1493,8 +1496,37 @@ export default function FailoverConfig() {
   const [showPulling, setShowPulling] = useState(false);
   const [showDashboard, setShowDashboard] = useState(false);
   const [progressPercentage, setProgressPercentage] = useState(0);
+  const [agentUpdateProgress, setAgentUpdateProgress] = useState(0);
+  const [totalAgents] = useState(245);
+  const [updatedAgents, setUpdatedAgents] = useState(0);
+  const [zombieAgents, setZombieAgents] = useState(12);
+  const [showIgnoreZombies, setShowIgnoreZombies] = useState(false);
+  const [showContinueConfirm, setShowContinueConfirm] = useState(false);
+  const [serverPhase, setServerPhase] = useState<
+    "starting" | "waiting-agents" | "completed"
+  >("starting");
 
   const [activationStarted, setActivationStarted] = useState(false);
+
+  const handleIgnoreZombieAgents = () => {
+    setShowIgnoreZombies(false);
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 1 ? { ...step, status: "completed" } : step,
+      ),
+    );
+  };
+
+  const handleContinueConfirm = () => {
+    setShowContinueConfirm(false);
+    setServerPhase("completed");
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 3 ? { ...step, status: "completed" } : step,
+      ),
+    );
+    setShowDashboard(true);
+  };
 
   const startActivationProcess = async () => {
     setActivationStarted(true);
@@ -1541,14 +1573,42 @@ export default function FailoverConfig() {
       ),
     );
 
-    // Step 3: Server started successfully - show dashboard access
+    // Step 3: Server started successfully - first start the server
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 3 ? { ...step, status: "running" } : step,
       ),
     );
+    setServerPhase("starting");
 
     await new Promise((resolve) => setTimeout(resolve, 3000));
+
+    // Now wait for agents to update
+    setServerPhase("waiting-agents");
+
+    // Simulate agent updates over time
+    setAgentUpdateProgress(0);
+    setUpdatedAgents(0);
+    const agentUpdateInterval = setInterval(() => {
+      setUpdatedAgents((prev) => {
+        const increment = Math.floor(Math.random() * 8) + 2; // 2-9 agents per update
+        const newCount = Math.min(prev + increment, totalAgents - zombieAgents);
+        const progressPercent = (newCount / (totalAgents - zombieAgents)) * 100;
+        setAgentUpdateProgress(progressPercent);
+
+        if (newCount >= totalAgents - zombieAgents) {
+          clearInterval(agentUpdateInterval);
+          setShowIgnoreZombies(true);
+        }
+        return newCount;
+      });
+    }, 800);
+
+    await new Promise((resolve) => setTimeout(resolve, 12000));
+    clearInterval(agentUpdateInterval);
+
+    // Complete the step and show dashboard
+    setServerPhase("completed");
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 3 ? { ...step, status: "completed" } : step,
@@ -1576,7 +1636,7 @@ export default function FailoverConfig() {
               Activate Failover
             </h2>
             <p className="text-gray-600">
-              Complete the failover activation process in two steps
+              Complete the failover activation process in three steps
             </p>
           </div>
           <button className="flex items-center gap-2 text-tool-blue hover:text-blue-700">
@@ -1748,7 +1808,7 @@ export default function FailoverConfig() {
                     </div>
                   )}
 
-                  {/* Server Status for Step 3 */}
+                  {/* Server Status and Agent Update for Step 3 */}
                   {step.id === 3 &&
                     (step.status === "running" ||
                       step.status === "completed") && (
@@ -1759,49 +1819,113 @@ export default function FailoverConfig() {
                             : "bg-blue-50 border border-blue-200"
                         }`}
                       >
-                        <div className="flex items-center gap-2 mb-3">
-                          {step.status === "running" ? (
-                            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                          ) : (
-                            <CheckCircle className="w-4 h-4 text-green-600" />
-                          )}
-                          <span
-                            className={`font-medium ${
-                              step.status === "completed"
-                                ? "text-green-800"
-                                : "text-blue-800"
-                            }`}
-                          >
-                            {step.status === "completed"
-                              ? "Server started successfully"
-                              : "Starting secondary server..."}
-                          </span>
-                        </div>
-                        <p
-                          className={`text-sm ${
-                            step.status === "completed"
-                              ? "text-green-700"
-                              : "text-blue-700"
-                          }`}
-                        >
-                          {step.status === "completed"
-                            ? "Secondary server is now operational and ready to handle requests."
-                            : "Initializing secondary server services and configurations."}
-                        </p>
+                        {/* Server Starting Phase */}
+                        {serverPhase === "starting" && (
+                          <>
+                            <div className="flex items-center gap-2 mb-3">
+                              <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                              <span className="font-medium text-blue-800">
+                                Starting secondary server...
+                              </span>
+                            </div>
+                            <p className="text-sm text-blue-700">
+                              Initializing secondary server services and
+                              configurations.
+                            </p>
+                          </>
+                        )}
 
-                        {/* Dashboard Access - only when completed */}
-                        {step.status === "completed" && showDashboard && (
-                          <div className="mt-3 pt-3 border-t border-green-200">
-                            <button
-                              onClick={() =>
-                                (window.location.href = "/dashboard")
-                              }
-                              className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
-                            >
-                              <Monitor className="w-4 h-4" />
-                              Access Dashboard
-                            </button>
-                          </div>
+                        {/* Agent Update Phase */}
+                        {serverPhase === "waiting-agents" && (
+                          <>
+                            <div className="flex items-center gap-2 mb-3">
+                              <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                              <span className="font-medium text-blue-800">
+                                Waiting for agents to update server details
+                              </span>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4 mb-4">
+                              <div className="text-center p-3 bg-white rounded-lg border">
+                                <div className="text-2xl font-bold text-blue-600">
+                                  {totalAgents}
+                                </div>
+                                <div className="text-xs text-gray-600">
+                                  Total Agents
+                                </div>
+                              </div>
+                              <div className="text-center p-3 bg-white rounded-lg border">
+                                <div className="text-2xl font-bold text-green-600">
+                                  {updatedAgents}
+                                </div>
+                                <div className="text-xs text-gray-600">
+                                  Updated
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="mb-3">
+                              <div className="flex justify-between text-sm mb-1 text-blue-700">
+                                <span>Agent Update Progress</span>
+                                <span>{Math.round(agentUpdateProgress)}%</span>
+                              </div>
+                              <div className="w-full rounded-full h-3 bg-blue-200">
+                                <div
+                                  className="h-3 rounded-full transition-all duration-300 ease-out bg-blue-600"
+                                  style={{ width: `${agentUpdateProgress}%` }}
+                                ></div>
+                              </div>
+                            </div>
+
+                            <div className="mb-3">
+                              <p className="text-sm text-blue-700">
+                                Agents contact server every 90 minutes to update
+                                their configuration
+                              </p>
+                            </div>
+
+                            {/* Continue Button */}
+                            <div className="mt-3 pt-3 border-t border-gray-200 text-center">
+                              <button
+                                onClick={() => setShowContinueConfirm(true)}
+                                className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-lg font-medium transition-colors flex items-center gap-2 mx-auto"
+                              >
+                                <ChevronRight className="w-4 h-4" />
+                                Continue
+                              </button>
+                            </div>
+                          </>
+                        )}
+
+                        {/* Completed Phase */}
+                        {serverPhase === "completed" && (
+                          <>
+                            <div className="flex items-center gap-2 mb-3">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="font-medium text-green-800">
+                                Server started and agents updated successfully
+                              </span>
+                            </div>
+                            <p className="text-sm text-green-700">
+                              Secondary server is now operational and agents
+                              have updated their configurations.
+                            </p>
+
+                            {/* Dashboard Access */}
+                            {showDashboard && (
+                              <div className="mt-3 pt-3 border-t border-green-200">
+                                <button
+                                  onClick={() =>
+                                    (window.location.href = "/dashboard")
+                                  }
+                                  className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
+                                >
+                                  <Monitor className="w-4 h-4" />
+                                  Access Dashboard
+                                </button>
+                              </div>
+                            )}
+                          </>
                         )}
                       </div>
                     )}
@@ -1811,6 +1935,43 @@ export default function FailoverConfig() {
           ))}
         </div>
       </div>
+
+      {/* Continue Confirmation Dialog */}
+      {showContinueConfirm && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
+            <div className="p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+                  <AlertCircle className="w-6 h-6 text-orange-600" />
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900">
+                  Agent Update Incomplete
+                </h3>
+              </div>
+              <p className="text-gray-600 mb-6">
+                The agent upgrade progress is not fully completed. Some agents
+                may still be updating their server details. Are you sure you
+                want to continue with the failover activation process?
+              </p>
+              <div className="flex gap-3 justify-end">
+                <button
+                  onClick={() => setShowContinueConfirm(false)}
+                  className="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleContinueConfirm}
+                  className="bg-orange-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-700 transition-colors"
+                >
+                  OK, Continue
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 
