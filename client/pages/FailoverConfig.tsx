@@ -1748,6 +1748,9 @@ export default function FailoverConfig() {
     if (currentStep === 4 && !activationStarted) {
       startActivationProcess();
     }
+    if (currentStep === 4 && !runExeStarted) {
+      startRunExeSequence();
+    }
   }, [currentStep]);
 
   const renderActivateStep = () => (
