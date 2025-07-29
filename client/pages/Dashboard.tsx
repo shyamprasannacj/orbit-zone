@@ -180,22 +180,7 @@ const Dashboard: React.FC = () => {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
       <div className="max-w-7xl mx-auto p-4">
         
-        {/* Virtual IP Configuration */}
-        <div className="mb-6 bg-white rounded-lg p-6 shadow-lg border border-gray-200">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <Network className="h-6 w-6 mr-3 text-indigo-600" />
-              <div>
-                <h2 className="text-xl font-bold text-gray-800">Failover Configuration</h2>
-                <p className="text-gray-600">Virtual IP: <span className="font-mono font-semibold text-indigo-600">172.24.150.60</span></p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-              <span className="text-green-600 font-semibold">System Operational</span>
-            </div>
-          </div>
-        </div>
+
 
         {/* Configuration Details */}
         <div className="mb-6 bg-white rounded-lg shadow-lg border border-gray-200">
