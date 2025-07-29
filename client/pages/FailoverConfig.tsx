@@ -621,23 +621,33 @@ export default function FailoverConfig() {
 
     // Add multiple "Run Integration exe" steps based on server count
     if (numServers >= 3) {
+      const serverIPs = [
+        formData.secondaryServerIP || '192.168.1.101',
+        formData.server3IP || '192.168.1.102',
+        formData.server4IP || '192.168.1.103'
+      ];
+
       for (let i = 1; i <= (numServers === 3 ? 2 : 3); i++) {
+        const serverIP = serverIPs[i - 1];
         steps.push({
           id: i,
-          title: `Run Integration exe ${i}`,
-          description: `Executing integration process on ${i === 1 ? 'secondary' : i === 2 ? 'disaster recovery' : 'disaster recovery 2'} server`,
+          title: `Run exe on ${serverIP}`,
+          description: `Integration executable on ${i === 1 ? 'secondary' : i === 2 ? 'disaster recovery' : 'disaster recovery 2'} server`,
           status: "pending" as "pending" | "running" | "completed" | "pulling" | "success",
           icon: <Play className="w-5 h-5" />,
+          serverIP: serverIP,
         });
       }
     } else {
-      // For 2 servers, keep the original single step
+      // For 2 servers, use secondary server IP
+      const serverIP = formData.secondaryServerIP || '192.168.1.101';
       steps.push({
         id: 1,
-        title: "Run Integration exe",
-        description: "Executing integration process on the failover server",
+        title: `Run exe on ${serverIP}`,
+        description: "Integration executable on failover server",
         status: "pending" as "pending" | "running" | "completed" | "pulling" | "success",
         icon: <Play className="w-5 h-5" />,
+        serverIP: serverIP,
       });
     }
 
