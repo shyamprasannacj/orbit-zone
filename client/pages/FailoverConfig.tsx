@@ -1450,18 +1450,6 @@ export default function FailoverConfig() {
   const [activationSteps, setActivationSteps] = useState([
     {
       id: 1,
-      title: "Wait for agents and DS to update",
-      description: "Agents will contact the server and get updated details every 90 minutes",
-      status: "pending" as
-        | "pending"
-        | "running"
-        | "completed"
-        | "pulling"
-        | "success",
-      icon: <Users className="w-5 h-5" />,
-    },
-    {
-      id: 2,
       title: "Run Integration exe",
       description: "Executing integration process on the failover server",
       status: "pending" as
@@ -1473,7 +1461,7 @@ export default function FailoverConfig() {
       icon: <Play className="w-5 h-5" />,
     },
     {
-      id: 3,
+      id: 2,
       title: "Pull server files from primary",
       description:
         "Downloading configuration and data files from primary server",
@@ -1486,9 +1474,9 @@ export default function FailoverConfig() {
       icon: <FolderOpen className="w-5 h-5" />,
     },
     {
-      id: 4,
+      id: 3,
       title: "Secondary server status",
-      description: "Failover server services are now running and operational",
+      description: "Starting server and waiting for agents to update their details",
       status: "pending" as
         | "pending"
         | "running"
