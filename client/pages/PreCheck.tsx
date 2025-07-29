@@ -552,7 +552,7 @@ export default function PreCheck() {
       const mockResults = {
         "start-server": {
           status: "completed" as const,
-          details: "Secondary server started successfully on port 8020",
+          details: "setup-completed", // Special flag to show dashboard access
         },
       };
 
