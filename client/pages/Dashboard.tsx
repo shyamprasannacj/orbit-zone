@@ -655,12 +655,12 @@ const Dashboard: React.FC = () => {
           </div>
           <div className="p-4">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-medium text-gray-700">DC Server 2</span>
                   <div className="flex items-center space-x-1">
-                    <CheckCircle className="h-4 w-4 text-blue-600" />
-                    <span className="text-blue-600 font-semibold text-sm">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span className="text-green-600 font-semibold text-sm">
                       Success
                     </span>
                   </div>
@@ -677,12 +677,12 @@ const Dashboard: React.FC = () => {
                 </div>
               </div>
 
-              <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-medium text-gray-700">DR Server 1</span>
                   <div className="flex items-center space-x-1">
-                    <CheckCircle className="h-4 w-4 text-purple-600" />
-                    <span className="text-purple-600 font-semibold text-sm">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span className="text-green-600 font-semibold text-sm">
                       Success
                     </span>
                   </div>
@@ -699,12 +699,12 @@ const Dashboard: React.FC = () => {
                 </div>
               </div>
 
-              <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-medium text-gray-700">DR Server 2</span>
                   <div className="flex items-center space-x-1">
-                    <CheckCircle className="h-4 w-4 text-purple-600" />
-                    <span className="text-purple-600 font-semibold text-sm">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span className="text-green-600 font-semibold text-sm">
                       Success
                     </span>
                   </div>
@@ -780,29 +780,79 @@ const Dashboard: React.FC = () => {
 
           {/* Notification Settings */}
           <div className="bg-white rounded-lg border border-gray-200 shadow-lg">
-            <div className="border-b border-gray-100 p-4 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-gray-800 flex items-center">
-                <AlertTriangle className="h-5 w-5 mr-2 text-red-600" />
-                Notification Settings
-              </h3>
-              <button className="text-gray-400 hover:text-gray-600 p-1 rounded hover:bg-gray-100 transition-colors">
-                <Edit className="h-4 w-4" />
-              </button>
+            <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-4 rounded-t-lg">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <div className="bg-white/20 p-2 rounded-lg">
+                    <AlertTriangle className="h-5 w-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold">Notification Settings</h3>
+                    <p className="text-orange-100 text-sm">Alert configuration & recipients</p>
+                  </div>
+                </div>
+                <button className="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition-colors">
+                  <Edit className="h-4 w-4 text-white" />
+                </button>
+              </div>
             </div>
             <div className="p-4">
-              <p className="text-gray-700 font-medium text-sm mb-3">
-                Failover notifications will be sent to:
-              </p>
-              <div className="space-y-2">
-                <div className="bg-gray-50 border rounded p-2">
-                  <p className="font-mono text-gray-800 text-sm">
-                    admin@manage-engine.com
-                  </p>
+              <div className="bg-orange-50 border border-orange-200 rounded-lg p-3 mb-4">
+                <div className="flex items-center space-x-2 mb-2">
+                  <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                  <span className="font-semibold text-orange-700 text-sm">Failover Alert Recipients</span>
                 </div>
-                <div className="bg-gray-50 border rounded p-2">
-                  <p className="font-mono text-gray-800 text-sm">
-                    supervisor.change@domain.com
-                  </p>
+                <p className="text-orange-600 text-xs">
+                  Notifications will be sent immediately when failover events occur
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <div className="bg-white border border-gray-200 rounded-lg p-3 hover:shadow-sm transition-shadow">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                        <span className="text-blue-600 font-semibold text-sm">A</span>
+                      </div>
+                      <div>
+                        <p className="font-mono text-gray-800 text-sm font-medium">
+                          admin@manage-engine.com
+                        </p>
+                        <p className="text-xs text-gray-500">Primary Administrator</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <span className="text-green-600 text-xs font-medium">Active</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white border border-gray-200 rounded-lg p-3 hover:shadow-sm transition-shadow">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                        <span className="text-purple-600 font-semibold text-sm">S</span>
+                      </div>
+                      <div>
+                        <p className="font-mono text-gray-800 text-sm font-medium">
+                          supervisor.change@domain.com
+                        </p>
+                        <p className="text-xs text-gray-500">Change Supervisor</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <span className="text-green-600 text-xs font-medium">Active</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-gray-200">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">Notification Method:</span>
+                  <span className="text-gray-800 font-medium bg-gray-100 px-2 py-1 rounded">Email + SMS</span>
                 </div>
               </div>
             </div>
