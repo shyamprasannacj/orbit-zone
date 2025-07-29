@@ -200,24 +200,42 @@ const Dashboard: React.FC = () => {
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between bg-white rounded px-2 py-1.5 text-xs">
                     <div className="flex items-center space-x-2">
-                      <span className="font-medium text-gray-700">DC Server 1</span>
-                      <span className="bg-green-100 text-green-700 px-1.5 py-0.5 rounded text-xs">Primary</span>
+                      <span className="font-medium text-gray-700">
+                        DC Server 1
+                      </span>
+                      <span className="bg-green-100 text-green-700 px-1.5 py-0.5 rounded text-xs">
+                        Primary
+                      </span>
                     </div>
-                    <span className="font-mono text-gray-600">192.168.1.10</span>
+                    <span className="font-mono text-gray-600">
+                      192.168.1.10
+                    </span>
                   </div>
                   <div className="flex items-center justify-between bg-white rounded px-2 py-1.5 text-xs">
                     <div className="flex items-center space-x-2">
-                      <span className="font-medium text-gray-700">DC Server 2</span>
-                      <span className="bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded text-xs">Standby</span>
+                      <span className="font-medium text-gray-700">
+                        DC Server 2
+                      </span>
+                      <span className="bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded text-xs">
+                        Standby
+                      </span>
                     </div>
-                    <span className="font-mono text-gray-600">192.168.1.11</span>
+                    <span className="font-mono text-gray-600">
+                      192.168.1.11
+                    </span>
                   </div>
                   <div className="flex items-center justify-between bg-indigo-50 rounded px-2 py-1.5 text-xs border border-indigo-200">
                     <div className="flex items-center space-x-2">
-                      <span className="font-medium text-indigo-700">Virtual IP</span>
-                      <span className="bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded text-xs">Active</span>
+                      <span className="font-medium text-indigo-700">
+                        Virtual IP
+                      </span>
+                      <span className="bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded text-xs">
+                        Active
+                      </span>
                     </div>
-                    <span className="font-mono text-indigo-600">172.24.150.60</span>
+                    <span className="font-mono text-indigo-600">
+                      172.24.150.60
+                    </span>
                   </div>
                 </div>
               </div>
@@ -233,24 +251,42 @@ const Dashboard: React.FC = () => {
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between bg-white rounded px-2 py-1.5 text-xs">
                     <div className="flex items-center space-x-2">
-                      <span className="font-medium text-gray-700">DR Server 1</span>
-                      <span className="bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded text-xs">Standby</span>
+                      <span className="font-medium text-gray-700">
+                        DR Server 1
+                      </span>
+                      <span className="bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded text-xs">
+                        Standby
+                      </span>
                     </div>
-                    <span className="font-mono text-gray-600">192.168.1.12</span>
+                    <span className="font-mono text-gray-600">
+                      192.168.1.12
+                    </span>
                   </div>
                   <div className="flex items-center justify-between bg-white rounded px-2 py-1.5 text-xs">
                     <div className="flex items-center space-x-2">
-                      <span className="font-medium text-gray-700">DR Server 2</span>
-                      <span className="bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded text-xs">Standby</span>
+                      <span className="font-medium text-gray-700">
+                        DR Server 2
+                      </span>
+                      <span className="bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded text-xs">
+                        Standby
+                      </span>
                     </div>
-                    <span className="font-mono text-gray-600">192.168.1.13</span>
+                    <span className="font-mono text-gray-600">
+                      192.168.1.13
+                    </span>
                   </div>
                   <div className="flex items-center justify-between bg-purple-50 rounded px-2 py-1.5 text-xs border border-purple-200">
                     <div className="flex items-center space-x-2">
-                      <span className="font-medium text-purple-700">Virtual IP</span>
-                      <span className="bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded text-xs">Standby</span>
+                      <span className="font-medium text-purple-700">
+                        Virtual IP
+                      </span>
+                      <span className="bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded text-xs">
+                        Standby
+                      </span>
                     </div>
-                    <span className="font-mono text-purple-600">172.24.150.61</span>
+                    <span className="font-mono text-purple-600">
+                      172.24.150.61
+                    </span>
                   </div>
                 </div>
               </div>
@@ -269,73 +305,98 @@ const Dashboard: React.FC = () => {
                   <Server className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold">Data Center (DC) Servers</h3>
-                  <p className="text-blue-100 text-sm">Primary infrastructure servers</p>
+                  <h3 className="text-lg font-bold">
+                    Data Center (DC) Servers
+                  </h3>
+                  <p className="text-blue-100 text-sm">
+                    Primary infrastructure servers
+                  </p>
                 </div>
               </div>
             </div>
 
             {/* DC Servers Content */}
             <div className="p-4 space-y-4">
-              {servers.filter(server => server.name.includes('DC')).map((server) => {
-                const diskUsagePercent = getUsagePercentage(server.diskUsed, server.diskTotal);
-                return (
-                  <div key={server.id} className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center space-x-2">
-                        <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                        <span className="font-semibold text-gray-800">{server.name}</span>
-                        <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">
-                          {server.status}
-                        </span>
-                      </div>
-                      <span className="text-sm text-gray-600 font-mono">{server.ip}</span>
-                    </div>
-
-                    {/* Disk Usage */}
-                    <div className="mb-3">
-                      <div className="flex items-center justify-between mb-2">
+              {servers
+                .filter((server) => server.name.includes("DC"))
+                .map((server) => {
+                  const diskUsagePercent = getUsagePercentage(
+                    server.diskUsed,
+                    server.diskTotal,
+                  );
+                  return (
+                    <div
+                      key={server.id}
+                      className="bg-blue-50 border border-blue-200 rounded-lg p-4"
+                    >
+                      <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center space-x-2">
-                          <HardDrive className="h-4 w-4 text-blue-600" />
-                          <span className="font-medium text-gray-700">Disk Usage</span>
+                          <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                          <span className="font-semibold text-gray-800">
+                            {server.name}
+                          </span>
+                          <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">
+                            {server.status}
+                          </span>
                         </div>
-                        <span className="text-xs text-gray-600">
-                          {server.diskFree} GB free of {server.diskTotal} GB
+                        <span className="text-sm text-gray-600 font-mono">
+                          {server.ip}
                         </span>
                       </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div
-                          className="bg-blue-500 h-2 rounded-full transition-all duration-300"
-                          style={{ width: `${diskUsagePercent}%` }}
-                        ></div>
-                      </div>
-                      <div className="mt-1 text-xs text-gray-500">
-                        {diskUsagePercent.toFixed(1)}% used
-                      </div>
-                    </div>
 
-                    {/* Repository Status */}
-                    <div className="bg-white border border-blue-200 rounded-lg p-3">
-                      <div className="flex items-center space-x-2 mb-3">
-                        <Database className="h-4 w-4 text-blue-600" />
-                        <span className="font-medium text-gray-700">Repository Status</span>
-                      </div>
-                      <div className="space-y-2">
-                        {Object.entries(server.repositoryDetails).map(([key, value]) => (
-                          <div key={key} className="flex justify-between items-center">
-                            <span className="text-sm text-gray-600 capitalize">
-                              {key.replace(/([A-Z])/g, ' $1').trim()}
-                            </span>
-                            <span className="text-blue-600 font-semibold text-xs bg-blue-50 px-2 py-1 rounded border border-blue-200">
-                              {value}
+                      {/* Disk Usage */}
+                      <div className="mb-3">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center space-x-2">
+                            <HardDrive className="h-4 w-4 text-blue-600" />
+                            <span className="font-medium text-gray-700">
+                              Disk Usage
                             </span>
                           </div>
-                        ))}
+                          <span className="text-xs text-gray-600">
+                            {server.diskFree} GB free of {server.diskTotal} GB
+                          </span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div
+                            className="bg-blue-500 h-2 rounded-full transition-all duration-300"
+                            style={{ width: `${diskUsagePercent}%` }}
+                          ></div>
+                        </div>
+                        <div className="mt-1 text-xs text-gray-500">
+                          {diskUsagePercent.toFixed(1)}% used
+                        </div>
+                      </div>
+
+                      {/* Repository Status */}
+                      <div className="bg-white border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center space-x-2 mb-3">
+                          <Database className="h-4 w-4 text-blue-600" />
+                          <span className="font-medium text-gray-700">
+                            Repository Status
+                          </span>
+                        </div>
+                        <div className="space-y-2">
+                          {Object.entries(server.repositoryDetails).map(
+                            ([key, value]) => (
+                              <div
+                                key={key}
+                                className="flex justify-between items-center"
+                              >
+                                <span className="text-sm text-gray-600 capitalize">
+                                  {key.replace(/([A-Z])/g, " $1").trim()}
+                                </span>
+                                <span className="text-blue-600 font-semibold text-xs bg-blue-50 px-2 py-1 rounded border border-blue-200">
+                                  {value}
+                                </span>
+                              </div>
+                            ),
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
             </div>
           </div>
 
@@ -348,73 +409,98 @@ const Dashboard: React.FC = () => {
                   <Server className="h-6 w-6 text-purple-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold">Disaster Recovery (DR) Servers</h3>
-                  <p className="text-purple-100 text-sm">Backup and recovery servers</p>
+                  <h3 className="text-lg font-bold">
+                    Disaster Recovery (DR) Servers
+                  </h3>
+                  <p className="text-purple-100 text-sm">
+                    Backup and recovery servers
+                  </p>
                 </div>
               </div>
             </div>
 
             {/* DR Servers Content */}
             <div className="p-4 space-y-4">
-              {servers.filter(server => server.name.includes('DR')).map((server) => {
-                const diskUsagePercent = getUsagePercentage(server.diskUsed, server.diskTotal);
-                return (
-                  <div key={server.id} className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center space-x-2">
-                        <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
-                        <span className="font-semibold text-gray-800">{server.name}</span>
-                        <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">
-                          {server.status}
-                        </span>
-                      </div>
-                      <span className="text-sm text-gray-600 font-mono">{server.ip}</span>
-                    </div>
-
-                    {/* Disk Usage */}
-                    <div className="mb-3">
-                      <div className="flex items-center justify-between mb-2">
+              {servers
+                .filter((server) => server.name.includes("DR"))
+                .map((server) => {
+                  const diskUsagePercent = getUsagePercentage(
+                    server.diskUsed,
+                    server.diskTotal,
+                  );
+                  return (
+                    <div
+                      key={server.id}
+                      className="bg-purple-50 border border-purple-200 rounded-lg p-4"
+                    >
+                      <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center space-x-2">
-                          <HardDrive className="h-4 w-4 text-purple-600" />
-                          <span className="font-medium text-gray-700">Disk Usage</span>
+                          <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                          <span className="font-semibold text-gray-800">
+                            {server.name}
+                          </span>
+                          <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">
+                            {server.status}
+                          </span>
                         </div>
-                        <span className="text-xs text-gray-600">
-                          {server.diskFree} GB free of {server.diskTotal} GB
+                        <span className="text-sm text-gray-600 font-mono">
+                          {server.ip}
                         </span>
                       </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div
-                          className="bg-purple-500 h-2 rounded-full transition-all duration-300"
-                          style={{ width: `${diskUsagePercent}%` }}
-                        ></div>
-                      </div>
-                      <div className="mt-1 text-xs text-gray-500">
-                        {diskUsagePercent.toFixed(1)}% used
-                      </div>
-                    </div>
 
-                    {/* Repository Status */}
-                    <div className="bg-white border border-purple-200 rounded-lg p-3">
-                      <div className="flex items-center space-x-2 mb-3">
-                        <Database className="h-4 w-4 text-purple-600" />
-                        <span className="font-medium text-gray-700">Repository Status</span>
-                      </div>
-                      <div className="space-y-2">
-                        {Object.entries(server.repositoryDetails).map(([key, value]) => (
-                          <div key={key} className="flex justify-between items-center">
-                            <span className="text-sm text-gray-600 capitalize">
-                              {key.replace(/([A-Z])/g, ' $1').trim()}
-                            </span>
-                            <span className="text-purple-600 font-semibold text-xs bg-purple-50 px-2 py-1 rounded border border-purple-200">
-                              {value}
+                      {/* Disk Usage */}
+                      <div className="mb-3">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center space-x-2">
+                            <HardDrive className="h-4 w-4 text-purple-600" />
+                            <span className="font-medium text-gray-700">
+                              Disk Usage
                             </span>
                           </div>
-                        ))}
+                          <span className="text-xs text-gray-600">
+                            {server.diskFree} GB free of {server.diskTotal} GB
+                          </span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div
+                            className="bg-purple-500 h-2 rounded-full transition-all duration-300"
+                            style={{ width: `${diskUsagePercent}%` }}
+                          ></div>
+                        </div>
+                        <div className="mt-1 text-xs text-gray-500">
+                          {diskUsagePercent.toFixed(1)}% used
+                        </div>
+                      </div>
+
+                      {/* Repository Status */}
+                      <div className="bg-white border border-purple-200 rounded-lg p-3">
+                        <div className="flex items-center space-x-2 mb-3">
+                          <Database className="h-4 w-4 text-purple-600" />
+                          <span className="font-medium text-gray-700">
+                            Repository Status
+                          </span>
+                        </div>
+                        <div className="space-y-2">
+                          {Object.entries(server.repositoryDetails).map(
+                            ([key, value]) => (
+                              <div
+                                key={key}
+                                className="flex justify-between items-center"
+                              >
+                                <span className="text-sm text-gray-600 capitalize">
+                                  {key.replace(/([A-Z])/g, " $1").trim()}
+                                </span>
+                                <span className="text-purple-600 font-semibold text-xs bg-purple-50 px-2 py-1 rounded border border-purple-200">
+                                  {value}
+                                </span>
+                              </div>
+                            ),
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
             </div>
           </div>
         </div>
@@ -788,7 +874,9 @@ const Dashboard: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-lg font-bold">Notification Settings</h3>
-                    <p className="text-orange-100 text-sm">Alert configuration & recipients</p>
+                    <p className="text-orange-100 text-sm">
+                      Alert configuration & recipients
+                    </p>
                   </div>
                 </div>
                 <button className="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition-colors">
@@ -800,10 +888,13 @@ const Dashboard: React.FC = () => {
               <div className="bg-orange-50 border border-orange-200 rounded-lg p-3 mb-4">
                 <div className="flex items-center space-x-2 mb-2">
                   <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                  <span className="font-semibold text-orange-700 text-sm">Failover Alert Recipients</span>
+                  <span className="font-semibold text-orange-700 text-sm">
+                    Failover Alert Recipients
+                  </span>
                 </div>
                 <p className="text-orange-600 text-xs">
-                  Notifications will be sent immediately when failover events occur
+                  Notifications will be sent immediately when failover events
+                  occur
                 </p>
               </div>
 
@@ -812,18 +903,24 @@ const Dashboard: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
                       <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                        <span className="text-blue-600 font-semibold text-sm">A</span>
+                        <span className="text-blue-600 font-semibold text-sm">
+                          A
+                        </span>
                       </div>
                       <div>
                         <p className="font-mono text-gray-800 text-sm font-medium">
                           admin@manage-engine.com
                         </p>
-                        <p className="text-xs text-gray-500">Primary Administrator</p>
+                        <p className="text-xs text-gray-500">
+                          Primary Administrator
+                        </p>
                       </div>
                     </div>
                     <div className="flex items-center space-x-1">
                       <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                      <span className="text-green-600 text-xs font-medium">Active</span>
+                      <span className="text-green-600 text-xs font-medium">
+                        Active
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -832,18 +929,24 @@ const Dashboard: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
                       <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
-                        <span className="text-purple-600 font-semibold text-sm">S</span>
+                        <span className="text-purple-600 font-semibold text-sm">
+                          S
+                        </span>
                       </div>
                       <div>
                         <p className="font-mono text-gray-800 text-sm font-medium">
                           supervisor.change@domain.com
                         </p>
-                        <p className="text-xs text-gray-500">Change Supervisor</p>
+                        <p className="text-xs text-gray-500">
+                          Change Supervisor
+                        </p>
                       </div>
                     </div>
                     <div className="flex items-center space-x-1">
                       <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                      <span className="text-green-600 text-xs font-medium">Active</span>
+                      <span className="text-green-600 text-xs font-medium">
+                        Active
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -852,7 +955,9 @@ const Dashboard: React.FC = () => {
               <div className="mt-4 pt-3 border-t border-gray-200">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-gray-600">Notification Method:</span>
-                  <span className="text-gray-800 font-medium bg-gray-100 px-2 py-1 rounded">Email + SMS</span>
+                  <span className="text-gray-800 font-medium bg-gray-100 px-2 py-1 rounded">
+                    Email + SMS
+                  </span>
                 </div>
               </div>
             </div>
@@ -883,7 +988,9 @@ const Dashboard: React.FC = () => {
                 <div className="space-y-3">
                   <div className="bg-white border border-green-200 rounded-lg p-3">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-medium text-gray-700">DC Server 1</span>
+                      <span className="font-medium text-gray-700">
+                        DC Server 1
+                      </span>
                       <div className="flex items-center space-x-1">
                         <CheckCircle className="h-4 w-4 text-green-600" />
                         <span className="text-green-600 font-semibold text-sm">
@@ -898,7 +1005,9 @@ const Dashboard: React.FC = () => {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Time Drift:</span>
-                        <span className="text-green-600 font-medium">±0.02ms</span>
+                        <span className="text-green-600 font-medium">
+                          ±0.02ms
+                        </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Last Sync:</span>
@@ -909,7 +1018,9 @@ const Dashboard: React.FC = () => {
 
                   <div className="bg-white border border-green-200 rounded-lg p-3">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-medium text-gray-700">DC Server 2</span>
+                      <span className="font-medium text-gray-700">
+                        DC Server 2
+                      </span>
                       <div className="flex items-center space-x-1">
                         <CheckCircle className="h-4 w-4 text-green-600" />
                         <span className="text-green-600 font-semibold text-sm">
@@ -924,7 +1035,9 @@ const Dashboard: React.FC = () => {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Time Drift:</span>
-                        <span className="text-green-600 font-medium">±0.05ms</span>
+                        <span className="text-green-600 font-medium">
+                          ±0.05ms
+                        </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Last Sync:</span>
@@ -946,7 +1059,9 @@ const Dashboard: React.FC = () => {
                 <div className="space-y-3">
                   <div className="bg-white border border-green-200 rounded-lg p-3">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-medium text-gray-700">DR Server 1</span>
+                      <span className="font-medium text-gray-700">
+                        DR Server 1
+                      </span>
                       <div className="flex items-center space-x-1">
                         <CheckCircle className="h-4 w-4 text-green-600" />
                         <span className="text-green-600 font-semibold text-sm">
@@ -961,7 +1076,9 @@ const Dashboard: React.FC = () => {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Time Drift:</span>
-                        <span className="text-green-600 font-medium">±0.03ms</span>
+                        <span className="text-green-600 font-medium">
+                          ±0.03ms
+                        </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Last Sync:</span>
@@ -972,7 +1089,9 @@ const Dashboard: React.FC = () => {
 
                   <div className="bg-white border border-green-200 rounded-lg p-3">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-medium text-gray-700">DR Server 2</span>
+                      <span className="font-medium text-gray-700">
+                        DR Server 2
+                      </span>
                       <div className="flex items-center space-x-1">
                         <CheckCircle className="h-4 w-4 text-green-600" />
                         <span className="text-green-600 font-semibold text-sm">
@@ -987,7 +1106,9 @@ const Dashboard: React.FC = () => {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Time Drift:</span>
-                        <span className="text-green-600 font-medium">±0.01ms</span>
+                        <span className="text-green-600 font-medium">
+                          ±0.01ms
+                        </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Last Sync:</span>
@@ -1007,8 +1128,12 @@ const Dashboard: React.FC = () => {
                     <CheckCircle className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-green-700">All Nodes Synchronized</h4>
-                    <p className="text-green-600 text-sm">Maximum time drift: ±0.05ms • Network time protocol active</p>
+                    <h4 className="font-semibold text-green-700">
+                      All Nodes Synchronized
+                    </h4>
+                    <p className="text-green-600 text-sm">
+                      Maximum time drift: ±0.05ms • Network time protocol active
+                    </p>
                   </div>
                 </div>
                 <div className="text-right">
