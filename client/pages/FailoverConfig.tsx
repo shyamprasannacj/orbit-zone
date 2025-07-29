@@ -1741,10 +1741,10 @@ export default function FailoverConfig() {
           {/* Group Run Integration exe steps horizontally */}
           {(() => {
             const integrationSteps = activationSteps.filter((step) =>
-              step.title.includes("Run Integration exe"),
+              step.title.includes("Run exe on"),
             );
             const otherSteps = activationSteps.filter(
-              (step) => !step.title.includes("Run Integration exe"),
+              (step) => !step.title.includes("Run exe on"),
             );
 
             return (
