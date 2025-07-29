@@ -1569,7 +1569,7 @@ export default function FailoverConfig() {
     // Step 3: Pull server files from primary
     setActivationSteps((prev) =>
       prev.map((step) =>
-        step.id === 2 ? { ...step, status: "running" } : step,
+        step.id === 3 ? { ...step, status: "running" } : step,
       ),
     );
 
@@ -1588,21 +1588,21 @@ export default function FailoverConfig() {
     await new Promise((resolve) => setTimeout(resolve, 4000));
     setActivationSteps((prev) =>
       prev.map((step) =>
-        step.id === 2 ? { ...step, status: "completed" } : step,
+        step.id === 3 ? { ...step, status: "completed" } : step,
       ),
     );
 
-    // Step 3: Server started successfully - show dashboard access
+    // Step 4: Server started successfully - show dashboard access
     setActivationSteps((prev) =>
       prev.map((step) =>
-        step.id === 3 ? { ...step, status: "running" } : step,
+        step.id === 4 ? { ...step, status: "running" } : step,
       ),
     );
 
     await new Promise((resolve) => setTimeout(resolve, 3000));
     setActivationSteps((prev) =>
       prev.map((step) =>
-        step.id === 3 ? { ...step, status: "completed" } : step,
+        step.id === 4 ? { ...step, status: "completed" } : step,
       ),
     );
     setShowDashboard(true);
