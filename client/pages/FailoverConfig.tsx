@@ -1554,6 +1554,7 @@ export default function FailoverConfig() {
   >("starting");
 
   const [activationStarted, setActivationStarted] = useState(false);
+  const [runExeStarted, setRunExeStarted] = useState(false);
 
   const handleIgnoreZombieAgents = () => {
     setShowIgnoreZombies(false);
@@ -1587,6 +1588,36 @@ export default function FailoverConfig() {
       );
     }
     setShowDashboard(true);
+  };
+
+  const startRunExeSequence = async () => {
+    setRunExeStarted(true);
+    const steps = getActivationSteps();
+    const integrationSteps = steps.filter((step) =>
+      step.title.includes("Run exe on"),
+    );
+
+    // After 2 seconds, change all to running
+    setTimeout(() => {
+      setActivationSteps((prev) =>
+        prev.map((step) =>
+          integrationSteps.some((intStep) => intStep.id === step.id)
+            ? { ...step, status: "running" }
+            : step,
+        ),
+      );
+    }, 2000);
+
+    // After 4 seconds total, change all to completed
+    setTimeout(() => {
+      setActivationSteps((prev) =>
+        prev.map((step) =>
+          integrationSteps.some((intStep) => intStep.id === step.id)
+            ? { ...step, status: "completed" }
+            : step,
+        ),
+      );
+    }, 4000);
   };
 
   const startActivationProcess = async () => {
@@ -1717,6 +1748,9 @@ export default function FailoverConfig() {
     if (currentStep === 4 && !activationStarted) {
       startActivationProcess();
     }
+    if (currentStep === 4 && !runExeStarted) {
+      startRunExeSequence();
+    }
   }, [currentStep]);
 
   const renderActivateStep = () => (
@@ -1741,10 +1775,10 @@ export default function FailoverConfig() {
           {/* Group Run Integration exe steps horizontally */}
           {(() => {
             const integrationSteps = activationSteps.filter((step) =>
-              step.title.includes("Run Integration exe"),
+              step.title.includes("Run exe on"),
             );
             const otherSteps = activationSteps.filter(
-              (step) => !step.title.includes("Run Integration exe"),
+              (step) => !step.title.includes("Run exe on"),
             );
 
             return (
@@ -1832,6 +1866,43 @@ export default function FailoverConfig() {
                         </div>
                       ))}
                     </div>
+
+                    {/* Action for Run exe steps */}
+                    {integrationSteps.length > 0 &&
+                      !integrationSteps.every(
+                        (step) => step.status === "completed",
+                      ) && (
+                        <div className="mt-4 border rounded-lg p-4 bg-blue-50 border-blue-200">
+                          <div className="flex items-center gap-2 mb-3">
+                            <Play className="w-5 h-5 text-blue-600" />
+                            <span className="font-medium text-blue-800">
+                              Action Required
+                            </span>
+                          </div>
+                          <p className="text-blue-800 mb-3">
+                            Download the integration exe and executed in each
+                            machines:
+                          </p>
+                          <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm">
+                            .\IntegrateNode.exe
+                          </div>
+                        </div>
+                      )}
+
+                    {/* Progress indicator when all completed */}
+                    {integrationSteps.length > 0 &&
+                      integrationSteps.every(
+                        (step) => step.status === "completed",
+                      ) && (
+                        <div className="mt-4 border rounded-lg p-4 bg-green-50 border-green-200">
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="w-5 h-5 text-green-600" />
+                            <span className="font-medium text-green-800">
+                              Action Completed
+                            </span>
+                          </div>
+                        </div>
+                      )}
 
                     {/* Action Required for Integration exe steps */}
                     {integrationSteps.some((step) => step.id === 1) &&
