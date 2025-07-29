@@ -1358,13 +1358,8 @@ export default function FailoverConfig() {
                         type="text"
                         placeholder="e.g., 192.168.1.102"
                         value={formData.server3IP}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            server3IP: e.target.value,
-                          })
-                        }
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                        disabled
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                       />
                     </div>
 
@@ -1376,13 +1371,8 @@ export default function FailoverConfig() {
                         type="text"
                         placeholder="e.g., third.company.com"
                         value={formData.server3FQDN}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            server3FQDN: e.target.value,
-                          })
-                        }
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                        disabled
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                       />
                     </div>
                   </>
@@ -1399,13 +1389,8 @@ export default function FailoverConfig() {
                         type="text"
                         placeholder="e.g., 192.168.1.103"
                         value={formData.server4IP}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            server4IP: e.target.value,
-                          })
-                        }
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                        disabled
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                       />
                     </div>
 
@@ -1417,13 +1402,8 @@ export default function FailoverConfig() {
                         type="text"
                         placeholder="e.g., fourth.company.com"
                         value={formData.server4FQDN}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            server4FQDN: e.target.value,
-                          })
-                        }
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                        disabled
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                       />
                     </div>
                   </>
