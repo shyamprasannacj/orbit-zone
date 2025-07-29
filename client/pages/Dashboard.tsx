@@ -73,7 +73,8 @@ const Dashboard: React.FC = () => {
       },
       isPrimary: false,
       lastReplication: '2 minutes ago',
-      replicationStatus: 'Success'
+      replicationStatus: 'Success',
+      connectedServers: ['DC Server 1', 'DR Server 1', 'DR Server 2']
     },
     {
       id: 'backup',
@@ -94,7 +95,8 @@ const Dashboard: React.FC = () => {
       },
       isPrimary: false,
       lastReplication: '5 minutes ago',
-      replicationStatus: 'Success'
+      replicationStatus: 'Success',
+      connectedServers: ['DC Server 1', 'DC Server 2', 'DR Server 2']
     },
     {
       id: 'archive',
@@ -115,7 +117,8 @@ const Dashboard: React.FC = () => {
       },
       isPrimary: false,
       lastReplication: '3 minutes ago',
-      replicationStatus: 'Success'
+      replicationStatus: 'Success',
+      connectedServers: ['DC Server 1', 'DC Server 2', 'DR Server 1']
     }
   ];
 
