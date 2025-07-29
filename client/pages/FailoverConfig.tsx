@@ -1753,8 +1753,8 @@ export default function FailoverConfig() {
                       </div>
                     )}
 
-                  {/* Action Required for Step 2 */}
-                  {step.id === 2 && showActionRequired && (
+                  {/* Action Required for Step 1 */}
+                  {step.id === 1 && showActionRequired && (
                     <div
                       className={`mt-3 border rounded-lg p-4 transition-all duration-300 ${
                         actionCompleted
