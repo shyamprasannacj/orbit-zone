@@ -630,13 +630,7 @@ export default function PreCheck() {
       <div className="bg-tool-header text-white px-4 md:px-6 py-4">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="flex items-center gap-4">
-            <Link
-              to="/troubleshoot"
-              className="flex items-center gap-2 text-white hover:text-blue-200 transition-colors"
-            >
-              <Monitor className="w-5 h-5" />
-              <span>Troubleshooting Tool</span>
-            </Link>
+
             <div className="flex items-center gap-2">
               <Monitor className="w-5 h-5 md:w-6 md:h-6" />
               <span className="text-base md:text-lg font-semibold">
@@ -656,13 +650,7 @@ export default function PreCheck() {
               <Play className="w-4 h-4" />
               {isRunningAll ? "Running..." : "Run All Checks"}
             </button>
-            <button
-              onClick={resetChecks}
-              className="bg-gray-600 text-white px-4 py-2 rounded text-sm hover:bg-gray-700 transition-colors flex items-center gap-2"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Reset
-            </button>
+
             {hasFailedChecks && (
               <button
                 onClick={retryFailedChecks}
@@ -672,13 +660,7 @@ export default function PreCheck() {
                 Retry Failed
               </button>
             )}
-            <Link
-              to="/failover"
-              className="bg-orange-600 text-white px-4 py-2 rounded text-sm hover:bg-orange-700 transition-colors flex items-center gap-2"
-            >
-              <Shield className="w-4 h-4" />
-              Failover Config
-            </Link>
+
             <button
               onClick={() => setShowSetupWizard(true)}
               disabled={!allChecksPassed}
@@ -771,8 +753,7 @@ export default function PreCheck() {
             </h2>
             <p className="text-gray-600">
               Ensure all prerequisites are met before setting up the secondary
-              server. Click "Check Now" to validate each requirement
-              individually.
+              server. Run all checks to validate all requirements.
             </p>
           </div>
 
