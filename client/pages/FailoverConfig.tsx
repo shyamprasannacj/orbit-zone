@@ -1500,6 +1500,7 @@ export default function FailoverConfig() {
   const [zombieAgents, setZombieAgents] = useState(12);
   const [showIgnoreZombies, setShowIgnoreZombies] = useState(false);
   const [showContinueConfirm, setShowContinueConfirm] = useState(false);
+  const [serverPhase, setServerPhase] = useState<"starting" | "waiting-agents" | "completed">("starting");
 
   const [activationStarted, setActivationStarted] = useState(false);
 
