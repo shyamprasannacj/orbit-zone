@@ -2114,7 +2114,7 @@ export default function FailoverConfig() {
                   </div>
                 )}
 
-                {/* Other steps (Secondary server status) */}
+                {/* Other steps (Server status) */}
                 {otherSteps.map((step, index) => (
                   <div
                     key={step.id}
