@@ -1525,12 +1525,60 @@ export default function FailoverConfig() {
   const startActivationProcess = async () => {
     setActivationStarted(true);
 
-    // Step 1: Wait for agents and DS to update
+    // Step 1: Run Integration exe - show action required
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 1 ? { ...step, status: "running" } : step,
       ),
     );
+    setShowActionRequired(true);
+
+    await new Promise((resolve) => setTimeout(resolve, 8000));
+    setActionCompleted(true);
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 1 ? { ...step, status: "completed" } : step,
+      ),
+    );
+
+    // Step 2: Pull server files from primary
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 2 ? { ...step, status: "running" } : step,
+      ),
+    );
+
+    // Animate progress bar from 0% to 100%
+    setProgressPercentage(0);
+    const progressInterval = setInterval(() => {
+      setProgressPercentage((prev) => {
+        if (prev >= 100) {
+          clearInterval(progressInterval);
+          return 100;
+        }
+        return prev + 2;
+      });
+    }, 80); // Updates every 80ms to reach 100% in 4 seconds
+
+    await new Promise((resolve) => setTimeout(resolve, 4000));
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 2 ? { ...step, status: "completed" } : step,
+      ),
+    );
+
+    // Step 3: Server started successfully - first start the server
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 3 ? { ...step, status: "running" } : step,
+      ),
+    );
+    setServerPhase("starting");
+
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+
+    // Now wait for agents to update
+    setServerPhase("waiting-agents");
 
     // Simulate agent updates over time
     setAgentUpdateProgress(0);
@@ -1552,65 +1600,12 @@ export default function FailoverConfig() {
 
     await new Promise((resolve) => setTimeout(resolve, 12000));
     clearInterval(agentUpdateInterval);
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 1 ? { ...step, status: "completed" } : step,
-      ),
-    );
 
-    // Step 2: Run Integration exe - show action required
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 2 ? { ...step, status: "running" } : step,
-      ),
-    );
-    setShowActionRequired(true);
-
-    await new Promise((resolve) => setTimeout(resolve, 8000));
-    setActionCompleted(true);
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 2 ? { ...step, status: "completed" } : step,
-      ),
-    );
-
-    // Step 3: Pull server files from primary
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 3 ? { ...step, status: "running" } : step,
-      ),
-    );
-
-    // Animate progress bar from 0% to 100%
-    setProgressPercentage(0);
-    const progressInterval = setInterval(() => {
-      setProgressPercentage((prev) => {
-        if (prev >= 100) {
-          clearInterval(progressInterval);
-          return 100;
-        }
-        return prev + 2;
-      });
-    }, 80); // Updates every 80ms to reach 100% in 4 seconds
-
-    await new Promise((resolve) => setTimeout(resolve, 4000));
+    // Complete the step and show dashboard
+    setServerPhase("completed");
     setActivationSteps((prev) =>
       prev.map((step) =>
         step.id === 3 ? { ...step, status: "completed" } : step,
-      ),
-    );
-
-    // Step 4: Server started successfully - show dashboard access
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 4 ? { ...step, status: "running" } : step,
-      ),
-    );
-
-    await new Promise((resolve) => setTimeout(resolve, 3000));
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 4 ? { ...step, status: "completed" } : step,
       ),
     );
     setShowDashboard(true);
