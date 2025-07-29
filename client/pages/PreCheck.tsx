@@ -537,9 +537,11 @@ export default function PreCheck() {
       ),
     );
 
-    // Special handling for pull-files step with deployment-style interface
+    // Special handling for steps with progress simulation
     if (stepId === "pull-files") {
       await simulateFileTransfer(stepId);
+    } else if (stepId === "extract-files") {
+      await simulateFileExtraction(stepId);
     } else {
       // Simulate step execution for other steps
       await new Promise((resolve) =>
@@ -548,11 +550,6 @@ export default function PreCheck() {
 
       // Mock results for other steps
       const mockResults = {
-        "extract-files": {
-          status: "completed" as const,
-          details:
-            "Extracted all files to C:\\ManageEngine\\DesktopCentral_Server\\",
-        },
         "start-server": {
           status: "completed" as const,
           details: "Secondary server started successfully on port 8020",
