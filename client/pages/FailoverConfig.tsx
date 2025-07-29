@@ -1524,6 +1524,15 @@ export default function FailoverConfig() {
     );
   };
 
+  const handleContinueConfirm = () => {
+    setShowContinueConfirm(false);
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 1 ? { ...step, status: "completed" } : step,
+      ),
+    );
+  };
+
   const startActivationProcess = async () => {
     setActivationStarted(true);
 
