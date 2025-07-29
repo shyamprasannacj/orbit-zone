@@ -1690,16 +1690,30 @@ export default function FailoverConfig() {
       );
     }
 
-    // Pull server files from primary steps
+    // Pull server files from primary steps - Sequential start with delays
     if (pullSteps.length > 0) {
-      // Start all pull steps at once
-      setActivationSteps((prev) =>
-        prev.map((step) =>
-          pullSteps.some((pullStep) => pullStep.id === step.id)
-            ? { ...step, status: "running" }
-            : step,
-        ),
-      );
+      // Start pull steps sequentially with delays
+      const pullDelays = [2000, 5000, 7000]; // 2s, 5s, 7s delays
+
+      pullSteps.forEach((pullStep, index) => {
+        setTimeout(() => {
+          // Start this specific pull step
+          setActivationSteps((prev) =>
+            prev.map((step) =>
+              step.id === pullStep.id ? { ...step, status: "running" } : step,
+            ),
+          );
+
+          // Complete this pull step after 4 seconds
+          setTimeout(() => {
+            setActivationSteps((prev) =>
+              prev.map((step) =>
+                step.id === pullStep.id ? { ...step, status: "completed" } : step,
+              ),
+            );
+          }, 4000);
+        }, pullDelays[index] || (index + 1) * 2000); // Use predefined delays or fallback
+      });
 
       // Animate progress bar from 0% to 100%
       setProgressPercentage(0);
@@ -1709,20 +1723,13 @@ export default function FailoverConfig() {
             clearInterval(progressInterval);
             return 100;
           }
-          return prev + 2;
+          return prev + 1;
         });
-      }, 80); // Updates every 80ms to reach 100% in 4 seconds
+      }, 100); // Slower progress to accommodate sequential timing
 
-      await new Promise((resolve) => setTimeout(resolve, 4000));
-
-      // Complete all pull steps at once
-      setActivationSteps((prev) =>
-        prev.map((step) =>
-          pullSteps.some((pullStep) => pullStep.id === step.id)
-            ? { ...step, status: "completed" }
-            : step,
-        ),
-      );
+      // Wait for all pull operations to complete (max delay + 4s execution time)
+      const maxDelay = Math.max(...pullDelays.slice(0, pullSteps.length));
+      await new Promise((resolve) => setTimeout(resolve, maxDelay + 4000));
     }
 
     // Secondary server status step
