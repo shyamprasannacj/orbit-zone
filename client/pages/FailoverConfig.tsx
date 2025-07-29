@@ -1933,70 +1933,7 @@ export default function FailoverConfig() {
                       </div>
                     )}
 
-                    {/* Action Required for Integration exe steps */}
-                    {integrationSteps.some((step) => step.id === 1) &&
-                      showActionRequired && (
-                        <div
-                          className={`mt-4 border rounded-lg p-4 transition-all duration-300 ${
-                            actionCompleted
-                              ? "bg-green-50 border-green-200"
-                              : "bg-yellow-50 border-yellow-200"
-                          }`}
-                        >
-                          <div className="flex items-center gap-2 mb-3">
-                            {actionCompleted ? (
-                              <CheckCircle className="w-5 h-5 text-green-600" />
-                            ) : (
-                              <AlertCircle className="w-5 h-5 text-yellow-600" />
-                            )}
-                            <span
-                              className={`font-medium ${
-                                actionCompleted
-                                  ? "text-green-800"
-                                  : "text-yellow-800"
-                              }`}
-                            >
-                              {actionCompleted
-                                ? "Action Completed"
-                                : "Action Required"}
-                            </span>
-                          </div>
-                          <p
-                            className={`mb-3 ${
-                              actionCompleted
-                                ? "text-green-800"
-                                : "text-yellow-800"
-                            }`}
-                          >
-                            Please run the following command on{" "}
-                            {numServers >= 3
-                              ? "all failover servers"
-                              : "your failover server"}
-                            :
-                          </p>
-                          <div
-                            className={`bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm ${
-                              actionCompleted ? "opacity-60" : ""
-                            }`}
-                          >
-                            .\IntegrateNode.exe
-                          </div>
-                          <p
-                            className={`text-sm mt-2 ${
-                              actionCompleted
-                                ? "text-green-700"
-                                : "text-yellow-700"
-                            }`}
-                          >
-                            Execute this command from{" "}
-                            {numServers >= 3
-                              ? "each failover server's"
-                              : "the failover server's"}{" "}
-                            installation directory{" "}
-                            {numServers >= 3 ? "simultaneously" : ""}
-                          </p>
-                        </div>
-                      )}
+
                   </div>
                 )}
 
