@@ -1690,11 +1690,14 @@ export default function FailoverConfig() {
       );
     }
 
-    // Pull server files from primary step
-    if (pullStep) {
+    // Pull server files from primary steps
+    if (pullSteps.length > 0) {
+      // Start all pull steps at once
       setActivationSteps((prev) =>
         prev.map((step) =>
-          step.id === pullStep.id ? { ...step, status: "running" } : step,
+          pullSteps.some((pullStep) => pullStep.id === step.id)
+            ? { ...step, status: "running" }
+            : step,
         ),
       );
 
@@ -1711,9 +1714,13 @@ export default function FailoverConfig() {
       }, 80); // Updates every 80ms to reach 100% in 4 seconds
 
       await new Promise((resolve) => setTimeout(resolve, 4000));
+
+      // Complete all pull steps at once
       setActivationSteps((prev) =>
         prev.map((step) =>
-          step.id === pullStep.id ? { ...step, status: "completed" } : step,
+          pullSteps.some((pullStep) => pullStep.id === step.id)
+            ? { ...step, status: "completed" }
+            : step,
         ),
       );
     }
