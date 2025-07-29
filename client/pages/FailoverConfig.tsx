@@ -1636,7 +1636,7 @@ export default function FailoverConfig() {
               Activate Failover
             </h2>
             <p className="text-gray-600">
-              Complete the failover activation process in two steps
+              Complete the failover activation process in four steps
             </p>
           </div>
           <button className="flex items-center gap-2 text-tool-blue hover:text-blue-700">
