@@ -263,8 +263,8 @@ const Dashboard: React.FC = () => {
         <div className="mb-6 bg-white rounded-lg shadow-lg border border-gray-200">
           <div className="border-b border-gray-100 p-4">
             <h3 className="text-lg font-bold text-gray-800 flex items-center">
-              <Wifi className="h-5 w-5 mr-2 text-blue-600" />
-              Network Topology & Connection Status
+              <Network className="h-5 w-5 mr-2 text-blue-600" />
+              Connection Status
             </h3>
             <p className="text-gray-600 text-sm mt-1">Inter-server connectivity status across all nodes</p>
           </div>
