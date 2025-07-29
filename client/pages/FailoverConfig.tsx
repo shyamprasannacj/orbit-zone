@@ -1680,7 +1680,7 @@ export default function FailoverConfig() {
     // Pull server files from primary steps - Sequential start with delays
     if (pullSteps.length > 0) {
       // Start pull steps sequentially with delays
-      const pullDelays = [2000, 5000, 7000]; // 2s, 5s, 7s delays
+      const pullDelays = [5000, 8000, 10000]; // 5s, 8s, 10s delays (added 3s to each)
 
       pullSteps.forEach((pullStep, index) => {
         setTimeout(() => {
