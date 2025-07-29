@@ -589,16 +589,7 @@ const Dashboard: React.FC = () => {
                   <div className="text-sm text-gray-600">Updated Successfully</div>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold text-yellow-600 mb-1">6</div>
-                  <div className="text-sm text-gray-600">Pending Updates</div>
-                </div>
-                <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold text-red-600 mb-1">2</div>
-                  <div className="text-sm text-gray-600">Failed Updates</div>
-                </div>
-              </div>
+
               <div className="mt-4">
                 <div className="flex justify-between text-sm text-gray-600 mb-2">
                   <span>Update Progress</span>
@@ -644,25 +635,7 @@ const Dashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Status Footer */}
-        <div className="mt-6 bg-white rounded-lg border border-gray-200 shadow-lg p-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="flex items-center space-x-2">
-                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                <span className="text-gray-700 font-medium text-sm">System Status: Operational</span>
-              </div>
-              <div className="flex items-center space-x-2 text-gray-500">
-                <Clock className="h-3 w-3" />
-                <span className="text-xs">Last updated: {currentTime.toLocaleTimeString()}</span>
-              </div>
-            </div>
-            <button className="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg transition-colors">
-              <RefreshCw className="h-3 w-3" />
-              <span className="text-sm">Refresh Status</span>
-            </button>
-          </div>
-        </div>
+
       </div>
     </div>
   );
