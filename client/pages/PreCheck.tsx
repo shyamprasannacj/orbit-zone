@@ -142,54 +142,7 @@ const CheckItem: React.FC<{
           </div>
         </div>
 
-        {/* Action buttons */}
-        <div className="flex flex-col items-end gap-2 ml-4">
-          {check.status === "pending" && (
-            <button
-              onClick={() => onRunCheck(check.id)}
-              className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:from-blue-600 hover:to-blue-700 transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 flex items-center gap-2"
-            >
-              <Play className="w-4 h-4" />
-              Check Now
-            </button>
-          )}
 
-          {check.status === "success" && (
-            <button
-              onClick={() => onRunCheck(check.id)}
-              className="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-all duration-200 flex items-center gap-2"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Re-check
-            </button>
-          )}
-
-          {check.status === "warning" && (
-            <button
-              onClick={() => onRunCheck(check.id)}
-              className="bg-orange-100 text-orange-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-200 transition-all duration-200 flex items-center gap-2"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Re-check
-            </button>
-          )}
-
-          {check.status === "error" && (
-            <button
-              onClick={() => onRunCheck(check.id)}
-              className="bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-600 transition-all duration-200 flex items-center gap-2 shadow-md"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Retry
-            </button>
-          )}
-
-          {check.status === "checking" && (
-            <div className="px-4 py-2 text-sm text-blue-600 font-medium">
-              Running...
-            </div>
-          )}
-        </div>
       </div>
 
       {/* Progress bar for checking status */}
