@@ -1558,37 +1558,33 @@ export default function FailoverConfig() {
     const pullStep = steps.find(step => step.title.includes('Pull server files'));
     const statusStep = steps.find(step => step.title.includes('Secondary server status'));
 
-    // Process all Run Integration exe steps sequentially
-    for (const integrationStep of integrationSteps) {
-      // Start this integration step
+    // Start all Run Integration exe steps in parallel
+    if (integrationSteps.length > 0) {
+      // Start all integration steps at once
       setActivationSteps((prev) =>
         prev.map((step) =>
-          step.id === integrationStep.id ? { ...step, status: "running" } : step,
+          integrationSteps.some(intStep => intStep.id === step.id)
+            ? { ...step, status: "running" }
+            : step,
         ),
       );
 
       // Show action required for first integration step only
-      if (integrationStep.id === 1) {
-        setShowActionRequired(true);
-      }
+      setShowActionRequired(true);
 
+      // Wait for integration process
       await new Promise((resolve) => setTimeout(resolve, 8000));
 
-      if (integrationStep.id === 1) {
-        setActionCompleted(true);
-      }
+      setActionCompleted(true);
 
-      // Complete this integration step
+      // Complete all integration steps at once
       setActivationSteps((prev) =>
         prev.map((step) =>
-          step.id === integrationStep.id ? { ...step, status: "completed" } : step,
+          integrationSteps.some(intStep => intStep.id === step.id)
+            ? { ...step, status: "completed" }
+            : step,
         ),
       );
-
-      // Small delay between integration steps
-      if (integrationStep.id < integrationSteps.length) {
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-      }
     }
 
     // Pull server files from primary step
