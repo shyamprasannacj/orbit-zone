@@ -1766,22 +1766,17 @@ export default function FailoverConfig() {
                           >
                             Agents contact server every 90 minutes to update their configuration
                           </p>
-                          {zombieAgents > 0 && (
-                            <p className="text-sm text-red-600 mt-1">
-                              ⚠️ {zombieAgents} zombie agents detected - these agents are not connecting to the server
-                            </p>
-                          )}
                         </div>
 
-                        {/* Ignore Zombie Agents Button */}
-                        {showIgnoreZombies && step.status === "running" && (
-                          <div className="mt-3 pt-3 border-t border-gray-200">
+                        {/* Continue Button */}
+                        {step.status === "running" && (
+                          <div className="mt-3 pt-3 border-t border-gray-200 text-center">
                             <button
-                              onClick={handleIgnoreZombieAgents}
-                              className="bg-orange-600 hover:bg-orange-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
+                              onClick={() => setShowContinueConfirm(true)}
+                              className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-lg font-medium transition-colors flex items-center gap-2 mx-auto"
                             >
-                              <X className="w-4 h-4" />
-                              Ignore Zombie Agents & Continue
+                              <ChevronRight className="w-4 h-4" />
+                              Continue
                             </button>
                           </div>
                         )}
