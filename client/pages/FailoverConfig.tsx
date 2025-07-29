@@ -1511,6 +1511,7 @@ export default function FailoverConfig() {
   const [updatedAgents, setUpdatedAgents] = useState(0);
   const [zombieAgents, setZombieAgents] = useState(12);
   const [showIgnoreZombies, setShowIgnoreZombies] = useState(false);
+  const [showContinueConfirm, setShowContinueConfirm] = useState(false);
 
   const [activationStarted, setActivationStarted] = useState(false);
 
