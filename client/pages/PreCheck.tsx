@@ -422,9 +422,11 @@ export default function PreCheck() {
     const completed = checks.filter(
       (c) => c.status !== "pending" && c.status !== "checking",
     );
+    const checking = checks.filter((c) => c.status === "checking");
 
-    if (completed.length === 0) return "pending";
-    if (completed.length < checks.length) return "checking";
+    if (completed.length === 0 && checking.length === 0) return "pending";
+    if (checking.length > 0) return "checking";
+    if (completed.length < checks.length) return "pending";
 
     const hasErrors = completed.some((c) => c.status === "error");
     const hasWarnings = completed.some((c) => c.status === "warning");
@@ -481,6 +483,53 @@ export default function PreCheck() {
     );
   };
 
+  const simulateFileExtraction = async (stepId: string) => {
+    const phases = [
+      {
+        progress: 20,
+        message: "Initializing extraction process...",
+      },
+      { progress: 40, message: "Extracting configuration files..." },
+      { progress: 65, message: "Extracting application binaries..." },
+      { progress: 85, message: "Setting up directory structure..." },
+      {
+        progress: 100,
+        message: "Extraction completed - All files extracted successfully",
+      },
+    ];
+
+    for (const phase of phases) {
+      setSetupSteps((prev) =>
+        prev.map((step) =>
+          step.id === stepId
+            ? {
+                ...step,
+                status: "running",
+                details: `${phase.message} (${phase.progress}%)`,
+                progress: phase.progress,
+              }
+            : step,
+        ),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
+
+    // Final completion
+    setSetupSteps((prev) =>
+      prev.map((step) =>
+        step.id === stepId
+          ? {
+              ...step,
+              status: "completed",
+              details:
+                "Extracted all files to C:\\ManageEngine\\DesktopCentral_Server\\",
+              progress: 100,
+            }
+          : step,
+      ),
+    );
+  };
+
   const runSetupStep = async (stepId: string) => {
     setSetupSteps((prev) =>
       prev.map((step) =>
@@ -488,9 +537,11 @@ export default function PreCheck() {
       ),
     );
 
-    // Special handling for pull-files step with deployment-style interface
+    // Special handling for steps with progress simulation
     if (stepId === "pull-files") {
       await simulateFileTransfer(stepId);
+    } else if (stepId === "extract-files") {
+      await simulateFileExtraction(stepId);
     } else {
       // Simulate step execution for other steps
       await new Promise((resolve) =>
@@ -499,14 +550,9 @@ export default function PreCheck() {
 
       // Mock results for other steps
       const mockResults = {
-        "extract-files": {
-          status: "completed" as const,
-          details:
-            "Extracted all files to C:\\ManageEngine\\DesktopCentral_Server\\",
-        },
         "start-server": {
           status: "completed" as const,
-          details: "Secondary server started successfully on port 8020",
+          details: "setup-completed", // Special flag to show dashboard access
         },
       };
 
@@ -1181,11 +1227,119 @@ export default function PreCheck() {
                               </div>
                             )}
 
-                          {step.details && (
-                            <div className="text-sm text-gray-700 bg-white p-2 rounded border mt-2">
-                              {step.details}
-                            </div>
-                          )}
+                          {/* Special UI for extract-files step */}
+                          {step.id === "extract-files" &&
+                            step.status === "running" && (
+                              <div className="mt-4">
+                                <div className="text-center mb-4">
+                                  <h4 className="text-lg font-semibold text-gray-900 mb-2">
+                                    File Extraction in Progress
+                                  </h4>
+                                  <p className="text-sm text-gray-600">
+                                    Extracting files to{" "}
+                                    <span className="font-medium text-orange-600">
+                                      C:\ManageEngine\DesktopCentral_Server\
+                                    </span>
+                                  </p>
+                                </div>
+
+                                {/* Extraction Visualization */}
+                                <div className="flex items-center justify-center gap-8 my-6">
+                                  {/* Archive/ZIP Files */}
+                                  <div className="text-center">
+                                    <div className="w-20 h-16 bg-purple-100 border-2 border-purple-300 rounded-lg flex items-center justify-center mb-2 relative">
+                                      <Archive className="w-8 h-8 text-purple-600" />
+                                      <div className="absolute -top-1 -right-1 w-3 h-3 bg-orange-500 rounded-full animate-pulse"></div>
+                                    </div>
+                                    <span className="text-xs text-gray-600">
+                                      Compressed Files
+                                    </span>
+                                  </div>
+
+                                  {/* Animated Extraction */}
+                                  <div className="flex flex-col items-center gap-2">
+                                    <ChevronRight className="w-6 h-6 text-orange-500 animate-pulse" />
+                                    {[1, 2, 3].map((i) => (
+                                      <div
+                                        key={i}
+                                        className="w-6 h-8 bg-orange-200 border border-orange-300 rounded animate-bounce"
+                                        style={{
+                                          animationDelay: `${i * 300}ms`,
+                                          animationDuration: "1.5s",
+                                        }}
+                                      >
+                                        <FileText className="w-3 h-3 text-orange-600 mt-1 mx-auto" />
+                                      </div>
+                                    ))}
+                                  </div>
+
+                                  {/* Destination Folder */}
+                                  <div className="text-center">
+                                    <div className="w-20 h-16 bg-green-100 border-2 border-green-300 rounded-lg flex items-center justify-center mb-2 relative">
+                                      <FolderOpen className="w-8 h-8 text-green-600" />
+                                      <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                                    </div>
+                                    <span className="text-xs text-gray-600">
+                                      Destination Folder
+                                    </span>
+                                  </div>
+                                </div>
+
+                                {/* Progress */}
+                                <div className="text-center mt-4">
+                                  <div className="text-sm text-gray-600 mb-1">
+                                    Extraction Progress
+                                  </div>
+                                  <div className="text-2xl font-bold text-orange-600 mb-2">
+                                    {step.progress || 0}%
+                                  </div>
+                                  <div className="w-full bg-gray-200 rounded-full h-3 mb-3">
+                                    <div
+                                      className="bg-orange-600 h-3 rounded-full transition-all duration-500 relative overflow-hidden"
+                                      style={{
+                                        width: `${step.progress || 0}%`,
+                                      }}
+                                    >
+                                      <div className="absolute inset-0 bg-white opacity-30 transform -skew-x-12 animate-pulse"></div>
+                                    </div>
+                                  </div>
+                                  <button className="text-sm text-gray-500 hover:text-gray-700 px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 transition-colors">
+                                    Minimize Window
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+
+                          {step.details &&
+                            step.details !== "setup-completed" && (
+                              <div className="text-sm text-gray-700 bg-white p-2 rounded border mt-2">
+                                {step.details}
+                              </div>
+                            )}
+
+                          {/* Special UI for completed start-server step */}
+                          {step.id === "start-server" &&
+                            step.status === "completed" &&
+                            step.details === "setup-completed" && (
+                              <div className="mt-4 text-center">
+                                <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
+                                  <div className="flex items-center justify-center gap-2 mb-2">
+                                    <CheckCircle className="w-5 h-5 text-green-600" />
+                                    <span className="text-green-800 font-medium">
+                                      Secondary Server Setup Complete!
+                                    </span>
+                                  </div>
+                                  <p className="text-green-700 text-sm">
+                                    Your secondary server is now running and
+                                    ready to use.
+                                  </p>
+                                </div>
+                                <button className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium flex items-center gap-2 mx-auto transition-colors shadow-lg">
+                                  <Monitor className="w-5 h-5" />
+                                  Access Dashboard
+                                </button>
+                              </div>
+                            )}
                         </div>
                       </div>
                     </div>
