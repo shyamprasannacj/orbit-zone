@@ -1590,6 +1590,36 @@ export default function FailoverConfig() {
     setShowDashboard(true);
   };
 
+  const startRunExeSequence = async () => {
+    setRunExeStarted(true);
+    const steps = getActivationSteps();
+    const integrationSteps = steps.filter((step) =>
+      step.title.includes("Run exe on"),
+    );
+
+    // After 2 seconds, change all to running
+    setTimeout(() => {
+      setActivationSteps((prev) =>
+        prev.map((step) =>
+          integrationSteps.some((intStep) => intStep.id === step.id)
+            ? { ...step, status: "running" }
+            : step,
+        ),
+      );
+    }, 2000);
+
+    // After 4 seconds total, change all to completed
+    setTimeout(() => {
+      setActivationSteps((prev) =>
+        prev.map((step) =>
+          integrationSteps.some((intStep) => intStep.id === step.id)
+            ? { ...step, status: "completed" }
+            : step,
+        ),
+      );
+    }, 4000);
+  };
+
   const startActivationProcess = async () => {
     setActivationStarted(true);
     const steps = getActivationSteps();
