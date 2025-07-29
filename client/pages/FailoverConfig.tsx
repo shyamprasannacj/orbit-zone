@@ -2228,8 +2228,8 @@ export default function FailoverConfig() {
                             </div>
                           )}
 
-                        {/* Server Status and Agent Update for Secondary server status step */}
-                        {step.title.includes("Secondary server status") &&
+                        {/* Server Status for Server status step */}
+                        {step.title.includes("Server status") &&
                           (step.status === "running" ||
                             step.status === "completed") && (
                             <div
@@ -2239,120 +2239,31 @@ export default function FailoverConfig() {
                                   : "bg-blue-50 border border-blue-200"
                               }`}
                             >
-                              {/* Server Starting Phase */}
-                              {serverPhase === "starting" && (
+                              {step.status === "running" && (
                                 <>
                                   <div className="flex items-center gap-2 mb-3">
                                     <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
                                     <span className="font-medium text-blue-800">
-                                      Starting secondary server...
+                                      Starting server...
                                     </span>
                                   </div>
                                   <p className="text-sm text-blue-700">
-                                    Initializing secondary server services and
-                                    configurations.
+                                    Initializing server services and configurations.
                                   </p>
                                 </>
                               )}
 
-                              {/* Agent Update Phase */}
-                              {serverPhase === "waiting-agents" && (
-                                <>
-                                  <div className="flex items-center gap-2 mb-3">
-                                    <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                                    <span className="font-medium text-blue-800">
-                                      Waiting for agents to update server
-                                      details
-                                    </span>
-                                  </div>
-
-                                  <div className="grid grid-cols-2 gap-4 mb-4">
-                                    <div className="text-center p-3 bg-white rounded-lg border">
-                                      <div className="text-2xl font-bold text-blue-600">
-                                        {totalAgents}
-                                      </div>
-                                      <div className="text-xs text-gray-600">
-                                        Total Agents
-                                      </div>
-                                    </div>
-                                    <div className="text-center p-3 bg-white rounded-lg border">
-                                      <div className="text-2xl font-bold text-green-600">
-                                        {updatedAgents}
-                                      </div>
-                                      <div className="text-xs text-gray-600">
-                                        Updated
-                                      </div>
-                                    </div>
-                                  </div>
-
-                                  <div className="mb-3">
-                                    <div className="flex justify-between text-sm mb-1 text-blue-700">
-                                      <span>Agent Update Progress</span>
-                                      <span>
-                                        {Math.round(agentUpdateProgress)}%
-                                      </span>
-                                    </div>
-                                    <div className="w-full rounded-full h-3 bg-blue-200">
-                                      <div
-                                        className="h-3 rounded-full transition-all duration-300 ease-out bg-blue-600"
-                                        style={{
-                                          width: `${agentUpdateProgress}%`,
-                                        }}
-                                      ></div>
-                                    </div>
-                                  </div>
-
-                                  <div className="mb-3">
-                                    <p className="text-sm text-blue-700">
-                                      Agents contact server every 90 minutes to
-                                      update their configuration
-                                    </p>
-                                  </div>
-
-                                  {/* Continue Button */}
-                                  <div className="mt-3 pt-3 border-t border-gray-200 text-center">
-                                    <button
-                                      onClick={() =>
-                                        setShowContinueConfirm(true)
-                                      }
-                                      className="bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-lg font-medium transition-colors flex items-center gap-2 mx-auto"
-                                    >
-                                      <ChevronRight className="w-4 h-4" />
-                                      Continue
-                                    </button>
-                                  </div>
-                                </>
-                              )}
-
-                              {/* Completed Phase */}
-                              {serverPhase === "completed" && (
+                              {step.status === "completed" && (
                                 <>
                                   <div className="flex items-center gap-2 mb-3">
                                     <CheckCircle className="w-4 h-4 text-green-600" />
                                     <span className="font-medium text-green-800">
-                                      Server started and agents updated
-                                      successfully
+                                      Server started successfully
                                     </span>
                                   </div>
                                   <p className="text-sm text-green-700">
-                                    Secondary server is now operational and
-                                    agents have updated their configurations.
+                                    Server is now operational and ready.
                                   </p>
-
-                                  {/* Dashboard Access */}
-                                  {showDashboard && (
-                                    <div className="mt-3 pt-3 border-t border-green-200">
-                                      <button
-                                        onClick={() =>
-                                          (window.location.href = "/dashboard")
-                                        }
-                                        className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
-                                      >
-                                        <Monitor className="w-4 h-4" />
-                                        Access Dashboard
-                                      </button>
-                                    </div>
-                                  )}
                                 </>
                               )}
                             </div>
