@@ -1705,13 +1705,28 @@ export default function FailoverConfig() {
             ),
           );
 
+          // Animate individual progress for this pull step
+          setPullProgressMap((prev) => ({ ...prev, [pullStep.id]: 0 }));
+          const individualProgressInterval = setInterval(() => {
+            setPullProgressMap((prev) => {
+              const currentProgress = prev[pullStep.id] || 0;
+              if (currentProgress >= 100) {
+                clearInterval(individualProgressInterval);
+                return prev;
+              }
+              return { ...prev, [pullStep.id]: currentProgress + 2.5 };
+            });
+          }, 100); // Updates every 100ms to reach 100% in 4 seconds
+
           // Complete this pull step after 4 seconds
           setTimeout(() => {
+            setPullProgressMap((prev) => ({ ...prev, [pullStep.id]: 100 }));
             setActivationSteps((prev) =>
               prev.map((step) =>
                 step.id === pullStep.id ? { ...step, status: "completed" } : step,
               ),
             );
+            clearInterval(individualProgressInterval);
           }, 4000);
         }, pullDelays[index] || (index + 1) * 2000); // Use predefined delays or fallback
       });
