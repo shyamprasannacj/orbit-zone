@@ -661,21 +661,49 @@ export default function FailoverConfig() {
       });
     }
 
-    // Add "Pull server files from primary" step
-    const pullStepId = steps.length + 1;
-    steps.push({
-      id: pullStepId,
-      title: "Pull server files from primary",
-      description:
-        "Downloading configuration and data files from primary server",
-      status: "pending" as
-        | "pending"
-        | "running"
-        | "completed"
-        | "pulling"
-        | "success",
-      icon: <FolderOpen className="w-5 h-5" />,
-    });
+    // Add multiple "Pull server files from primary" steps based on server count
+    if (numServers >= 3) {
+      const serverIPs = [
+        formData.secondaryServerIP || "192.168.1.101",
+        formData.server3IP || "192.168.1.102",
+        formData.server4IP || "192.168.1.103",
+      ];
+
+      for (let i = 1; i <= (numServers === 3 ? 2 : 3); i++) {
+        const serverIP = serverIPs[i - 1];
+        const pullStepId = steps.length + 1;
+        steps.push({
+          id: pullStepId,
+          title: `Pull files by ${serverIP}`,
+          description: `Downloading configuration and data files from primary server`,
+          status: "pending" as
+            | "pending"
+            | "running"
+            | "completed"
+            | "pulling"
+            | "success",
+          icon: <FolderOpen className="w-5 h-5" />,
+          serverIP: serverIP,
+        });
+      }
+    } else {
+      // For 2 servers, use secondary server IP
+      const serverIP = formData.secondaryServerIP || "192.168.1.101";
+      const pullStepId = steps.length + 1;
+      steps.push({
+        id: pullStepId,
+        title: `Pull files by ${serverIP}`,
+        description: "Downloading configuration and data files from primary server",
+        status: "pending" as
+          | "pending"
+          | "running"
+          | "completed"
+          | "pulling"
+          | "success",
+        icon: <FolderOpen className="w-5 h-5" />,
+        serverIP: serverIP,
+      });
+    }
 
     // Add "Secondary server status" step (common for all configurations)
     const statusStepId = steps.length + 1;
