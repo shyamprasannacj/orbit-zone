@@ -992,14 +992,8 @@ export default function FailoverConfig() {
                         type="text"
                         placeholder="e.g., 192.168.1.151"
                         value={formData.virtualIP2}
-                        onChange={(e) => {
-                          setFormData({
-                            ...formData,
-                            virtualIP2: e.target.value,
-                          });
-                          checkIPAvailability(e.target.value);
-                        }}
-                        className="w-full px-3 py-2 text-xs border border-indigo-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        disabled
+                        className="w-full px-3 py-2 text-xs border border-indigo-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                       />
                     </div>
                   </div>
