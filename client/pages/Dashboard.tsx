@@ -247,17 +247,17 @@ const Dashboard: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Connected Servers for Primary */}
-                    {server.isPrimary && server.connectedServers && (
+                    {/* Connected Servers for All Nodes */}
+                    {server.connectedServers && (
                       <div className="mt-2 pt-2 border-t border-gray-200">
                         <span className="text-xs text-gray-600 mb-1 block">Connected to:</span>
                         <div className="space-y-1">
                           {server.connectedServers.map((connectedServer, index) => (
                             <div key={index} className="flex items-center justify-between text-xs">
-                              <span className="text-gray-600">{server.name} → {connectedServer}</span>
+                              <span className="text-gray-600">{server.name} ↔ {connectedServer}</span>
                               <div className="flex items-center space-x-1">
-                                <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
-                                <span className="text-green-600 font-medium">Connected</span>
+                                <div className={`w-1.5 h-1.5 ${colors.dot} rounded-full`}></div>
+                                <span className={`${colors.accent} font-medium`}>Connected</span>
                               </div>
                             </div>
                           ))}
