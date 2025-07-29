@@ -705,13 +705,12 @@ export default function FailoverConfig() {
       });
     }
 
-    // Add "Secondary server status" step (common for all configurations)
+    // Add "Server status" step (common for all configurations)
     const statusStepId = steps.length + 1;
     steps.push({
       id: statusStepId,
-      title: "Secondary server status",
-      description:
-        "Starting server and waiting for agents to update their details",
+      title: "Server status",
+      description: "Starting server processes",
       status: "pending" as
         | "pending"
         | "running"
