@@ -1805,8 +1805,11 @@ export default function FailoverConfig() {
             const integrationSteps = activationSteps.filter((step) =>
               step.title.includes("Run exe on"),
             );
+            const pullSteps = activationSteps.filter((step) =>
+              step.title.includes("Pull files by"),
+            );
             const otherSteps = activationSteps.filter(
-              (step) => !step.title.includes("Run exe on"),
+              (step) => !step.title.includes("Run exe on") && !step.title.includes("Pull files by"),
             );
 
             return (
