@@ -21,7 +21,7 @@ import {
   Play,
   Pause,
   Users,
-  Globe
+  Globe,
 } from "lucide-react";
 
 const Dashboard: React.FC = () => {
@@ -35,91 +35,91 @@ const Dashboard: React.FC = () => {
   // Server data structure
   const servers = [
     {
-      id: 'primary',
-      name: 'DC Server 1',
-      ip: '192.168.1.10',
-      status: 'Active',
-      color: 'blue',
+      id: "primary",
+      name: "DC Server 1",
+      ip: "192.168.1.10",
+      status: "Active",
+      color: "blue",
       icon: <Play className="h-3 w-3" />,
-      statusIndicator: 'animate-pulse',
+      statusIndicator: "animate-pulse",
       diskUsed: 126.9,
       diskTotal: 149.4,
       diskFree: 23.5,
-      diskUnit: 'GB',
-      reachability: 'Reachable',
+      diskUnit: "GB",
+      reachability: "Reachable",
       repositoryDetails: {
-        patchStore: 'Successful',
-        softwareRepository: 'Reachable'
+        patchStore: "Successful",
+        softwareRepository: "Reachable",
       },
       isPrimary: true,
-      connectedServers: ['DC Server 2', 'DR Server 1', 'DR Server 2']
+      connectedServers: ["DC Server 2", "DR Server 1", "DR Server 2"],
     },
     {
-      id: 'secondary',
-      name: 'DC Server 2',
-      ip: '192.168.1.11',
-      status: 'Active',
-      color: 'blue',
+      id: "secondary",
+      name: "DC Server 2",
+      ip: "192.168.1.11",
+      status: "Active",
+      color: "blue",
       icon: <Play className="h-3 w-3" />,
-      statusIndicator: 'animate-pulse',
+      statusIndicator: "animate-pulse",
       diskUsed: 104.2,
       diskTotal: 149.4,
       diskFree: 45.2,
-      diskUnit: 'GB',
-      reachability: 'Reachable',
+      diskUnit: "GB",
+      reachability: "Reachable",
       repositoryDetails: {
-        patchStore: 'Successful',
-        softwareRepository: 'Reachable'
+        patchStore: "Successful",
+        softwareRepository: "Reachable",
       },
       isPrimary: false,
-      lastReplication: '2 minutes ago',
-      replicationStatus: 'Success',
-      connectedServers: ['DC Server 1', 'DR Server 1', 'DR Server 2']
+      lastReplication: "2 minutes ago",
+      replicationStatus: "Success",
+      connectedServers: ["DC Server 1", "DR Server 1", "DR Server 2"],
     },
     {
-      id: 'backup',
-      name: 'DR Server 1',
-      ip: '192.168.1.12',
-      status: 'Standby',
-      color: 'blue',
+      id: "backup",
+      name: "DR Server 1",
+      ip: "192.168.1.12",
+      status: "Standby",
+      color: "blue",
       icon: <Pause className="h-3 w-3" />,
-      statusIndicator: '',
+      statusIndicator: "",
       diskUsed: 59.7,
       diskTotal: 149.4,
       diskFree: 89.7,
-      diskUnit: 'GB',
-      reachability: 'Standby',
+      diskUnit: "GB",
+      reachability: "Standby",
       repositoryDetails: {
-        patchStore: 'Ready',
-        softwareRepository: 'Synced'
+        patchStore: "Ready",
+        softwareRepository: "Synced",
       },
       isPrimary: false,
-      lastReplication: '5 minutes ago',
-      replicationStatus: 'Success',
-      connectedServers: ['DC Server 1', 'DC Server 2', 'DR Server 2']
+      lastReplication: "5 minutes ago",
+      replicationStatus: "Success",
+      connectedServers: ["DC Server 1", "DC Server 2", "DR Server 2"],
     },
     {
-      id: 'archive',
-      name: 'DR Server 2',
-      ip: '192.168.1.13',
-      status: 'Storage',
-      color: 'blue',
+      id: "archive",
+      name: "DR Server 2",
+      ip: "192.168.1.13",
+      status: "Storage",
+      color: "blue",
       icon: <Database className="h-3 w-3" />,
-      statusIndicator: '',
+      statusIndicator: "",
       diskUsed: 201.2,
       diskTotal: 500.0,
       diskFree: 298.8,
-      diskUnit: 'GB',
-      reachability: 'Available',
+      diskUnit: "GB",
+      reachability: "Available",
       repositoryDetails: {
-        archiveStore: 'Active',
-        backupRepository: 'Available'
+        archiveStore: "Active",
+        backupRepository: "Available",
       },
       isPrimary: false,
-      lastReplication: '3 minutes ago',
-      replicationStatus: 'Success',
-      connectedServers: ['DC Server 1', 'DC Server 2', 'DR Server 1']
-    }
+      lastReplication: "3 minutes ago",
+      replicationStatus: "Success",
+      connectedServers: ["DC Server 1", "DC Server 2", "DR Server 1"],
+    },
   ];
 
   const getUsagePercentage = (used: number, total: number) => {
@@ -129,49 +129,49 @@ const Dashboard: React.FC = () => {
   const getColorClasses = (color: string) => {
     const colorMap = {
       green: {
-        bg: 'bg-green-50',
-        border: 'border-green-300',
-        text: 'text-green-700',
-        accent: 'text-green-600',
-        dot: 'bg-green-500',
-        progress: 'bg-green-500',
-        headerBg: 'bg-green-600',
-        lightBg: 'bg-green-100',
-        cardBorder: 'border-green-200'
+        bg: "bg-green-50",
+        border: "border-green-300",
+        text: "text-green-700",
+        accent: "text-green-600",
+        dot: "bg-green-500",
+        progress: "bg-green-500",
+        headerBg: "bg-green-600",
+        lightBg: "bg-green-100",
+        cardBorder: "border-green-200",
       },
       blue: {
-        bg: 'bg-blue-50',
-        border: 'border-blue-300',
-        text: 'text-blue-700',
-        accent: 'text-blue-600',
-        dot: 'bg-blue-500',
-        progress: 'bg-blue-500',
-        headerBg: 'bg-blue-600',
-        lightBg: 'bg-blue-100',
-        cardBorder: 'border-blue-200'
+        bg: "bg-blue-50",
+        border: "border-blue-300",
+        text: "text-blue-700",
+        accent: "text-blue-600",
+        dot: "bg-blue-500",
+        progress: "bg-blue-500",
+        headerBg: "bg-blue-600",
+        lightBg: "bg-blue-100",
+        cardBorder: "border-blue-200",
       },
       yellow: {
-        bg: 'bg-yellow-50',
-        border: 'border-yellow-300',
-        text: 'text-yellow-700',
-        accent: 'text-yellow-600',
-        dot: 'bg-yellow-500',
-        progress: 'bg-yellow-500',
-        headerBg: 'bg-yellow-600',
-        lightBg: 'bg-yellow-100',
-        cardBorder: 'border-yellow-200'
+        bg: "bg-yellow-50",
+        border: "border-yellow-300",
+        text: "text-yellow-700",
+        accent: "text-yellow-600",
+        dot: "bg-yellow-500",
+        progress: "bg-yellow-500",
+        headerBg: "bg-yellow-600",
+        lightBg: "bg-yellow-100",
+        cardBorder: "border-yellow-200",
       },
       purple: {
-        bg: 'bg-purple-50',
-        border: 'border-purple-300',
-        text: 'text-purple-700',
-        accent: 'text-purple-600',
-        dot: 'bg-purple-500',
-        progress: 'bg-purple-500',
-        headerBg: 'bg-purple-600',
-        lightBg: 'bg-purple-100',
-        cardBorder: 'border-purple-200'
-      }
+        bg: "bg-purple-50",
+        border: "border-purple-300",
+        text: "text-purple-700",
+        accent: "text-purple-600",
+        dot: "bg-purple-500",
+        progress: "bg-purple-500",
+        headerBg: "bg-purple-600",
+        lightBg: "bg-purple-100",
+        cardBorder: "border-purple-200",
+      },
     };
     return colorMap[color as keyof typeof colorMap];
   };
@@ -179,9 +179,6 @@ const Dashboard: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
       <div className="max-w-7xl mx-auto p-4">
-        
-
-
         {/* Configuration Details */}
         <div className="mb-6 bg-white rounded-lg shadow-lg border border-gray-200">
           <div className="border-b border-gray-100 p-4">
@@ -189,38 +186,59 @@ const Dashboard: React.FC = () => {
               <Settings className="h-5 w-5 mr-2 text-indigo-600" />
               Configuration Details
             </h3>
-            <p className="text-gray-600 text-sm mt-1">Server network configuration and IP addresses</p>
+            <p className="text-gray-600 text-sm mt-1">
+              Server network configuration and IP addresses
+            </p>
           </div>
           <div className="p-4">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
               {/* DC Servers Section */}
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                 <div className="flex items-center space-x-2 mb-4">
                   <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                  <h4 className="font-bold text-blue-700">Data Center (DC) Servers</h4>
+                  <h4 className="font-bold text-blue-700">
+                    Data Center (DC) Servers
+                  </h4>
                 </div>
                 <div className="space-y-3">
                   <div className="bg-white border border-blue-200 rounded p-3">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-medium text-gray-700">DC Server 1</span>
-                      <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">Primary</span>
+                      <span className="font-medium text-gray-700">
+                        DC Server 1
+                      </span>
+                      <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">
+                        Primary
+                      </span>
                     </div>
-                    <p className="text-sm text-gray-600 font-mono">IP: 192.168.1.10</p>
+                    <p className="text-sm text-gray-600 font-mono">
+                      IP: 192.168.1.10
+                    </p>
                   </div>
                   <div className="bg-white border border-blue-200 rounded p-3">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-medium text-gray-700">DC Server 2</span>
-                      <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">Secondary</span>
+                      <span className="font-medium text-gray-700">
+                        DC Server 2
+                      </span>
+                      <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">
+                        Secondary
+                      </span>
                     </div>
-                    <p className="text-sm text-gray-600 font-mono">IP: 192.168.1.11</p>
+                    <p className="text-sm text-gray-600 font-mono">
+                      IP: 192.168.1.11
+                    </p>
                   </div>
                   <div className="bg-indigo-50 border border-indigo-200 rounded p-3">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-medium text-indigo-700">DC Virtual IP</span>
-                      <span className="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded">Active</span>
+                      <span className="font-medium text-indigo-700">
+                        DC Virtual IP
+                      </span>
+                      <span className="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded">
+                        Active
+                      </span>
                     </div>
-                    <p className="text-sm text-indigo-600 font-mono">IP: 172.24.150.60</p>
+                    <p className="text-sm text-indigo-600 font-mono">
+                      IP: 172.24.150.60
+                    </p>
                   </div>
                 </div>
               </div>
@@ -229,29 +247,49 @@ const Dashboard: React.FC = () => {
               <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
                 <div className="flex items-center space-x-2 mb-4">
                   <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
-                  <h4 className="font-bold text-purple-700">Disaster Recovery (DR) Servers</h4>
+                  <h4 className="font-bold text-purple-700">
+                    Disaster Recovery (DR) Servers
+                  </h4>
                 </div>
                 <div className="space-y-3">
                   <div className="bg-white border border-purple-200 rounded p-3">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-medium text-gray-700">DR Server 1</span>
-                      <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">Standby</span>
+                      <span className="font-medium text-gray-700">
+                        DR Server 1
+                      </span>
+                      <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">
+                        Standby
+                      </span>
                     </div>
-                    <p className="text-sm text-gray-600 font-mono">IP: 192.168.1.12</p>
+                    <p className="text-sm text-gray-600 font-mono">
+                      IP: 192.168.1.12
+                    </p>
                   </div>
                   <div className="bg-white border border-purple-200 rounded p-3">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-medium text-gray-700">DR Server 2</span>
-                      <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">Storage</span>
+                      <span className="font-medium text-gray-700">
+                        DR Server 2
+                      </span>
+                      <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">
+                        Storage
+                      </span>
                     </div>
-                    <p className="text-sm text-gray-600 font-mono">IP: 192.168.1.13</p>
+                    <p className="text-sm text-gray-600 font-mono">
+                      IP: 192.168.1.13
+                    </p>
                   </div>
                   <div className="bg-purple-50 border border-purple-200 rounded p-3">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-medium text-purple-700">DR Virtual IP</span>
-                      <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">Standby</span>
+                      <span className="font-medium text-purple-700">
+                        DR Virtual IP
+                      </span>
+                      <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">
+                        Standby
+                      </span>
                     </div>
-                    <p className="text-sm text-purple-600 font-mono">IP: 172.24.150.61</p>
+                    <p className="text-sm text-purple-600 font-mono">
+                      IP: 172.24.150.61
+                    </p>
                   </div>
                 </div>
               </div>
@@ -266,68 +304,99 @@ const Dashboard: React.FC = () => {
               <Network className="h-5 w-5 mr-2 text-blue-600" />
               Connection Status
             </h3>
-            <p className="text-gray-600 text-sm mt-1">Inter-server connectivity status across all nodes</p>
+            <p className="text-gray-600 text-sm mt-1">
+              Inter-server connectivity status across all nodes
+            </p>
           </div>
           <div className="p-4">
             <div className="space-y-4">
               {/* Grouped Connection Display by Server Type */}
               <div className="space-y-4">
-
                 {/* DC Servers Connections */}
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                   <div className="flex items-center space-x-2 mb-3">
                     <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                    <h4 className="font-medium text-blue-700">DC Servers Connections</h4>
+                    <h4 className="font-medium text-blue-700">
+                      DC Servers Connections
+                    </h4>
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <span className="text-xs text-blue-600 font-medium mb-2 block">DC Server 1:</span>
+                      <span className="text-xs text-blue-600 font-medium mb-2 block">
+                        DC Server 1:
+                      </span>
                       <div className="flex flex-wrap gap-2">
                         <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                          <span className="text-gray-700">DC Server 1 ↔ DC Server 2</span>
+                          <span className="text-gray-700">
+                            DC Server 1 ↔ DC Server 2
+                          </span>
                           <div className="flex items-center space-x-1 ml-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                            <span className="text-green-600 font-medium text-xs">
+                              Connected
+                            </span>
                           </div>
                         </div>
                         <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                          <span className="text-gray-700">DC Server 1 ↔ DR Server 1</span>
+                          <span className="text-gray-700">
+                            DC Server 1 ↔ DR Server 1
+                          </span>
                           <div className="flex items-center space-x-1 ml-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                            <span className="text-green-600 font-medium text-xs">
+                              Connected
+                            </span>
                           </div>
                         </div>
                         <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                          <span className="text-gray-700">DC Server 1 ↔ DR Server 2</span>
+                          <span className="text-gray-700">
+                            DC Server 1 ↔ DR Server 2
+                          </span>
                           <div className="flex items-center space-x-1 ml-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                            <span className="text-green-600 font-medium text-xs">
+                              Connected
+                            </span>
                           </div>
                         </div>
                       </div>
                     </div>
                     <div>
-                      <span className="text-xs text-blue-600 font-medium mb-2 block">DC Server 2:</span>
+                      <span className="text-xs text-blue-600 font-medium mb-2 block">
+                        DC Server 2:
+                      </span>
                       <div className="flex flex-wrap gap-2">
                         <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                          <span className="text-gray-700">DC Server 2 ↔ DC Server 1</span>
+                          <span className="text-gray-700">
+                            DC Server 2 ↔ DC Server 1
+                          </span>
                           <div className="flex items-center space-x-1 ml-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                            <span className="text-green-600 font-medium text-xs">
+                              Connected
+                            </span>
                           </div>
                         </div>
                         <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                          <span className="text-gray-700">DC Server 2 ↔ DR Server 1</span>
+                          <span className="text-gray-700">
+                            DC Server 2 ↔ DR Server 1
+                          </span>
                           <div className="flex items-center space-x-1 ml-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                            <span className="text-green-600 font-medium text-xs">
+                              Connected
+                            </span>
                           </div>
                         </div>
                         <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                          <span className="text-gray-700">DC Server 2 ↔ DR Server 2</span>
+                          <span className="text-gray-700">
+                            DC Server 2 ↔ DR Server 2
+                          </span>
                           <div className="flex items-center space-x-1 ml-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                            <span className="text-green-600 font-medium text-xs">
+                              Connected
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -339,57 +408,87 @@ const Dashboard: React.FC = () => {
                 <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
                   <div className="flex items-center space-x-2 mb-3">
                     <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
-                    <h4 className="font-medium text-purple-700">DR Servers Connections</h4>
+                    <h4 className="font-medium text-purple-700">
+                      DR Servers Connections
+                    </h4>
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <span className="text-xs text-purple-600 font-medium mb-2 block">DR Server 1:</span>
+                      <span className="text-xs text-purple-600 font-medium mb-2 block">
+                        DR Server 1:
+                      </span>
                       <div className="flex flex-wrap gap-2">
                         <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                          <span className="text-gray-700">DR Server 1 ↔ DC Server 1</span>
+                          <span className="text-gray-700">
+                            DR Server 1 ↔ DC Server 1
+                          </span>
                           <div className="flex items-center space-x-1 ml-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                            <span className="text-green-600 font-medium text-xs">
+                              Connected
+                            </span>
                           </div>
                         </div>
                         <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                          <span className="text-gray-700">DR Server 1 ↔ DC Server 2</span>
+                          <span className="text-gray-700">
+                            DR Server 1 ↔ DC Server 2
+                          </span>
                           <div className="flex items-center space-x-1 ml-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                            <span className="text-green-600 font-medium text-xs">
+                              Connected
+                            </span>
                           </div>
                         </div>
                         <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                          <span className="text-gray-700">DR Server 1 ↔ DR Server 2</span>
+                          <span className="text-gray-700">
+                            DR Server 1 ↔ DR Server 2
+                          </span>
                           <div className="flex items-center space-x-1 ml-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                            <span className="text-green-600 font-medium text-xs">
+                              Connected
+                            </span>
                           </div>
                         </div>
                       </div>
                     </div>
                     <div>
-                      <span className="text-xs text-purple-600 font-medium mb-2 block">DR Server 2:</span>
+                      <span className="text-xs text-purple-600 font-medium mb-2 block">
+                        DR Server 2:
+                      </span>
                       <div className="flex flex-wrap gap-2">
                         <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                          <span className="text-gray-700">DR Server 2 ↔ DC Server 1</span>
+                          <span className="text-gray-700">
+                            DR Server 2 ↔ DC Server 1
+                          </span>
                           <div className="flex items-center space-x-1 ml-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                            <span className="text-green-600 font-medium text-xs">
+                              Connected
+                            </span>
                           </div>
                         </div>
                         <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                          <span className="text-gray-700">DR Server 2 ↔ DC Server 2</span>
+                          <span className="text-gray-700">
+                            DR Server 2 ↔ DC Server 2
+                          </span>
                           <div className="flex items-center space-x-1 ml-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                            <span className="text-green-600 font-medium text-xs">
+                              Connected
+                            </span>
                           </div>
                         </div>
                         <div className="flex items-center bg-white rounded px-3 py-1 border text-sm">
-                          <span className="text-gray-700">DR Server 2 ↔ DR Server 1</span>
+                          <span className="text-gray-700">
+                            DR Server 2 ↔ DR Server 1
+                          </span>
                           <div className="flex items-center space-x-1 ml-2">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-green-600 font-medium text-xs">Connected</span>
+                            <span className="text-green-600 font-medium text-xs">
+                              Connected
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -397,8 +496,6 @@ const Dashboard: React.FC = () => {
                   </div>
                 </div>
               </div>
-
-
             </div>
           </div>
         </div>
@@ -410,7 +507,9 @@ const Dashboard: React.FC = () => {
               <RefreshCw className="h-5 w-5 mr-2 text-green-600" />
               Replication Status
             </h3>
-            <p className="text-gray-600 text-sm mt-1">Data replication status across all servers</p>
+            <p className="text-gray-600 text-sm mt-1">
+              Data replication status across all servers
+            </p>
           </div>
           <div className="p-4">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -419,7 +518,9 @@ const Dashboard: React.FC = () => {
                   <span className="font-medium text-gray-700">DC Server 2</span>
                   <div className="flex items-center space-x-1">
                     <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-green-600 font-semibold text-sm">Success</span>
+                    <span className="text-green-600 font-semibold text-sm">
+                      Success
+                    </span>
                   </div>
                 </div>
                 <div className="space-y-2 text-sm">
@@ -439,7 +540,9 @@ const Dashboard: React.FC = () => {
                   <span className="font-medium text-gray-700">DR Server 1</span>
                   <div className="flex items-center space-x-1">
                     <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-green-600 font-semibold text-sm">Success</span>
+                    <span className="text-green-600 font-semibold text-sm">
+                      Success
+                    </span>
                   </div>
                 </div>
                 <div className="space-y-2 text-sm">
@@ -459,7 +562,9 @@ const Dashboard: React.FC = () => {
                   <span className="font-medium text-gray-700">DR Server 2</span>
                   <div className="flex items-center space-x-1">
                     <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-green-600 font-semibold text-sm">Success</span>
+                    <span className="text-green-600 font-semibold text-sm">
+                      Success
+                    </span>
                   </div>
                 </div>
                 <div className="space-y-2 text-sm">
@@ -481,12 +586,20 @@ const Dashboard: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {servers.map((server) => {
             const colors = getColorClasses(server.color);
-            const diskUsagePercent = getUsagePercentage(server.diskUsed, server.diskTotal);
-            
+            const diskUsagePercent = getUsagePercentage(
+              server.diskUsed,
+              server.diskTotal,
+            );
+
             return (
-              <div key={server.id} className={`bg-white rounded-lg border-2 ${colors.cardBorder} shadow-lg hover:shadow-xl transition-all duration-300`}>
+              <div
+                key={server.id}
+                className={`bg-white rounded-lg border-2 ${colors.cardBorder} shadow-lg hover:shadow-xl transition-all duration-300`}
+              >
                 {/* Server Header */}
-                <div className={`${colors.headerBg} text-white p-4 rounded-t-lg`}>
+                <div
+                  className={`${colors.headerBg} text-white p-4 rounded-t-lg`}
+                >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
                       <div className={`${colors.lightBg} p-2 rounded-lg`}>
@@ -494,11 +607,15 @@ const Dashboard: React.FC = () => {
                       </div>
                       <div>
                         <h3 className="text-lg font-bold">{server.name}</h3>
-                        <p className="text-white/90 font-mono text-sm">{server.ip}</p>
+                        <p className="text-white/90 font-mono text-sm">
+                          {server.ip}
+                        </p>
                       </div>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <div className={`${colors.dot} w-3 h-3 rounded-full ${server.statusIndicator}`}></div>
+                      <div
+                        className={`${colors.dot} w-3 h-3 rounded-full ${server.statusIndicator}`}
+                      ></div>
                       <div className="bg-white/20 p-1 rounded">
                         {server.icon}
                       </div>
@@ -513,20 +630,23 @@ const Dashboard: React.FC = () => {
 
                 {/* Server Details */}
                 <div className="p-4 space-y-4">
-
                   {/* Disk Usage */}
-                  <div className={`${colors.bg} border ${colors.border} rounded-lg p-3`}>
+                  <div
+                    className={`${colors.bg} border ${colors.border} rounded-lg p-3`}
+                  >
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center space-x-2">
                         <HardDrive className={`h-4 w-4 ${colors.accent}`} />
-                        <span className="font-medium text-gray-700">Disk Usage</span>
+                        <span className="font-medium text-gray-700">
+                          Disk Usage
+                        </span>
                       </div>
                       <span className="text-xs text-gray-600">
                         {server.diskFree} GB free of {server.diskTotal} GB
                       </span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
+                      <div
                         className={`${colors.progress} h-2 rounded-full transition-all duration-300`}
                         style={{ width: `${diskUsagePercent}%` }}
                       ></div>
@@ -537,29 +657,35 @@ const Dashboard: React.FC = () => {
                   </div>
 
                   {/* Repository Details */}
-                  <div className={`${colors.bg} border ${colors.border} rounded-lg p-3`}>
+                  <div
+                    className={`${colors.bg} border ${colors.border} rounded-lg p-3`}
+                  >
                     <div className="flex items-center space-x-2 mb-3">
                       <Database className={`h-4 w-4 ${colors.accent}`} />
-                      <span className="font-medium text-gray-700">Repository Status</span>
+                      <span className="font-medium text-gray-700">
+                        Repository Status
+                      </span>
                     </div>
                     <div className="space-y-2">
-                      {Object.entries(server.repositoryDetails).map(([key, value]) => (
-                        <div key={key} className="flex justify-between items-center">
-                          <span className="text-sm text-gray-600 capitalize">
-                            {key.replace(/([A-Z])/g, ' $1').trim()}
-                          </span>
-                          <span className={`${colors.accent} font-semibold text-xs bg-white px-2 py-1 rounded border`}>
-                            {value}
-                          </span>
-                        </div>
-                      ))}
+                      {Object.entries(server.repositoryDetails).map(
+                        ([key, value]) => (
+                          <div
+                            key={key}
+                            className="flex justify-between items-center"
+                          >
+                            <span className="text-sm text-gray-600 capitalize">
+                              {key.replace(/([A-Z])/g, " $1").trim()}
+                            </span>
+                            <span
+                              className={`${colors.accent} font-semibold text-xs bg-white px-2 py-1 rounded border`}
+                            >
+                              {value}
+                            </span>
+                          </div>
+                        ),
+                      )}
                     </div>
                   </div>
-
-
-
-
-
                 </div>
               </div>
             );
@@ -568,7 +694,6 @@ const Dashboard: React.FC = () => {
 
         {/* Global Settings */}
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          
           {/* Agent DS Update Status */}
           <div className="bg-white rounded-lg border border-gray-200 shadow-lg">
             <div className="border-b border-gray-100 p-4">
@@ -576,17 +701,25 @@ const Dashboard: React.FC = () => {
                 <Users className="h-5 w-5 mr-2 text-blue-600" />
                 Agent DS Update Status
               </h3>
-              <p className="text-gray-600 text-sm mt-1">Desktop agents update status across the infrastructure</p>
+              <p className="text-gray-600 text-sm mt-1">
+                Desktop agents update status across the infrastructure
+              </p>
             </div>
             <div className="p-4 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold text-blue-600 mb-1">256</div>
+                  <div className="text-2xl font-bold text-blue-600 mb-1">
+                    256
+                  </div>
                   <div className="text-sm text-gray-600">Total Agents</div>
                 </div>
                 <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
-                  <div className="text-2xl font-bold text-green-600 mb-1">248</div>
-                  <div className="text-sm text-gray-600">Updated Successfully</div>
+                  <div className="text-2xl font-bold text-green-600 mb-1">
+                    248
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Updated Successfully
+                  </div>
                 </div>
               </div>
 
@@ -596,13 +729,18 @@ const Dashboard: React.FC = () => {
                   <span>96.9%</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
-                  <div className="bg-green-500 h-2 rounded-full" style={{width: '96.9%'}}></div>
+                  <div
+                    className="bg-green-500 h-2 rounded-full"
+                    style={{ width: "96.9%" }}
+                  ></div>
                 </div>
               </div>
               <div className="bg-gray-50 rounded-lg p-3">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-gray-600">Last Update Check:</span>
-                  <span className="text-gray-800 font-medium">2 minutes ago</span>
+                  <span className="text-gray-800 font-medium">
+                    2 minutes ago
+                  </span>
                 </div>
               </div>
             </div>
@@ -625,17 +763,19 @@ const Dashboard: React.FC = () => {
               </p>
               <div className="space-y-2">
                 <div className="bg-gray-50 border rounded p-2">
-                  <p className="font-mono text-gray-800 text-sm">admin@manage-engine.com</p>
+                  <p className="font-mono text-gray-800 text-sm">
+                    admin@manage-engine.com
+                  </p>
                 </div>
                 <div className="bg-gray-50 border rounded p-2">
-                  <p className="font-mono text-gray-800 text-sm">supervisor.change@domain.com</p>
+                  <p className="font-mono text-gray-800 text-sm">
+                    supervisor.change@domain.com
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
-
       </div>
     </div>
   );
