@@ -2006,7 +2006,32 @@ export default function FailoverConfig() {
                   </div>
                 )}
 
-                {/* Other steps (Server status) */}
+                {/* Dashboard Access after all pull steps are completed */}
+                {pullSteps.length > 0 && pullSteps.every((step) => step.status === "completed") && (
+                  <div className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+                    <div className="text-center">
+                      <div className="mb-4">
+                        <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-3" />
+                        <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                          Failover Activation Complete!
+                        </h3>
+                        <p className="text-gray-600">
+                          All integration and file pull operations have been completed successfully.
+                          Your failover system is now ready.
+                        </p>
+                      </div>
+                      <button
+                        onClick={() => (window.location.href = "/dashboard")}
+                        className="bg-green-600 hover:bg-green-700 text-white py-3 px-8 rounded-lg font-medium transition-colors flex items-center gap-3 shadow-lg mx-auto"
+                      >
+                        <Monitor className="w-5 h-5" />
+                        Access Dashboard
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Other steps */}
                 {otherSteps.map((step, index) => (
                   <div
                     key={step.id}
