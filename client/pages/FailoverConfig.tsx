@@ -880,22 +880,15 @@ export default function FailoverConfig() {
                               type="text"
                               placeholder="IP Address"
                               value={formData.secondaryServerIP}
-                              onChange={(e) =>
-                                handleSecondaryIPChange(e.target.value)
-                              }
-                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                              disabled
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                             />
                             <input
                               type="text"
                               placeholder="FQDN"
                               value={formData.secondaryFQDN}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  secondaryFQDN: e.target.value,
-                                })
-                              }
-                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                              disabled
+                              className="w-full px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                             />
                           </div>
                         </div>
