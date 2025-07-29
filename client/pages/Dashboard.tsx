@@ -36,7 +36,7 @@ const Dashboard: React.FC = () => {
   const servers = [
     {
       id: 'primary',
-      name: 'Primary Server',
+      name: 'DC Server 1',
       ip: '192.168.1.10',
       status: 'Active',
       color: 'green',
@@ -50,11 +50,13 @@ const Dashboard: React.FC = () => {
       repositoryDetails: {
         patchStore: 'Successful',
         softwareRepository: 'Reachable'
-      }
+      },
+      isPrimary: true,
+      connectedServers: ['DC Server 2', 'DR Server 1', 'DR Server 2']
     },
     {
       id: 'secondary',
-      name: 'Secondary Server',
+      name: 'DC Server 2',
       ip: '192.168.1.11',
       status: 'Active',
       color: 'blue',
@@ -68,11 +70,14 @@ const Dashboard: React.FC = () => {
       repositoryDetails: {
         patchStore: 'Successful',
         softwareRepository: 'Reachable'
-      }
+      },
+      isPrimary: false,
+      lastReplication: '2 minutes ago',
+      replicationStatus: 'Success'
     },
     {
       id: 'backup',
-      name: 'Backup Server',
+      name: 'DR Server 1',
       ip: '192.168.1.12',
       status: 'Standby',
       color: 'yellow',
@@ -86,11 +91,14 @@ const Dashboard: React.FC = () => {
       repositoryDetails: {
         patchStore: 'Ready',
         softwareRepository: 'Synced'
-      }
+      },
+      isPrimary: false,
+      lastReplication: '5 minutes ago',
+      replicationStatus: 'Success'
     },
     {
       id: 'archive',
-      name: 'Archive Server',
+      name: 'DR Server 2',
       ip: '192.168.1.13',
       status: 'Storage',
       color: 'purple',
@@ -104,7 +112,10 @@ const Dashboard: React.FC = () => {
       repositoryDetails: {
         archiveStore: 'Active',
         backupRepository: 'Available'
-      }
+      },
+      isPrimary: false,
+      lastReplication: '3 minutes ago',
+      replicationStatus: 'Success'
     }
   ];
 
