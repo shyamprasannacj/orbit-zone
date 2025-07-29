@@ -1515,11 +1515,13 @@ export default function FailoverConfig() {
 
   const handleContinueConfirm = () => {
     setShowContinueConfirm(false);
+    setServerPhase("completed");
     setActivationSteps((prev) =>
       prev.map((step) =>
-        step.id === 1 ? { ...step, status: "completed" } : step,
+        step.id === 3 ? { ...step, status: "completed" } : step,
       ),
     );
+    setShowDashboard(true);
   };
 
   const startActivationProcess = async () => {
