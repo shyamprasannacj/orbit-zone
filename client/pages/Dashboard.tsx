@@ -808,6 +808,167 @@ const Dashboard: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Time Synchronization */}
+        <div className="mt-6 bg-white rounded-lg shadow-lg border border-gray-200">
+          <div className="border-b border-gray-100 p-4">
+            <h3 className="text-lg font-bold text-gray-800 flex items-center">
+              <Clock className="h-5 w-5 mr-2 text-green-600" />
+              Time Synchronization
+            </h3>
+            <p className="text-gray-600 text-sm mt-1">
+              System time synchronization status across all nodes
+            </p>
+          </div>
+          <div className="p-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {/* DC Servers Time Sync */}
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                <div className="flex items-center space-x-2 mb-4">
+                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                  <h4 className="font-medium text-green-700">
+                    DC Servers Synchronization
+                  </h4>
+                </div>
+                <div className="space-y-3">
+                  <div className="bg-white border border-green-200 rounded-lg p-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-medium text-gray-700">DC Server 1</span>
+                      <div className="flex items-center space-x-1">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-green-600 font-semibold text-sm">
+                          Synchronized
+                        </span>
+                      </div>
+                    </div>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">NTP Server:</span>
+                        <span className="text-gray-800">pool.ntp.org</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Time Drift:</span>
+                        <span className="text-green-600 font-medium">±0.02ms</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Last Sync:</span>
+                        <span className="text-gray-800">30 seconds ago</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-green-200 rounded-lg p-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-medium text-gray-700">DC Server 2</span>
+                      <div className="flex items-center space-x-1">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-green-600 font-semibold text-sm">
+                          Synchronized
+                        </span>
+                      </div>
+                    </div>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">NTP Server:</span>
+                        <span className="text-gray-800">pool.ntp.org</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Time Drift:</span>
+                        <span className="text-green-600 font-medium">±0.05ms</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Last Sync:</span>
+                        <span className="text-gray-800">45 seconds ago</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* DR Servers Time Sync */}
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                <div className="flex items-center space-x-2 mb-4">
+                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                  <h4 className="font-medium text-green-700">
+                    DR Servers Synchronization
+                  </h4>
+                </div>
+                <div className="space-y-3">
+                  <div className="bg-white border border-green-200 rounded-lg p-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-medium text-gray-700">DR Server 1</span>
+                      <div className="flex items-center space-x-1">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-green-600 font-semibold text-sm">
+                          Synchronized
+                        </span>
+                      </div>
+                    </div>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">NTP Server:</span>
+                        <span className="text-gray-800">pool.ntp.org</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Time Drift:</span>
+                        <span className="text-green-600 font-medium">±0.03ms</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Last Sync:</span>
+                        <span className="text-gray-800">1 minute ago</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-green-200 rounded-lg p-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-medium text-gray-700">DR Server 2</span>
+                      <div className="flex items-center space-x-1">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-green-600 font-semibold text-sm">
+                          Synchronized
+                        </span>
+                      </div>
+                    </div>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">NTP Server:</span>
+                        <span className="text-gray-800">pool.ntp.org</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Time Drift:</span>
+                        <span className="text-green-600 font-medium">±0.01ms</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Last Sync:</span>
+                        <span className="text-gray-800">20 seconds ago</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Overall Synchronization Status */}
+            <div className="mt-4 bg-green-50 border border-green-200 rounded-lg p-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <div className="bg-green-500 p-2 rounded-full">
+                    <CheckCircle className="h-5 w-5 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-green-700">All Nodes Synchronized</h4>
+                    <p className="text-green-600 text-sm">Maximum time drift: ±0.05ms • Network time protocol active</p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-lg font-bold text-green-600">4/4</div>
+                  <div className="text-xs text-green-600">Nodes Online</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
