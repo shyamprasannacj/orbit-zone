@@ -1606,7 +1606,7 @@ export default function FailoverConfig() {
     setServerPhase("completed");
     const steps = getActivationSteps();
     const statusStep = steps.find((step) =>
-      step.title.includes("Secondary server status"),
+      step.title.includes("Server status"),
     );
     if (statusStep) {
       setActivationSteps((prev) =>
@@ -1658,7 +1658,7 @@ export default function FailoverConfig() {
       step.title.includes("Pull files by"),
     );
     const statusStep = steps.find((step) =>
-      step.title.includes("Secondary server status"),
+      step.title.includes("Server status"),
     );
 
     // Start all Run Integration exe steps in parallel
