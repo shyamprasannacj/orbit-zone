@@ -1302,13 +1302,8 @@ export default function FailoverConfig() {
                     type="text"
                     placeholder="e.g., 192.168.1.100"
                     value={formData.primaryServerIP}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        primaryServerIP: e.target.value,
-                      })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                    disabled
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                   />
                 </div>
 
@@ -1320,10 +1315,8 @@ export default function FailoverConfig() {
                     type="text"
                     placeholder="e.g., primary.company.com"
                     value={formData.primaryFQDN}
-                    onChange={(e) =>
-                      setFormData({ ...formData, primaryFQDN: e.target.value })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                    disabled
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                   />
                 </div>
 
@@ -1336,8 +1329,8 @@ export default function FailoverConfig() {
                     type="text"
                     placeholder="e.g., 192.168.1.101"
                     value={formData.secondaryServerIP}
-                    onChange={(e) => handleSecondaryIPChange(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                    disabled
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                   />
                 </div>
 
@@ -1349,13 +1342,8 @@ export default function FailoverConfig() {
                     type="text"
                     placeholder="e.g., secondary.company.com"
                     value={formData.secondaryFQDN}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        secondaryFQDN: e.target.value,
-                      })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                    disabled
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                   />
                 </div>
 
