@@ -284,37 +284,141 @@ const Dashboard: React.FC = () => {
             <p className="text-gray-600 text-sm mt-1">Inter-server connectivity status across all nodes</p>
           </div>
           <div className="p-4">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {servers.map((server) => (
-                <div key={server.id} className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-2">
-                      <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
-                      <span className="font-medium text-blue-700">{server.name}</span>
-                      <span className="text-xs text-blue-600 bg-white px-2 py-1 rounded border">
-                        {server.reachability}
-                      </span>
-                    </div>
+            <div className="space-y-3">
+              {/* Horizontal Connection Display */}
+              <div className="flex flex-wrap gap-2">
+                <div className="flex items-center bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+                  <span className="text-sm text-gray-700">DC Server 1 ↔ DC Server 2</span>
+                  <div className="flex items-center space-x-1 ml-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span className="text-green-600 font-medium text-xs">Connected</span>
                   </div>
-
-                  {server.connectedServers && (
-                    <div className="space-y-2">
-                      <span className="text-xs text-blue-600 font-medium">Connected to:</span>
-                      <div className="space-y-1">
-                        {server.connectedServers.map((connectedServer, index) => (
-                          <div key={index} className="flex items-center justify-between text-xs bg-white rounded p-2 border">
-                            <span className="text-gray-700">{server.name} ↔ {connectedServer}</span>
-                            <div className="flex items-center space-x-1">
-                              <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
-                              <span className="text-green-600 font-medium">Connected</span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                 </div>
-              ))}
+                <div className="flex items-center bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+                  <span className="text-sm text-gray-700">DC Server 1 ��� DR Server 1</span>
+                  <div className="flex items-center space-x-1 ml-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span className="text-green-600 font-medium text-xs">Connected</span>
+                  </div>
+                </div>
+                <div className="flex items-center bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+                  <span className="text-sm text-gray-700">DC Server 1 ↔ DR Server 2</span>
+                  <div className="flex items-center space-x-1 ml-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span className="text-green-600 font-medium text-xs">Connected</span>
+                  </div>
+                </div>
+                <div className="flex items-center bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+                  <span className="text-sm text-gray-700">DC Server 2 ↔ DR Server 1</span>
+                  <div className="flex items-center space-x-1 ml-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span className="text-green-600 font-medium text-xs">Connected</span>
+                  </div>
+                </div>
+                <div className="flex items-center bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+                  <span className="text-sm text-gray-700">DC Server 2 ↔ DR Server 2</span>
+                  <div className="flex items-center space-x-1 ml-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span className="text-green-600 font-medium text-xs">Connected</span>
+                  </div>
+                </div>
+                <div className="flex items-center bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+                  <span className="text-sm text-gray-700">DR Server 1 ↔ DR Server 2</span>
+                  <div className="flex items-center space-x-1 ml-3">
+                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span className="text-green-600 font-medium text-xs">Connected</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Server Status Summary */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+                {servers.map((server) => (
+                  <div key={server.id} className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-center">
+                    <div className="flex items-center justify-center space-x-2 mb-1">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                      <span className="font-medium text-blue-700 text-sm">{server.name}</span>
+                    </div>
+                    <span className="text-xs text-blue-600 bg-white px-2 py-1 rounded border">
+                      {server.reachability}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Replication Status */}
+        <div className="mb-6 bg-white rounded-lg shadow-lg border border-gray-200">
+          <div className="border-b border-gray-100 p-4">
+            <h3 className="text-lg font-bold text-gray-800 flex items-center">
+              <RefreshCw className="h-5 w-5 mr-2 text-green-600" />
+              Replication Status
+            </h3>
+            <p className="text-gray-600 text-sm mt-1">Data replication status across all servers</p>
+          </div>
+          <div className="p-4">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-medium text-gray-700">DC Server 2</span>
+                  <div className="flex items-center space-x-1">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span className="text-green-600 font-semibold text-sm">Success</span>
+                  </div>
+                </div>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Source:</span>
+                    <span className="text-gray-800">DC Server 1</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Last sync:</span>
+                    <span className="text-gray-800">2 minutes ago</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-medium text-gray-700">DR Server 1</span>
+                  <div className="flex items-center space-x-1">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span className="text-green-600 font-semibold text-sm">Success</span>
+                  </div>
+                </div>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Source:</span>
+                    <span className="text-gray-800">DC Server 1</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Last sync:</span>
+                    <span className="text-gray-800">5 minutes ago</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-medium text-gray-700">DR Server 2</span>
+                  <div className="flex items-center space-x-1">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span className="text-green-600 font-semibold text-sm">Success</span>
+                  </div>
+                </div>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Source:</span>
+                    <span className="text-gray-800">DC Server 1</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Last sync:</span>
+                    <span className="text-gray-800">3 minutes ago</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -398,30 +502,7 @@ const Dashboard: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Replication Status for Non-Primary Servers */}
-                  {!server.isPrimary && (
-                    <div className={`${colors.bg} border ${colors.border} rounded-lg p-3`}>
-                      <div className="flex items-center space-x-2 mb-2">
-                        <RefreshCw className={`h-4 w-4 ${colors.accent}`} />
-                        <span className="font-medium text-gray-700">Replication Status</span>
-                      </div>
-                      <div className="space-y-2">
-                        <div className="flex justify-between items-center">
-                          <span className="text-sm text-gray-600">Replicated from DC Server 1</span>
-                          <div className="flex items-center space-x-1">
-                            <CheckCircle className="h-3 w-3 text-green-600" />
-                            <span className={`${colors.accent} font-semibold text-xs`}>{server.replicationStatus}</span>
-                          </div>
-                        </div>
-                        <div className="flex justify-between items-center">
-                          <span className="text-sm text-gray-600">Last replication</span>
-                          <span className="text-xs text-gray-700 bg-white px-2 py-1 rounded border">
-                            {server.lastReplication}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  )}
+
 
 
 
