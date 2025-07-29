@@ -1554,6 +1554,7 @@ export default function FailoverConfig() {
   >("starting");
 
   const [activationStarted, setActivationStarted] = useState(false);
+  const [runExeStarted, setRunExeStarted] = useState(false);
 
   const handleIgnoreZombieAgents = () => {
     setShowIgnoreZombies(false);
