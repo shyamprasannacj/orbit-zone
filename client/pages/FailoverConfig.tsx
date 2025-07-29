@@ -42,17 +42,17 @@ interface PrerequisiteItem {
 export default function FailoverConfig() {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
-    primaryServerIP: "",
-    secondaryServerIP: "",
-    virtualIP: "",
-    virtualIP2: "",
-    emailAddress: "",
-    primaryFQDN: "",
-    secondaryFQDN: "",
-    server3IP: "",
-    server3FQDN: "",
-    server4IP: "",
-    server4FQDN: "",
+    primaryServerIP: "192.168.1.100",
+    secondaryServerIP: "192.168.1.101",
+    virtualIP: "192.168.1.150",
+    virtualIP2: "192.168.1.151",
+    emailAddress: "admin@company.com",
+    primaryFQDN: "primary.company.com",
+    secondaryFQDN: "secondary.company.com",
+    server3IP: "192.168.1.102",
+    server3FQDN: "third.company.com",
+    server4IP: "192.168.1.103",
+    server4FQDN: "fourth.company.com",
   });
 
   const [subnetConfiguration, setSubnetConfiguration] = useState<
