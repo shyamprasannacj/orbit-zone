@@ -1310,11 +1310,34 @@ export default function PreCheck() {
                               </div>
                             )}
 
-                          {step.details && (
+                          {step.details && step.details !== "setup-completed" && (
                             <div className="text-sm text-gray-700 bg-white p-2 rounded border mt-2">
                               {step.details}
                             </div>
                           )}
+
+                          {/* Special UI for completed start-server step */}
+                          {step.id === "start-server" &&
+                            step.status === "completed" &&
+                            step.details === "setup-completed" && (
+                              <div className="mt-4 text-center">
+                                <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
+                                  <div className="flex items-center justify-center gap-2 mb-2">
+                                    <CheckCircle className="w-5 h-5 text-green-600" />
+                                    <span className="text-green-800 font-medium">
+                                      Secondary Server Setup Complete!
+                                    </span>
+                                  </div>
+                                  <p className="text-green-700 text-sm">
+                                    Your secondary server is now running and ready to use.
+                                  </p>
+                                </div>
+                                <button className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium flex items-center gap-2 mx-auto transition-colors shadow-lg">
+                                  <Monitor className="w-5 h-5" />
+                                  Access Dashboard
+                                </button>
+                              </div>
+                            )}
                         </div>
                       </div>
                     </div>
