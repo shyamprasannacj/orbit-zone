@@ -1514,6 +1514,15 @@ export default function FailoverConfig() {
 
   const [activationStarted, setActivationStarted] = useState(false);
 
+  const handleIgnoreZombieAgents = () => {
+    setShowIgnoreZombies(false);
+    setActivationSteps((prev) =>
+      prev.map((step) =>
+        step.id === 1 ? { ...step, status: "completed" } : step,
+      ),
+    );
+  };
+
   const startActivationProcess = async () => {
     setActivationStarted(true);
 
