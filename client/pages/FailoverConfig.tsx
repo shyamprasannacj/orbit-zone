@@ -705,20 +705,7 @@ export default function FailoverConfig() {
       });
     }
 
-    // Add "Server status" step (common for all configurations)
-    const statusStepId = steps.length + 1;
-    steps.push({
-      id: statusStepId,
-      title: "Server status",
-      description: "Starting server processes",
-      status: "pending" as
-        | "pending"
-        | "running"
-        | "completed"
-        | "pulling"
-        | "success",
-      icon: <CheckCircle className="w-5 h-5" />,
-    });
+
 
     return steps;
   };
