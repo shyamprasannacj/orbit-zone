@@ -1644,9 +1644,6 @@ export default function FailoverConfig() {
     const pullSteps = steps.filter((step) =>
       step.title.includes("Pull files by"),
     );
-    const statusStep = steps.find((step) =>
-      step.title.includes("Server status"),
-    );
 
     // Start all Run Integration exe steps in parallel
     if (integrationSteps.length > 0) {
