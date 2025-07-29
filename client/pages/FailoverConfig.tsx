@@ -120,6 +120,11 @@ export default function FailoverConfig() {
 
   // Add state for number of servers and slide animation
   const [numServers, setNumServers] = useState(2);
+
+  // Update activation steps when number of servers changes
+  React.useEffect(() => {
+    setActivationSteps(getActivationSteps());
+  }, [numServers]);
   const [isSliding, setIsSliding] = useState(false);
   const [slideDirection, setSlideDirection] = useState("next");
 
@@ -1448,46 +1453,56 @@ export default function FailoverConfig() {
     </div>
   );
 
-  const [activationSteps, setActivationSteps] = useState([
-    {
-      id: 1,
-      title: "Run Integration exe",
-      description: "Executing integration process on the failover server",
-      status: "pending" as
-        | "pending"
-        | "running"
-        | "completed"
-        | "pulling"
-        | "success",
-      icon: <Play className="w-5 h-5" />,
-    },
-    {
-      id: 2,
+  // Dynamic activation steps based on number of servers
+  const getActivationSteps = () => {
+    const steps = [];
+
+    // Add multiple "Run Integration exe" steps based on server count
+    if (numServers >= 3) {
+      for (let i = 1; i <= (numServers === 3 ? 2 : 3); i++) {
+        steps.push({
+          id: i,
+          title: `Run Integration exe ${i}`,
+          description: `Executing integration process on ${i === 1 ? 'secondary' : i === 2 ? 'disaster recovery' : 'disaster recovery 2'} server`,
+          status: "pending" as "pending" | "running" | "completed" | "pulling" | "success",
+          icon: <Play className="w-5 h-5" />,
+        });
+      }
+    } else {
+      // For 2 servers, keep the original single step
+      steps.push({
+        id: 1,
+        title: "Run Integration exe",
+        description: "Executing integration process on the failover server",
+        status: "pending" as "pending" | "running" | "completed" | "pulling" | "success",
+        icon: <Play className="w-5 h-5" />,
+      });
+    }
+
+    // Add "Pull server files from primary" step
+    const pullStepId = steps.length + 1;
+    steps.push({
+      id: pullStepId,
       title: "Pull server files from primary",
-      description:
-        "Downloading configuration and data files from primary server",
-      status: "pending" as
-        | "pending"
-        | "running"
-        | "completed"
-        | "pulling"
-        | "success",
+      description: "Downloading configuration and data files from primary server",
+      status: "pending" as "pending" | "running" | "completed" | "pulling" | "success",
       icon: <FolderOpen className="w-5 h-5" />,
-    },
-    {
-      id: 3,
+    });
+
+    // Add "Secondary server status" step (common for all configurations)
+    const statusStepId = steps.length + 1;
+    steps.push({
+      id: statusStepId,
       title: "Secondary server status",
-      description:
-        "Starting server and waiting for agents to update their details",
-      status: "pending" as
-        | "pending"
-        | "running"
-        | "completed"
-        | "pulling"
-        | "success",
+      description: "Starting server and waiting for agents to update their details",
+      status: "pending" as "pending" | "running" | "completed" | "pulling" | "success",
       icon: <CheckCircle className="w-5 h-5" />,
-    },
-  ]);
+    });
+
+    return steps;
+  };
+
+  const [activationSteps, setActivationSteps] = useState(getActivationSteps());
 
   const [integrationMessage, setIntegrationMessage] = useState<string>("");
   const [showActionRequired, setShowActionRequired] = useState(false);
@@ -1510,111 +1525,144 @@ export default function FailoverConfig() {
 
   const handleIgnoreZombieAgents = () => {
     setShowIgnoreZombies(false);
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 1 ? { ...step, status: "completed" } : step,
-      ),
-    );
+    const steps = getActivationSteps();
+    const firstIntegrationStep = steps.find(step => step.title.includes('Run Integration exe'));
+    if (firstIntegrationStep) {
+      setActivationSteps((prev) =>
+        prev.map((step) =>
+          step.id === firstIntegrationStep.id ? { ...step, status: "completed" } : step,
+        ),
+      );
+    }
   };
 
   const handleContinueConfirm = () => {
     setShowContinueConfirm(false);
     setServerPhase("completed");
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 3 ? { ...step, status: "completed" } : step,
-      ),
-    );
+    const steps = getActivationSteps();
+    const statusStep = steps.find(step => step.title.includes('Secondary server status'));
+    if (statusStep) {
+      setActivationSteps((prev) =>
+        prev.map((step) =>
+          step.id === statusStep.id ? { ...step, status: "completed" } : step,
+        ),
+      );
+    }
     setShowDashboard(true);
   };
 
   const startActivationProcess = async () => {
     setActivationStarted(true);
+    const steps = getActivationSteps();
+    const integrationSteps = steps.filter(step => step.title.includes('Run Integration exe'));
+    const pullStep = steps.find(step => step.title.includes('Pull server files'));
+    const statusStep = steps.find(step => step.title.includes('Secondary server status'));
 
-    // Step 1: Run Integration exe - show action required
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 1 ? { ...step, status: "running" } : step,
-      ),
-    );
-    setShowActionRequired(true);
+    // Process all Run Integration exe steps sequentially
+    for (const integrationStep of integrationSteps) {
+      // Start this integration step
+      setActivationSteps((prev) =>
+        prev.map((step) =>
+          step.id === integrationStep.id ? { ...step, status: "running" } : step,
+        ),
+      );
 
-    await new Promise((resolve) => setTimeout(resolve, 8000));
-    setActionCompleted(true);
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 1 ? { ...step, status: "completed" } : step,
-      ),
-    );
+      // Show action required for first integration step only
+      if (integrationStep.id === 1) {
+        setShowActionRequired(true);
+      }
 
-    // Step 2: Pull server files from primary
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 2 ? { ...step, status: "running" } : step,
-      ),
-    );
+      await new Promise((resolve) => setTimeout(resolve, 8000));
 
-    // Animate progress bar from 0% to 100%
-    setProgressPercentage(0);
-    const progressInterval = setInterval(() => {
-      setProgressPercentage((prev) => {
-        if (prev >= 100) {
-          clearInterval(progressInterval);
-          return 100;
-        }
-        return prev + 2;
-      });
-    }, 80); // Updates every 80ms to reach 100% in 4 seconds
+      if (integrationStep.id === 1) {
+        setActionCompleted(true);
+      }
 
-    await new Promise((resolve) => setTimeout(resolve, 4000));
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 2 ? { ...step, status: "completed" } : step,
-      ),
-    );
+      // Complete this integration step
+      setActivationSteps((prev) =>
+        prev.map((step) =>
+          step.id === integrationStep.id ? { ...step, status: "completed" } : step,
+        ),
+      );
 
-    // Step 3: Server started successfully - first start the server
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 3 ? { ...step, status: "running" } : step,
-      ),
-    );
-    setServerPhase("starting");
+      // Small delay between integration steps
+      if (integrationStep.id < integrationSteps.length) {
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+      }
+    }
 
-    await new Promise((resolve) => setTimeout(resolve, 3000));
+    // Pull server files from primary step
+    if (pullStep) {
+      setActivationSteps((prev) =>
+        prev.map((step) =>
+          step.id === pullStep.id ? { ...step, status: "running" } : step,
+        ),
+      );
 
-    // Now wait for agents to update
-    setServerPhase("waiting-agents");
+      // Animate progress bar from 0% to 100%
+      setProgressPercentage(0);
+      const progressInterval = setInterval(() => {
+        setProgressPercentage((prev) => {
+          if (prev >= 100) {
+            clearInterval(progressInterval);
+            return 100;
+          }
+          return prev + 2;
+        });
+      }, 80); // Updates every 80ms to reach 100% in 4 seconds
 
-    // Simulate agent updates over time
-    setAgentUpdateProgress(0);
-    setUpdatedAgents(0);
-    const agentUpdateInterval = setInterval(() => {
-      setUpdatedAgents((prev) => {
-        const increment = Math.floor(Math.random() * 8) + 2; // 2-9 agents per update
-        const newCount = Math.min(prev + increment, totalAgents - zombieAgents);
-        const progressPercent = (newCount / (totalAgents - zombieAgents)) * 100;
-        setAgentUpdateProgress(progressPercent);
+      await new Promise((resolve) => setTimeout(resolve, 4000));
+      setActivationSteps((prev) =>
+        prev.map((step) =>
+          step.id === pullStep.id ? { ...step, status: "completed" } : step,
+        ),
+      );
+    }
 
-        if (newCount >= totalAgents - zombieAgents) {
-          clearInterval(agentUpdateInterval);
-          setShowIgnoreZombies(true);
-        }
-        return newCount;
-      });
-    }, 800);
+    // Secondary server status step
+    if (statusStep) {
+      setActivationSteps((prev) =>
+        prev.map((step) =>
+          step.id === statusStep.id ? { ...step, status: "running" } : step,
+        ),
+      );
+      setServerPhase("starting");
 
-    await new Promise((resolve) => setTimeout(resolve, 12000));
-    clearInterval(agentUpdateInterval);
+      await new Promise((resolve) => setTimeout(resolve, 3000));
 
-    // Complete the step and show dashboard
-    setServerPhase("completed");
-    setActivationSteps((prev) =>
-      prev.map((step) =>
-        step.id === 3 ? { ...step, status: "completed" } : step,
-      ),
-    );
-    setShowDashboard(true);
+      // Now wait for agents to update
+      setServerPhase("waiting-agents");
+
+      // Simulate agent updates over time
+      setAgentUpdateProgress(0);
+      setUpdatedAgents(0);
+      const agentUpdateInterval = setInterval(() => {
+        setUpdatedAgents((prev) => {
+          const increment = Math.floor(Math.random() * 8) + 2; // 2-9 agents per update
+          const newCount = Math.min(prev + increment, totalAgents - zombieAgents);
+          const progressPercent = (newCount / (totalAgents - zombieAgents)) * 100;
+          setAgentUpdateProgress(progressPercent);
+
+          if (newCount >= totalAgents - zombieAgents) {
+            clearInterval(agentUpdateInterval);
+            setShowIgnoreZombies(true);
+          }
+          return newCount;
+        });
+      }, 800);
+
+      await new Promise((resolve) => setTimeout(resolve, 12000));
+      clearInterval(agentUpdateInterval);
+
+      // Complete the step and show dashboard
+      setServerPhase("completed");
+      setActivationSteps((prev) =>
+        prev.map((step) =>
+          step.id === statusStep.id ? { ...step, status: "completed" } : step,
+        ),
+      );
+      setShowDashboard(true);
+    }
 
     setIntegrationMessage(
       "Failover activation completed successfully! Dashboard access granted.",
@@ -1680,8 +1728,8 @@ export default function FailoverConfig() {
                   </div>
                   <p className="text-gray-600 text-sm">{step.description}</p>
 
-                  {/* Progress Bar for Step 2 */}
-                  {step.id === 2 &&
+                  {/* Progress Bar for Pull server files step */}
+                  {step.title.includes('Pull server files') &&
                     (step.status === "running" ||
                       step.status === "completed") && (
                       <div
@@ -1755,8 +1803,8 @@ export default function FailoverConfig() {
                       </div>
                     )}
 
-                  {/* Action Required for Step 1 */}
-                  {step.id === 1 && showActionRequired && (
+                  {/* Action Required for first Run Integration exe step */}
+                  {step.id === 1 && step.title.includes('Run Integration exe') && showActionRequired && (
                     <div
                       className={`mt-3 border rounded-lg p-4 transition-all duration-300 ${
                         actionCompleted
@@ -1808,8 +1856,8 @@ export default function FailoverConfig() {
                     </div>
                   )}
 
-                  {/* Server Status and Agent Update for Step 3 */}
-                  {step.id === 3 &&
+                  {/* Server Status and Agent Update for Secondary server status step */}
+                  {step.title.includes('Secondary server status') &&
                     (step.status === "running" ||
                       step.status === "completed") && (
                       <div
