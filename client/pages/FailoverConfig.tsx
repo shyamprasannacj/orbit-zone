@@ -1919,8 +1919,8 @@ export default function FailoverConfig() {
                     </div>
                   )}
 
-                  {/* Server Status for Step 3 */}
-                  {step.id === 3 &&
+                  {/* Server Status for Step 4 */}
+                  {step.id === 4 &&
                     (step.status === "running" ||
                       step.status === "completed") && (
                       <div
