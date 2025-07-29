@@ -1654,8 +1654,8 @@ export default function FailoverConfig() {
     const integrationSteps = steps.filter((step) =>
       step.title.includes("Run Integration exe"),
     );
-    const pullStep = steps.find((step) =>
-      step.title.includes("Pull server files"),
+    const pullSteps = steps.filter((step) =>
+      step.title.includes("Pull files by"),
     );
     const statusStep = steps.find((step) =>
       step.title.includes("Secondary server status"),
