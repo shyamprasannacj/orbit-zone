@@ -1892,7 +1892,7 @@ export default function FailoverConfig() {
                         <div className="flex items-center gap-2">
                           <CheckCircle className="w-5 h-5 text-green-600" />
                           <span className="font-medium text-green-800">
-                            All exe runs completed successfully
+                            Action Completed
                           </span>
                         </div>
                       </div>
