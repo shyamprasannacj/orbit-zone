@@ -1678,8 +1678,8 @@ export default function FailoverConfig() {
 
 
 
-                  {/* Progress Bar for Step 3 */}
-                  {step.id === 3 &&
+                  {/* Progress Bar for Step 2 */}
+                  {step.id === 2 &&
                     (step.status === "running" ||
                       step.status === "completed") && (
                       <div
