@@ -2198,44 +2198,21 @@ export default function FailoverConfig() {
                             </div>
                           )}
 
-                        {/* Server Status for Server status step */}
+                        {/* Dashboard Access for Server status step */}
                         {step.title.includes("Server status") &&
-                          (step.status === "running" ||
-                            step.status === "completed") && (
-                            <div
-                              className={`mt-3 rounded-lg p-4 ${
-                                step.status === "completed"
-                                  ? "bg-green-50 border border-green-200"
-                                  : "bg-blue-50 border border-blue-200"
-                              }`}
-                            >
-                              {step.status === "running" && (
-                                <>
-                                  <div className="flex items-center gap-2 mb-3">
-                                    <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                                    <span className="font-medium text-blue-800">
-                                      Starting server...
-                                    </span>
-                                  </div>
-                                  <p className="text-sm text-blue-700">
-                                    Initializing server services and configurations.
-                                  </p>
-                                </>
-                              )}
-
-                              {step.status === "completed" && (
-                                <>
-                                  <div className="flex items-center gap-2 mb-3">
-                                    <CheckCircle className="w-4 h-4 text-green-600" />
-                                    <span className="font-medium text-green-800">
-                                      Server started successfully
-                                    </span>
-                                  </div>
-                                  <p className="text-sm text-green-700">
-                                    Server is now operational and ready.
-                                  </p>
-                                </>
-                              )}
+                          step.status === "completed" && (
+                            <div className="mt-3 rounded-lg p-4 bg-green-50 border border-green-200">
+                              <div className="flex items-center justify-center">
+                                <button
+                                  onClick={() =>
+                                    (window.location.href = "/dashboard")
+                                  }
+                                  className="bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg font-medium transition-colors flex items-center gap-2 shadow-lg"
+                                >
+                                  <Monitor className="w-5 h-5" />
+                                  Access Dashboard
+                                </button>
+                              </div>
                             </div>
                           )}
                       </div>
