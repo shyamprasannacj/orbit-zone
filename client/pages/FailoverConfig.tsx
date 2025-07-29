@@ -1747,53 +1747,23 @@ export default function FailoverConfig() {
       await new Promise((resolve) => setTimeout(resolve, maxDelay + 4000));
     }
 
-    // Secondary server status step
+    // Server status step
     if (statusStep) {
       setActivationSteps((prev) =>
         prev.map((step) =>
           step.id === statusStep.id ? { ...step, status: "running" } : step,
         ),
       );
-      setServerPhase("starting");
 
+      // Wait for server to start
       await new Promise((resolve) => setTimeout(resolve, 3000));
 
-      // Now wait for agents to update
-      setServerPhase("waiting-agents");
-
-      // Simulate agent updates over time
-      setAgentUpdateProgress(0);
-      setUpdatedAgents(0);
-      const agentUpdateInterval = setInterval(() => {
-        setUpdatedAgents((prev) => {
-          const increment = Math.floor(Math.random() * 8) + 2; // 2-9 agents per update
-          const newCount = Math.min(
-            prev + increment,
-            totalAgents - zombieAgents,
-          );
-          const progressPercent =
-            (newCount / (totalAgents - zombieAgents)) * 100;
-          setAgentUpdateProgress(progressPercent);
-
-          if (newCount >= totalAgents - zombieAgents) {
-            clearInterval(agentUpdateInterval);
-            setShowIgnoreZombies(true);
-          }
-          return newCount;
-        });
-      }, 800);
-
-      await new Promise((resolve) => setTimeout(resolve, 12000));
-      clearInterval(agentUpdateInterval);
-
-      // Complete the step and show dashboard
-      setServerPhase("completed");
+      // Complete the step
       setActivationSteps((prev) =>
         prev.map((step) =>
           step.id === statusStep.id ? { ...step, status: "completed" } : step,
         ),
       );
-      setShowDashboard(true);
     }
 
     setIntegrationMessage(
