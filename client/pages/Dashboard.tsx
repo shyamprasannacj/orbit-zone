@@ -81,7 +81,7 @@ const Dashboard: React.FC = () => {
       name: "DR Server 1",
       ip: "192.168.1.12",
       status: "Standby",
-      color: "blue",
+      color: "purple",
       icon: <Pause className="h-3 w-3" />,
       statusIndicator: "",
       diskUsed: 59.7,
@@ -602,114 +602,165 @@ const Dashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Server Grid */}
+        {/* Server Status Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {servers.map((server) => {
-            const colors = getColorClasses(server.color);
-            const diskUsagePercent = getUsagePercentage(
-              server.diskUsed,
-              server.diskTotal,
-            );
-
-            return (
-              <div
-                key={server.id}
-                className={`bg-white rounded-lg border-2 ${colors.cardBorder} shadow-lg hover:shadow-xl transition-all duration-300`}
-              >
-                {/* Server Header */}
-                <div
-                  className={`${colors.headerBg} text-white p-4 rounded-t-lg`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <div className={`${colors.lightBg} p-2 rounded-lg`}>
-                        <Server className={`h-6 w-6 ${colors.accent}`} />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-bold">{server.name}</h3>
-                        <p className="text-white/90 font-mono text-sm">
-                          {server.ip}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <div
-                        className={`${colors.dot} w-3 h-3 rounded-full ${server.statusIndicator}`}
-                      ></div>
-                      <div className="bg-white/20 p-1 rounded">
-                        {server.icon}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-2">
-                    <span className="bg-white/20 px-3 py-1 rounded-full text-sm font-medium">
-                      Status: {server.status}
-                    </span>
-                  </div>
+          {/* DC Servers Group */}
+          <div className="bg-white rounded-lg border-2 border-blue-200 shadow-lg hover:shadow-xl transition-all duration-300">
+            {/* DC Group Header */}
+            <div className="bg-blue-600 text-white p-4 rounded-t-lg">
+              <div className="flex items-center space-x-3">
+                <div className="bg-blue-100 p-2 rounded-lg">
+                  <Server className="h-6 w-6 text-blue-600" />
                 </div>
+                <div>
+                  <h3 className="text-lg font-bold">Data Center (DC) Servers</h3>
+                  <p className="text-blue-100 text-sm">Primary infrastructure servers</p>
+                </div>
+              </div>
+            </div>
 
-                {/* Server Details */}
-                <div className="p-4 space-y-4">
-                  {/* Disk Usage */}
-                  <div
-                    className={`${colors.bg} border ${colors.border} rounded-lg p-3`}
-                  >
-                    <div className="flex items-center justify-between mb-2">
+            {/* DC Servers Content */}
+            <div className="p-4 space-y-4">
+              {servers.filter(server => server.name.includes('DC')).map((server) => {
+                const diskUsagePercent = getUsagePercentage(server.diskUsed, server.diskTotal);
+                return (
+                  <div key={server.id} className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center space-x-2">
-                        <HardDrive className={`h-4 w-4 ${colors.accent}`} />
-                        <span className="font-medium text-gray-700">
-                          Disk Usage
+                        <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                        <span className="font-semibold text-gray-800">{server.name}</span>
+                        <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">
+                          {server.status}
                         </span>
                       </div>
-                      <span className="text-xs text-gray-600">
-                        {server.diskFree} GB free of {server.diskTotal} GB
-                      </span>
+                      <span className="text-sm text-gray-600 font-mono">{server.ip}</span>
                     </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div
-                        className={`${colors.progress} h-2 rounded-full transition-all duration-300`}
-                        style={{ width: `${diskUsagePercent}%` }}
-                      ></div>
-                    </div>
-                    <div className="mt-1 text-xs text-gray-500">
-                      {diskUsagePercent.toFixed(1)}% used
-                    </div>
-                  </div>
 
-                  {/* Repository Details */}
-                  <div
-                    className={`${colors.bg} border ${colors.border} rounded-lg p-3`}
-                  >
-                    <div className="flex items-center space-x-2 mb-3">
-                      <Database className={`h-4 w-4 ${colors.accent}`} />
-                      <span className="font-medium text-gray-700">
-                        Repository Status
-                      </span>
+                    {/* Disk Usage */}
+                    <div className="mb-3">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center space-x-2">
+                          <HardDrive className="h-4 w-4 text-blue-600" />
+                          <span className="font-medium text-gray-700">Disk Usage</span>
+                        </div>
+                        <span className="text-xs text-gray-600">
+                          {server.diskFree} GB free of {server.diskTotal} GB
+                        </span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div
+                          className="bg-blue-500 h-2 rounded-full transition-all duration-300"
+                          style={{ width: `${diskUsagePercent}%` }}
+                        ></div>
+                      </div>
+                      <div className="mt-1 text-xs text-gray-500">
+                        {diskUsagePercent.toFixed(1)}% used
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      {Object.entries(server.repositoryDetails).map(
-                        ([key, value]) => (
-                          <div
-                            key={key}
-                            className="flex justify-between items-center"
-                          >
+
+                    {/* Repository Status */}
+                    <div className="bg-white border border-blue-200 rounded-lg p-3">
+                      <div className="flex items-center space-x-2 mb-3">
+                        <Database className="h-4 w-4 text-blue-600" />
+                        <span className="font-medium text-gray-700">Repository Status</span>
+                      </div>
+                      <div className="space-y-2">
+                        {Object.entries(server.repositoryDetails).map(([key, value]) => (
+                          <div key={key} className="flex justify-between items-center">
                             <span className="text-sm text-gray-600 capitalize">
-                              {key.replace(/([A-Z])/g, " $1").trim()}
+                              {key.replace(/([A-Z])/g, ' $1').trim()}
                             </span>
-                            <span
-                              className={`${colors.accent} font-semibold text-xs bg-white px-2 py-1 rounded border`}
-                            >
+                            <span className="text-blue-600 font-semibold text-xs bg-blue-50 px-2 py-1 rounded border border-blue-200">
                               {value}
                             </span>
                           </div>
-                        ),
-                      )}
+                        ))}
+                      </div>
                     </div>
                   </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* DR Servers Group */}
+          <div className="bg-white rounded-lg border-2 border-purple-200 shadow-lg hover:shadow-xl transition-all duration-300">
+            {/* DR Group Header */}
+            <div className="bg-purple-600 text-white p-4 rounded-t-lg">
+              <div className="flex items-center space-x-3">
+                <div className="bg-purple-100 p-2 rounded-lg">
+                  <Server className="h-6 w-6 text-purple-600" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold">Disaster Recovery (DR) Servers</h3>
+                  <p className="text-purple-100 text-sm">Backup and recovery servers</p>
                 </div>
               </div>
-            );
-          })}
+            </div>
+
+            {/* DR Servers Content */}
+            <div className="p-4 space-y-4">
+              {servers.filter(server => server.name.includes('DR')).map((server) => {
+                const diskUsagePercent = getUsagePercentage(server.diskUsed, server.diskTotal);
+                return (
+                  <div key={server.id} className="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center space-x-2">
+                        <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                        <span className="font-semibold text-gray-800">{server.name}</span>
+                        <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded">
+                          {server.status}
+                        </span>
+                      </div>
+                      <span className="text-sm text-gray-600 font-mono">{server.ip}</span>
+                    </div>
+
+                    {/* Disk Usage */}
+                    <div className="mb-3">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center space-x-2">
+                          <HardDrive className="h-4 w-4 text-purple-600" />
+                          <span className="font-medium text-gray-700">Disk Usage</span>
+                        </div>
+                        <span className="text-xs text-gray-600">
+                          {server.diskFree} GB free of {server.diskTotal} GB
+                        </span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div
+                          className="bg-purple-500 h-2 rounded-full transition-all duration-300"
+                          style={{ width: `${diskUsagePercent}%` }}
+                        ></div>
+                      </div>
+                      <div className="mt-1 text-xs text-gray-500">
+                        {diskUsagePercent.toFixed(1)}% used
+                      </div>
+                    </div>
+
+                    {/* Repository Status */}
+                    <div className="bg-white border border-purple-200 rounded-lg p-3">
+                      <div className="flex items-center space-x-2 mb-3">
+                        <Database className="h-4 w-4 text-purple-600" />
+                        <span className="font-medium text-gray-700">Repository Status</span>
+                      </div>
+                      <div className="space-y-2">
+                        {Object.entries(server.repositoryDetails).map(([key, value]) => (
+                          <div key={key} className="flex justify-between items-center">
+                            <span className="text-sm text-gray-600 capitalize">
+                              {key.replace(/([A-Z])/g, ' $1').trim()}
+                            </span>
+                            <span className="text-purple-600 font-semibold text-xs bg-purple-50 px-2 py-1 rounded border border-purple-200">
+                              {value}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Global Settings */}
