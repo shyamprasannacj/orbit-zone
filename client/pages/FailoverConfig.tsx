@@ -1864,6 +1864,44 @@ export default function FailoverConfig() {
                       ))}
                     </div>
 
+                    {/* Action for Run exe steps */}
+                    {integrationSteps.length > 0 && !runExeStarted && (
+                      <div className="mt-4 border rounded-lg p-4 bg-blue-50 border-blue-200">
+                        <div className="flex items-center gap-2 mb-3">
+                          <Play className="w-5 h-5 text-blue-600" />
+                          <span className="font-medium text-blue-800">
+                            Action Required
+                          </span>
+                        </div>
+                        <p className="text-blue-800 mb-3">
+                          Run the following exe on all failover servers simultaneously:
+                        </p>
+                        <div className="bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm mb-3">
+                          .\IntegrateNode.exe
+                        </div>
+                        <button
+                          onClick={startRunExeSequence}
+                          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2"
+                        >
+                          <Play className="w-4 h-4" />
+                          Start Execution
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Progress indicator when all completed */}
+                    {integrationSteps.length > 0 &&
+                     integrationSteps.every((step) => step.status === "completed") && (
+                      <div className="mt-4 border rounded-lg p-4 bg-green-50 border-green-200">
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="w-5 h-5 text-green-600" />
+                          <span className="font-medium text-green-800">
+                            All exe runs completed successfully
+                          </span>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Action Required for Integration exe steps */}
                     {integrationSteps.some((step) => step.id === 1) &&
                       showActionRequired && (
