@@ -1709,7 +1709,7 @@ export default function FailoverConfig() {
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-4 mb-4">
+                        <div className="grid grid-cols-2 gap-4 mb-4">
                           <div className="text-center p-3 bg-white rounded-lg border">
                             <div className="text-2xl font-bold text-blue-600">{totalAgents}</div>
                             <div className="text-xs text-gray-600">Total Agents</div>
@@ -1717,10 +1717,6 @@ export default function FailoverConfig() {
                           <div className="text-center p-3 bg-white rounded-lg border">
                             <div className="text-2xl font-bold text-green-600">{updatedAgents}</div>
                             <div className="text-xs text-gray-600">Updated</div>
-                          </div>
-                          <div className="text-center p-3 bg-white rounded-lg border">
-                            <div className="text-2xl font-bold text-red-600">{zombieAgents}</div>
-                            <div className="text-xs text-gray-600">Zombie Agents</div>
                           </div>
                         </div>
 
