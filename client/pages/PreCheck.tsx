@@ -483,6 +483,53 @@ export default function PreCheck() {
     );
   };
 
+  const simulateFileExtraction = async (stepId: string) => {
+    const phases = [
+      {
+        progress: 20,
+        message: "Initializing extraction process...",
+      },
+      { progress: 40, message: "Extracting configuration files..." },
+      { progress: 65, message: "Extracting application binaries..." },
+      { progress: 85, message: "Setting up directory structure..." },
+      {
+        progress: 100,
+        message: "Extraction completed - All files extracted successfully",
+      },
+    ];
+
+    for (const phase of phases) {
+      setSetupSteps((prev) =>
+        prev.map((step) =>
+          step.id === stepId
+            ? {
+                ...step,
+                status: "running",
+                details: `${phase.message} (${phase.progress}%)`,
+                progress: phase.progress,
+              }
+            : step,
+        ),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
+
+    // Final completion
+    setSetupSteps((prev) =>
+      prev.map((step) =>
+        step.id === stepId
+          ? {
+              ...step,
+              status: "completed",
+              details:
+                "Extracted all files to C:\\ManageEngine\\DesktopCentral_Server\\",
+              progress: 100,
+            }
+          : step,
+      ),
+    );
+  };
+
   const runSetupStep = async (stepId: string) => {
     setSetupSteps((prev) =>
       prev.map((step) =>
