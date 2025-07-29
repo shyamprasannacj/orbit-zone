@@ -1420,12 +1420,8 @@ export default function FailoverConfig() {
                         type="text"
                         placeholder="e.g., 192.168.1.150"
                         value={formData.virtualIP}
-                        onChange={(e) => handleVirtualIPChange(e.target.value)}
-                        className={`w-full px-3 py-2 pr-8 border rounded-md focus:outline-none focus:ring-2 focus:border-transparent ${
-                          ipAvailabilityMessage
-                            ? "border-red-500 focus:ring-red-500"
-                            : "border-gray-300 focus:ring-tool-blue"
-                        }`}
+                        disabled
+                        className="w-full px-3 py-2 pr-8 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                       />
                       <button
                         type="button"
@@ -1462,8 +1458,8 @@ export default function FailoverConfig() {
                         type="text"
                         placeholder="e.g., 192.168.1.150"
                         value={formData.virtualIP}
-                        onChange={(e) => handleVirtualIPChange(e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                        disabled
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                       />
                     </div>
 
@@ -1475,14 +1471,8 @@ export default function FailoverConfig() {
                         type="text"
                         placeholder="e.g., 192.168.1.151"
                         value={formData.virtualIP2}
-                        onChange={(e) => {
-                          setFormData({
-                            ...formData,
-                            virtualIP2: e.target.value,
-                          });
-                          checkIPAvailability(e.target.value);
-                        }}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                        disabled
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                       />
                     </div>
                   </>
@@ -1497,10 +1487,8 @@ export default function FailoverConfig() {
                     type="email"
                     placeholder="admin@company.com"
                     value={formData.emailAddress}
-                    onChange={(e) =>
-                      setFormData({ ...formData, emailAddress: e.target.value })
-                    }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tool-blue focus:border-transparent"
+                    disabled
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-700 cursor-not-allowed"
                   />
                 </div>
               </div>
