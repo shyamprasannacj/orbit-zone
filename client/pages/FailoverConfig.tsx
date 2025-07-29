@@ -1680,8 +1680,119 @@ export default function FailoverConfig() {
                   </div>
                   <p className="text-gray-600 text-sm">{step.description}</p>
 
-                  {/* Progress Bar for Step 2 */}
-                  {step.id === 2 &&
+                  {/* Agent Update UI for Step 1 */}
+                  {step.id === 1 &&
+                    (step.status === "running" ||
+                      step.status === "completed") && (
+                      <div
+                        className={`mt-3 rounded-lg p-4 ${
+                          step.status === "completed"
+                            ? "bg-green-50 border border-green-200"
+                            : "bg-blue-50 border border-blue-200"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 mb-3">
+                          {step.status === "running" ? (
+                            <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                          ) : (
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                          )}
+                          <span
+                            className={`font-medium ${
+                              step.status === "completed"
+                                ? "text-green-800"
+                                : "text-blue-800"
+                            }`}
+                          >
+                            Agents updating server details
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-4 mb-4">
+                          <div className="text-center p-3 bg-white rounded-lg border">
+                            <div className="text-2xl font-bold text-blue-600">{totalAgents}</div>
+                            <div className="text-xs text-gray-600">Total Agents</div>
+                          </div>
+                          <div className="text-center p-3 bg-white rounded-lg border">
+                            <div className="text-2xl font-bold text-green-600">{updatedAgents}</div>
+                            <div className="text-xs text-gray-600">Updated</div>
+                          </div>
+                          <div className="text-center p-3 bg-white rounded-lg border">
+                            <div className="text-2xl font-bold text-red-600">{zombieAgents}</div>
+                            <div className="text-xs text-gray-600">Zombie Agents</div>
+                          </div>
+                        </div>
+
+                        <div className="mb-3">
+                          <div
+                            className={`flex justify-between text-sm mb-1 ${
+                              step.status === "completed"
+                                ? "text-green-700"
+                                : "text-blue-700"
+                            }`}
+                          >
+                            <span>Agent Update Progress</span>
+                            <span>
+                              {step.status === "completed"
+                                ? "100"
+                                : Math.round(agentUpdateProgress)}
+                              %
+                            </span>
+                          </div>
+                          <div
+                            className={`w-full rounded-full h-3 ${
+                              step.status === "completed"
+                                ? "bg-green-200"
+                                : "bg-blue-200"
+                            }`}
+                          >
+                            <div
+                              className={`h-3 rounded-full transition-all duration-300 ease-out ${
+                                step.status === "completed"
+                                  ? "bg-green-600"
+                                  : "bg-blue-600"
+                              }`}
+                              style={{
+                                width: `${step.status === "completed" ? "100" : agentUpdateProgress}%`,
+                              }}
+                            ></div>
+                          </div>
+                        </div>
+
+                        <div className="mb-3">
+                          <p
+                            className={`text-sm ${
+                              step.status === "completed"
+                                ? "text-green-700"
+                                : "text-blue-700"
+                            }`}
+                          >
+                            Agents contact server every 90 minutes to update their configuration
+                          </p>
+                          {zombieAgents > 0 && (
+                            <p className="text-sm text-red-600 mt-1">
+                              ⚠️ {zombieAgents} zombie agents detected - these agents are not connecting to the server
+                            </p>
+                          )}
+                        </div>
+
+                        {/* Ignore Zombie Agents Button */}
+                        {showIgnoreZombies && step.status === "running" && (
+                          <div className="mt-3 pt-3 border-t border-gray-200">
+                            <button
+                              onClick={handleIgnoreZombieAgents}
+                              className="bg-orange-600 hover:bg-orange-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center gap-2"
+                            >
+                              <X className="w-4 h-4" />
+                              Ignore Zombie Agents & Continue
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                  {/* Progress Bar for Step 3 */}
+                  {step.id === 3 &&
                     (step.status === "running" ||
                       step.status === "completed") && (
                       <div
