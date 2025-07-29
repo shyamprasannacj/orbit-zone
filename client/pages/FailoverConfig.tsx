@@ -1571,6 +1571,7 @@ export default function FailoverConfig() {
   const [showPulling, setShowPulling] = useState(false);
   const [showDashboard, setShowDashboard] = useState(false);
   const [progressPercentage, setProgressPercentage] = useState(0);
+  const [pullProgressMap, setPullProgressMap] = useState<Record<number, number>>({});
   const [agentUpdateProgress, setAgentUpdateProgress] = useState(0);
   const [totalAgents] = useState(245);
   const [updatedAgents, setUpdatedAgents] = useState(0);
