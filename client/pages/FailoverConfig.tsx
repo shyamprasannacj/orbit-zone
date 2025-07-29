@@ -1731,27 +1731,10 @@ export default function FailoverConfig() {
       await new Promise((resolve) => setTimeout(resolve, maxDelay + 4000));
     }
 
-    // Server status step
-    if (statusStep) {
-      setActivationSteps((prev) =>
-        prev.map((step) =>
-          step.id === statusStep.id ? { ...step, status: "running" } : step,
-        ),
-      );
-
-      // Wait for server to start
-      await new Promise((resolve) => setTimeout(resolve, 3000));
-
-      // Complete the step
-      setActivationSteps((prev) =>
-        prev.map((step) =>
-          step.id === statusStep.id ? { ...step, status: "completed" } : step,
-        ),
-      );
-    }
-
+    // Show dashboard access after all pull operations complete
+    setShowDashboard(true);
     setIntegrationMessage(
-      "Failover activation completed successfully!",
+      "Failover activation completed successfully! You can now access the dashboard.",
     );
   };
 
