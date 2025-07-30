@@ -359,34 +359,36 @@ export default function ServerMigration2() {
                   {/* Current Node */}
                   <div
                     className={`border-2 rounded-lg shadow-md transition-all duration-300 ${
-                      isSwitching ? "border-blue-200" : "border-green-200"
+                      isSwitching ? "border-blue-200" : "border-sky-200"
                     }`}
                   >
                     <div
-                      className={`text-white rounded-t-lg p-4 ${
-                        isSwitching ? "bg-blue-600" : "bg-green-600"
+                      className={`text-gray-700 rounded-t-lg p-4 ${
+                        isSwitching ? "bg-blue-600" : "bg-sky-100"
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <div
                             className={`p-2 rounded-lg ${
-                              isSwitching ? "bg-blue-100" : "bg-green-100"
+                              isSwitching ? "bg-blue-100" : "bg-white"
                             }`}
                           >
                             <Server
                               className={`w-5 h-5 ${
-                                isSwitching ? "text-blue-600" : "text-green-600"
+                                isSwitching ? "text-blue-600" : "text-sky-600"
                               }`}
                             />
                           </div>
                           <div>
-                            <span className="text-lg font-bold">
+                            <span className={`text-lg font-bold ${
+                              isSwitching ? "text-white" : "text-sky-800"
+                            }`}>
                               Current Node
                             </span>
                             <p
                               className={`text-sm font-normal ${
-                                isSwitching ? "text-blue-100" : "text-green-100"
+                                isSwitching ? "text-blue-100" : "text-sky-600"
                               }`}
                             >
                               Active server endpoint
@@ -395,12 +397,12 @@ export default function ServerMigration2() {
                         </div>
                         <div
                           className={`px-3 py-1 rounded-lg ${
-                            isSwitching ? "bg-blue-100" : "bg-green-100"
+                            isSwitching ? "bg-blue-100" : "bg-white"
                           }`}
                         >
                           <span
                             className={`font-bold text-sm ${
-                              isSwitching ? "text-blue-600" : "text-green-600"
+                              isSwitching ? "text-blue-600" : "text-sky-600"
                             }`}
                           >
                             {isSwitching ? "SWITCHING" : "ACTIVE"}
@@ -410,13 +412,13 @@ export default function ServerMigration2() {
                     </div>
                     <div
                       className={`p-6 ${
-                        isSwitching ? "bg-blue-50" : "bg-green-50"
+                        isSwitching ? "bg-blue-50" : "bg-sky-50"
                       }`}
                     >
                       <div className="text-center">
                         <div
                           className={`font-mono text-3xl font-bold mb-3 ${
-                            isSwitching ? "text-blue-700" : "text-green-700"
+                            isSwitching ? "text-blue-700" : "text-sky-700"
                           }`}
                         >
                           {currentNode}
@@ -425,7 +427,7 @@ export default function ServerMigration2() {
                           className={
                             isSwitching
                               ? "bg-blue-100 text-blue-600"
-                              : "bg-green-100 text-green-600"
+                              : "bg-sky-100 text-sky-600"
                           }
                         >
                           Primary Server
