@@ -397,46 +397,27 @@ export default function ServerMigration2() {
                       {currentAgentIPs.slice(0, serverCount).map((ip, index) => (
                         <div
                           key={index}
-                          className="bg-blue-50 border border-blue-200 rounded-lg p-3"
+                          className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-center"
                         >
-                          <div className="flex items-center justify-between mb-2">
-                            <div className="flex items-center gap-2">
-                              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                              <span className="font-semibold text-gray-800 text-sm">
-                                Server {index + 1}
-                              </span>
+                          {migrationSteps[index]?.status === "completed" ? (
+                            <div className="space-y-1">
+                              <div className="font-mono text-gray-500 line-through text-sm">
+                                {oldIPs[index]}
+                              </div>
+                              <div className="font-mono text-blue-600 font-semibold text-sm">
+                                {newIPs[index]}
+                              </div>
                               {migrationSteps[index]?.status === "completed" && (
-                                <Badge className="bg-green-100 text-green-600 text-xs">
+                                <Badge className="bg-green-100 text-green-600 text-xs mt-1">
                                   Updated
                                 </Badge>
                               )}
                             </div>
-                          </div>
-                          <div className="text-xs space-y-1">
-                            {migrationSteps[index]?.status === "completed" ? (
-                              <div className="space-y-1">
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">Old IP:</span>
-                                  <span className="font-mono text-gray-500 line-through">
-                                    {oldIPs[index]}
-                                  </span>
-                                </div>
-                                <div className="flex justify-between">
-                                  <span className="text-gray-600">New IP:</span>
-                                  <span className="font-mono text-blue-600 font-semibold">
-                                    {newIPs[index]}
-                                  </span>
-                                </div>
-                              </div>
-                            ) : (
-                              <div className="flex justify-between">
-                                <span className="text-gray-600">Current IP:</span>
-                                <span className="font-mono text-blue-600 font-semibold">
-                                  {ip}
-                                </span>
-                              </div>
-                            )}
-                          </div>
+                          ) : (
+                            <div className="font-mono text-blue-600 font-semibold text-sm">
+                              {ip}
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>
