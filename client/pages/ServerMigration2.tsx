@@ -60,7 +60,9 @@ export default function ServerMigration2() {
   const handleServerCountChange = (count: string) => {
     const newCount = parseInt(count);
     setServerCount(newCount);
-    setOldIPs(Array(newCount).fill(""));
+    // Keep dummy IPs for old servers
+    const dummyOldIPs = ["192.168.1.100", "192.168.1.101"];
+    setOldIPs(dummyOldIPs.slice(0, newCount));
     setNewIPs(Array(newCount).fill(""));
     setMigrationSteps([]);
     setCurrentAgentIPs([]);
