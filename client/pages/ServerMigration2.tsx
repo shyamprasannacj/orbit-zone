@@ -390,7 +390,7 @@ export default function ServerMigration2() {
                     <div className="flex items-center space-x-2 mb-3">
                       <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
                       <h4 className="font-medium text-blue-700 text-sm">
-                        Server List ({serverCount} total)
+                        Current Agent IPs ({serverCount} total)
                       </h4>
                     </div>
                     <div className="space-y-2">
