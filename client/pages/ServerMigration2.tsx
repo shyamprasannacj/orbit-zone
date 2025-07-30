@@ -255,7 +255,7 @@ export default function ServerMigration2() {
                   onValueChange={handleServerCountChange}
                   disabled={migrationStarted}
                 >
-                  <SelectTrigger className="w-24">
+                  <SelectTrigger className="w-16">
                     <SelectValue placeholder="Select server count" />
                   </SelectTrigger>
                   <SelectContent>
