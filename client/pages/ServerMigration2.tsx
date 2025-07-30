@@ -68,6 +68,7 @@ export default function ServerMigration2() {
   const [isSwitching, setIsSwitching] = useState(false);
   const [switchProgress, setSwitchProgress] = useState(0);
   const [showSwapping, setShowSwapping] = useState(false);
+  const [switchComplete, setSwitchComplete] = useState(false);
   const [exeExecutionStatus, setExeExecutionStatus] = useState<{
     [key: string]: "pending" | "setting-up" | "completed";
   }>({});
