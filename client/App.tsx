@@ -34,6 +34,7 @@ const App = () => (
           <Route path="/standby" element={<StandbyPage />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/server-migration" element={<ServerMigration />} />
+          <Route path="/server-migration2" element={<ServerMigration2 />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
