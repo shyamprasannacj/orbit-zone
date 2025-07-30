@@ -49,7 +49,7 @@ export default function ServerMigration2() {
   const [oldIPs, setOldIPs] = useState<string[]>(["192.168.1.100", "192.168.1.101"]);
   const [newIPs, setNewIPs] = useState<string[]>(["", ""]);
   const [migrationSteps, setMigrationSteps] = useState<MigrationStep[]>([]);
-  const [currentAgentIPs, setCurrentAgentIPs] = useState<string[]>([]);
+  const [currentAgentIPs, setCurrentAgentIPs] = useState<string[]>(["192.168.1.100", "192.168.1.101"]);
   const [migrationStarted, setMigrationStarted] = useState(false);
   const [showAuthDialog, setShowAuthDialog] = useState(false);
   const [activeStepForAuth, setActiveStepForAuth] = useState<string | null>(null);
