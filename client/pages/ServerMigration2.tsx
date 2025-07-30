@@ -971,9 +971,9 @@ export default function ServerMigration2() {
                             <div className="space-y-4">
                               {/* Action Required Section */}
                               {exeExecutionStatus[step.id] === "pending" && (
-                                <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 shadow-sm">
+                                <div className="bg-orange-50 border border-orange-200 rounded-lg p-6 shadow-sm">
                                   <div className="text-center space-y-4">
-                                    <p className="text-gray-800 text-base font-medium leading-relaxed">
+                                    <p className="text-orange-800 text-base font-medium leading-relaxed">
                                       Download the integration.exe and copy and execute in the new machine.
                                     </p>
                                     <Button
@@ -984,7 +984,7 @@ export default function ServerMigration2() {
                                         link.download = "integration.exe";
                                         link.click();
                                       }}
-                                      className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+                                      className="bg-orange-600 hover:bg-orange-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
                                       size="default"
                                     >
                                       <svg
