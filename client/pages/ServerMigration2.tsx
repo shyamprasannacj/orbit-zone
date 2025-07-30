@@ -141,6 +141,16 @@ export default function ServerMigration2() {
         const currentStep = updatedSteps.find((s) => s.id === stepId);
         if (currentStep?.status === "ready-to-switch") {
           clearInterval(interval);
+
+          // Update current agent IPs immediately when migration completes
+          const stepIndex = migrationSteps.findIndex((s) => s.id === stepId);
+          if (stepIndex !== -1) {
+            setCurrentAgentIPs((prevIPs) => {
+              const updatedIPs = [...prevIPs];
+              updatedIPs[stepIndex] = newIPs[stepIndex];
+              return updatedIPs;
+            });
+          }
         }
 
         return updatedSteps;
