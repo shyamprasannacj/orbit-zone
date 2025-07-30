@@ -50,7 +50,7 @@ export default function ServerMigration2() {
     "192.168.1.100",
     "192.168.1.101",
   ]);
-  const [newIPs, setNewIPs] = useState<string[]>(["", ""]);
+  const [newIPs, setNewIPs] = useState<string[]>(["1.1.1.1", "2.2.2.2"]);
   const [migrationSteps, setMigrationSteps] = useState<MigrationStep[]>([]);
   const [currentAgentIPs, setCurrentAgentIPs] = useState<string[]>([
     "192.168.1.100",
@@ -63,6 +63,10 @@ export default function ServerMigration2() {
   );
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [currentNode, setCurrentNode] = useState<string>("192.168.1.100");
+  const [standbyNode, setStandbyNode] = useState<string>("192.168.1.101");
+  const [isSwitching, setIsSwitching] = useState(false);
+  const [switchProgress, setSwitchProgress] = useState(0);
 
   // Handle server count change
   const handleServerCountChange = (count: string) => {
@@ -75,6 +79,9 @@ export default function ServerMigration2() {
     setMigrationSteps([]);
     setCurrentAgentIPs(dummyOldIPs.slice(0, newCount));
     setMigrationStarted(false);
+    // Reset nodes to initial state
+    setCurrentNode("192.168.1.100");
+    setStandbyNode("192.168.1.101");
   };
 
   // Handle IP input changes
@@ -106,6 +113,12 @@ export default function ServerMigration2() {
     setMigrationSteps(steps);
     setCurrentAgentIPs([...oldIPs]);
     setMigrationStarted(true);
+
+    // Initialize nodes based on configured IPs
+    setCurrentNode(oldIPs[0]);
+    if (serverCount > 1) {
+      setStandbyNode(oldIPs[1]);
+    }
 
     // Start first migration automatically
     if (steps.length > 0) {
@@ -173,25 +186,57 @@ export default function ServerMigration2() {
     );
     if (stepIndex === -1) return;
 
-    // Update step status to completed
-    setMigrationSteps((prev) =>
-      prev.map((step) =>
-        step.id === activeStepForAuth
-          ? { ...step, status: "completed" as const }
-          : step,
-      ),
-    );
+    // Start switching process with progress bar
+    setIsSwitching(true);
+    setSwitchProgress(0);
 
-    // Current agent IPs are already updated when migration completed
+    // Simulate switching progress
+    const progressInterval = setInterval(() => {
+      setSwitchProgress((prev) => {
+        const newProgress = prev + 10;
+        if (newProgress >= 100) {
+          clearInterval(progressInterval);
 
-    // Start next migration if available
-    const nextStepIndex = stepIndex + 1;
-    if (nextStepIndex < migrationSteps.length) {
-      const nextStep = migrationSteps[nextStepIndex];
-      if (nextStep.status === "pending") {
-        setTimeout(() => startStepMigration(nextStep.id), 1000);
-      }
-    }
+          // Complete the switch after progress reaches 100%
+          setTimeout(() => {
+            // Update step status to completed
+            setMigrationSteps((prev) =>
+              prev.map((step) =>
+                step.id === activeStepForAuth
+                  ? { ...step, status: "completed" as const }
+                  : step,
+              ),
+            );
+
+            // Update Current and Standby nodes based on switch logic
+            if (stepIndex === 0) {
+              // First switch: Current node -> new server IP, Standby remains old server 2
+              setCurrentNode(newIPs[0]);
+              if (serverCount > 1) {
+                setStandbyNode(oldIPs[1]); // Keep old server 2 as standby
+              }
+            } else if (stepIndex === 1) {
+              // Second switch: Current node -> new server 2, Standby -> new server 1
+              setCurrentNode(newIPs[1]);
+              setStandbyNode(newIPs[0]);
+            }
+
+            // Start next migration if available
+            const nextStepIndex = stepIndex + 1;
+            if (nextStepIndex < migrationSteps.length) {
+              const nextStep = migrationSteps[nextStepIndex];
+              if (nextStep.status === "pending") {
+                setTimeout(() => startStepMigration(nextStep.id), 1000);
+              }
+            }
+
+            setIsSwitching(false);
+            setSwitchProgress(0);
+          }, 500);
+        }
+        return newProgress;
+      });
+    }, 200);
 
     // Close dialog and reset form
     setShowAuthDialog(false);
@@ -258,11 +303,228 @@ export default function ServerMigration2() {
       {/* Main Content */}
       <div className="max-w-5xl mx-auto px-6 py-8">
         <div className="space-y-8">
-          {/* Top Row: Server Count and Current Agent IPs */}
+          {/* Current and Standby Nodes Display */}
+          <Card className="border-2 border-gray-300 shadow-lg">
+            <CardHeader className="bg-gray-600 text-white rounded-t-lg">
+              <CardTitle className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="bg-gray-100 p-2 rounded-lg">
+                    <Server className="w-5 h-5 text-gray-600" />
+                  </div>
+                  <div>
+                    <span className="text-xl font-bold">
+                      Server Nodes Status
+                    </span>
+                    <p className="text-gray-100 text-sm font-normal">
+                      Current and Standby server endpoints
+                    </p>
+                  </div>
+                </div>
+                {isSwitching && (
+                  <div className="bg-blue-100 px-3 py-1 rounded-lg flex items-center gap-2">
+                    <RefreshCw className="w-4 h-4 text-blue-600 animate-spin" />
+                    <span className="text-blue-600 font-bold text-sm">
+                      SWITCHING
+                    </span>
+                  </div>
+                )}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-6">
+              <div className="space-y-6">
+                {/* Switching Progress Bar */}
+                {isSwitching && (
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <div className="space-y-3">
+                      <div className="w-full bg-gray-200 rounded-full h-3">
+                        <div
+                          className="bg-blue-600 h-3 rounded-full transition-all duration-200 flex items-center justify-end pr-2"
+                          style={{ width: `${switchProgress}%` }}
+                        >
+                          {switchProgress > 15 && (
+                            <span className="text-white text-xs font-bold">
+                              {switchProgress}%
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <p className="text-center text-gray-600 text-sm">
+                        Switching server configuration... Please wait.
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Current Node */}
+                  <div
+                    className={`border-2 rounded-lg shadow-md transition-all duration-300 ${
+                      isSwitching ? "border-blue-200" : "border-green-200"
+                    }`}
+                  >
+                    <div
+                      className={`text-white rounded-t-lg p-4 ${
+                        isSwitching ? "bg-blue-600" : "bg-green-600"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <div
+                            className={`p-2 rounded-lg ${
+                              isSwitching ? "bg-blue-100" : "bg-green-100"
+                            }`}
+                          >
+                            <Server
+                              className={`w-5 h-5 ${
+                                isSwitching ? "text-blue-600" : "text-green-600"
+                              }`}
+                            />
+                          </div>
+                          <div>
+                            <span className="text-lg font-bold">
+                              Current Node
+                            </span>
+                            <p
+                              className={`text-sm font-normal ${
+                                isSwitching ? "text-blue-100" : "text-green-100"
+                              }`}
+                            >
+                              Active server endpoint
+                            </p>
+                          </div>
+                        </div>
+                        <div
+                          className={`px-3 py-1 rounded-lg ${
+                            isSwitching ? "bg-blue-100" : "bg-green-100"
+                          }`}
+                        >
+                          <span
+                            className={`font-bold text-sm ${
+                              isSwitching ? "text-blue-600" : "text-green-600"
+                            }`}
+                          >
+                            {isSwitching ? "SWITCHING" : "ACTIVE"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      className={`p-6 ${
+                        isSwitching ? "bg-blue-50" : "bg-green-50"
+                      }`}
+                    >
+                      <div className="text-center">
+                        <div
+                          className={`font-mono text-3xl font-bold mb-3 ${
+                            isSwitching ? "text-blue-700" : "text-green-700"
+                          }`}
+                        >
+                          {currentNode}
+                        </div>
+                        <Badge
+                          className={
+                            isSwitching
+                              ? "bg-blue-100 text-blue-600"
+                              : "bg-green-100 text-green-600"
+                          }
+                        >
+                          Primary Server
+                        </Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Standby Node */}
+                  <div
+                    className={`border-2 rounded-lg shadow-md transition-all duration-300 ${
+                      isSwitching ? "border-blue-200" : "border-orange-200"
+                    }`}
+                  >
+                    <div
+                      className={`text-white rounded-t-lg p-4 ${
+                        isSwitching ? "bg-blue-600" : "bg-orange-600"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <div
+                            className={`p-2 rounded-lg ${
+                              isSwitching ? "bg-blue-100" : "bg-orange-100"
+                            }`}
+                          >
+                            <Server
+                              className={`w-5 h-5 ${
+                                isSwitching
+                                  ? "text-blue-600"
+                                  : "text-orange-600"
+                              }`}
+                            />
+                          </div>
+                          <div>
+                            <span className="text-lg font-bold">
+                              Standby Node
+                            </span>
+                            <p
+                              className={`text-sm font-normal ${
+                                isSwitching
+                                  ? "text-blue-100"
+                                  : "text-orange-100"
+                              }`}
+                            >
+                              Backup server endpoint
+                            </p>
+                          </div>
+                        </div>
+                        <div
+                          className={`px-3 py-1 rounded-lg ${
+                            isSwitching ? "bg-blue-100" : "bg-orange-100"
+                          }`}
+                        >
+                          <span
+                            className={`font-bold text-sm ${
+                              isSwitching ? "text-blue-600" : "text-orange-600"
+                            }`}
+                          >
+                            STANDBY
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      className={`p-6 ${
+                        isSwitching ? "bg-blue-50" : "bg-orange-50"
+                      }`}
+                    >
+                      <div className="text-center">
+                        <div
+                          className={`font-mono text-3xl font-bold mb-3 ${
+                            isSwitching ? "text-blue-700" : "text-orange-700"
+                          }`}
+                        >
+                          {standbyNode}
+                        </div>
+                        <Badge
+                          className={
+                            isSwitching
+                              ? "bg-blue-100 text-blue-600"
+                              : "bg-orange-100 text-orange-600"
+                          }
+                        >
+                          Backup Server
+                        </Badge>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Server Configuration */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Step 1: Server Count Selection with Details */}
-            <Card className="border-2 border-blue-200 shadow-lg hover:shadow-xl transition-all duration-300">
-              <CardHeader className="bg-blue-600 text-white rounded-t-lg">
+            <Card className="border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
+              <CardHeader className="bg-gray-100 text-gray-700 rounded-t-lg">
                 <CardTitle className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className="bg-blue-100 p-2 rounded-lg">
@@ -388,8 +650,8 @@ export default function ServerMigration2() {
             </Card>
 
             {/* Current Agent IPs Section */}
-            <Card className="border-2 border-blue-200 shadow-lg hover:shadow-xl transition-all duration-300">
-              <CardHeader className="bg-blue-600 text-white rounded-t-lg">
+            <Card className="border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
+              <CardHeader className="bg-gray-100 text-gray-700 rounded-t-lg">
                 <CardTitle className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className="bg-blue-100 p-2 rounded-lg">
