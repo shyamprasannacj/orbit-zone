@@ -394,32 +394,27 @@ export default function ServerMigration2() {
                       </h4>
                     </div>
                     <div className="space-y-2">
-                      {currentAgentIPs.slice(0, serverCount).map((ip, index) => (
-                        <div
-                          key={index}
-                          className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-center"
-                        >
-                          {migrationSteps[index]?.status === "completed" ? (
-                            <div className="space-y-1">
-                              <div className="font-mono text-gray-500 line-through text-sm">
-                                {oldIPs[index]}
-                              </div>
-                              <div className="font-mono text-blue-600 font-semibold text-sm">
-                                {newIPs[index]}
-                              </div>
-                              {migrationSteps[index]?.status === "completed" && (
-                                <Badge className="bg-green-100 text-green-600 text-xs mt-1">
-                                  Updated
-                                </Badge>
-                              )}
-                            </div>
-                          ) : (
+                      {currentAgentIPs.slice(0, serverCount).map((ip, index) => {
+                        const currentIP = migrationSteps[index]?.status === "completed"
+                          ? newIPs[index]
+                          : ip;
+
+                        return (
+                          <div
+                            key={index}
+                            className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-center"
+                          >
                             <div className="font-mono text-blue-600 font-semibold text-sm">
-                              {ip}
+                              {currentIP}
                             </div>
-                          )}
-                        </div>
-                      ))}
+                            {migrationSteps[index]?.status === "completed" && (
+                              <Badge className="bg-green-100 text-green-600 text-xs mt-1">
+                                Updated
+                              </Badge>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
 
