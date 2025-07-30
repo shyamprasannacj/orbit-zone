@@ -304,74 +304,143 @@ export default function ServerMigration2() {
       <div className="max-w-5xl mx-auto px-6 py-8">
         <div className="space-y-8">
           {/* Current and Standby Nodes Display */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-            {/* Current Node */}
-            <Card className="border-2 border-green-200 shadow-lg hover:shadow-xl transition-all duration-300">
-              <CardHeader className="bg-green-600 text-white rounded-t-lg">
-                <CardTitle className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="bg-green-100 p-2 rounded-lg">
-                      <Server className="w-5 h-5 text-green-600" />
+          <div className="space-y-6">
+            {/* Switching Progress Bar */}
+            {isSwitching && (
+              <Card className="border-2 border-blue-200 shadow-lg">
+                <CardHeader className="bg-blue-600 text-white rounded-t-lg">
+                  <CardTitle className="flex items-center gap-2">
+                    <RefreshCw className="w-5 h-5 animate-spin" />
+                    Switching Servers...
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <div className="space-y-3">
+                    <div className="w-full bg-gray-200 rounded-full h-3">
+                      <div
+                        className="bg-blue-600 h-3 rounded-full transition-all duration-200 flex items-center justify-end pr-2"
+                        style={{ width: `${switchProgress}%` }}
+                      >
+                        {switchProgress > 15 && (
+                          <span className="text-white text-xs font-bold">
+                            {switchProgress}%
+                          </span>
+                        )}
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-lg font-bold">Current Node</span>
-                      <p className="text-green-100 text-sm font-normal">
-                        Active server endpoint
-                      </p>
-                    </div>
+                    <p className="text-center text-gray-600">
+                      Switching server configuration... Please wait.
+                    </p>
                   </div>
-                  <div className="bg-green-100 px-3 py-1 rounded-lg">
-                    <span className="text-green-600 font-bold text-sm">
-                      ACTIVE
-                    </span>
-                  </div>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 bg-green-50">
-                <div className="text-center">
-                  <div className="font-mono text-2xl font-bold text-green-700 mb-2">
-                    {currentNode}
-                  </div>
-                  <Badge className="bg-green-100 text-green-600">
-                    Primary Server
-                  </Badge>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            )}
 
-            {/* Standby Node */}
-            <Card className="border-2 border-orange-200 shadow-lg hover:shadow-xl transition-all duration-300">
-              <CardHeader className="bg-orange-600 text-white rounded-t-lg">
-                <CardTitle className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="bg-orange-100 p-2 rounded-lg">
-                      <Server className="w-5 h-5 text-orange-600" />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Current Node */}
+              <Card className={`border-2 shadow-lg hover:shadow-xl transition-all duration-300 ${
+                isSwitching ? 'border-blue-200 opacity-75' : 'border-green-200'
+              }`}>
+                <CardHeader className={`text-white rounded-t-lg ${
+                  isSwitching ? 'bg-blue-600' : 'bg-green-600'
+                }`}>
+                  <CardTitle className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className={`p-2 rounded-lg ${
+                        isSwitching ? 'bg-blue-100' : 'bg-green-100'
+                      }`}>
+                        <Server className={`w-5 h-5 ${
+                          isSwitching ? 'text-blue-600' : 'text-green-600'
+                        }`} />
+                      </div>
+                      <div>
+                        <span className="text-lg font-bold">Current Node</span>
+                        <p className={`text-sm font-normal ${
+                          isSwitching ? 'text-blue-100' : 'text-green-100'
+                        }`}>
+                          Active server endpoint
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-lg font-bold">Standby Node</span>
-                      <p className="text-orange-100 text-sm font-normal">
-                        Backup server endpoint
-                      </p>
+                    <div className={`px-3 py-1 rounded-lg ${
+                      isSwitching ? 'bg-blue-100' : 'bg-green-100'
+                    }`}>
+                      <span className={`font-bold text-sm ${
+                        isSwitching ? 'text-blue-600' : 'text-green-600'
+                      }`}>
+                        {isSwitching ? 'SWITCHING' : 'ACTIVE'}
+                      </span>
                     </div>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className={`p-8 ${
+                  isSwitching ? 'bg-blue-50' : 'bg-green-50'
+                }`}>
+                  <div className="text-center">
+                    <div className={`font-mono text-3xl font-bold mb-3 ${
+                      isSwitching ? 'text-blue-700' : 'text-green-700'
+                    }`}>
+                      {currentNode}
+                    </div>
+                    <Badge className={isSwitching ? 'bg-blue-100 text-blue-600' : 'bg-green-100 text-green-600'}>
+                      Primary Server
+                    </Badge>
                   </div>
-                  <div className="bg-orange-100 px-3 py-1 rounded-lg">
-                    <span className="text-orange-600 font-bold text-sm">
-                      STANDBY
-                    </span>
+                </CardContent>
+              </Card>
+
+              {/* Standby Node */}
+              <Card className={`border-2 shadow-lg hover:shadow-xl transition-all duration-300 ${
+                isSwitching ? 'border-blue-200 opacity-75' : 'border-orange-200'
+              }`}>
+                <CardHeader className={`text-white rounded-t-lg ${
+                  isSwitching ? 'bg-blue-600' : 'bg-orange-600'
+                }`}>
+                  <CardTitle className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className={`p-2 rounded-lg ${
+                        isSwitching ? 'bg-blue-100' : 'bg-orange-100'
+                      }`}>
+                        <Server className={`w-5 h-5 ${
+                          isSwitching ? 'text-blue-600' : 'text-orange-600'
+                        }`} />
+                      </div>
+                      <div>
+                        <span className="text-lg font-bold">Standby Node</span>
+                        <p className={`text-sm font-normal ${
+                          isSwitching ? 'text-blue-100' : 'text-orange-100'
+                        }`}>
+                          Backup server endpoint
+                        </p>
+                      </div>
+                    </div>
+                    <div className={`px-3 py-1 rounded-lg ${
+                      isSwitching ? 'bg-blue-100' : 'bg-orange-100'
+                    }`}>
+                      <span className={`font-bold text-sm ${
+                        isSwitching ? 'text-blue-600' : 'text-orange-600'
+                      }`}>
+                        STANDBY
+                      </span>
+                    </div>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className={`p-8 ${
+                  isSwitching ? 'bg-blue-50' : 'bg-orange-50'
+                }`}>
+                  <div className="text-center">
+                    <div className={`font-mono text-3xl font-bold mb-3 ${
+                      isSwitching ? 'text-blue-700' : 'text-orange-700'
+                    }`}>
+                      {standbyNode}
+                    </div>
+                    <Badge className={isSwitching ? 'bg-blue-100 text-blue-600' : 'bg-orange-100 text-orange-600'}>
+                      Backup Server
+                    </Badge>
                   </div>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 bg-orange-50">
-                <div className="text-center">
-                  <div className="font-mono text-2xl font-bold text-orange-700 mb-2">
-                    {standbyNode}
-                  </div>
-                  <Badge className="bg-orange-100 text-orange-600">
-                    Backup Server
-                  </Badge>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </div>
           </div>
 
           {/* Top Row: Server Count and Current Agent IPs */}
