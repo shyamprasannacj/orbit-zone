@@ -14,6 +14,7 @@ import Test from "./pages/Test";
 import StandbyPage from "./pages/StandbyPage";
 import Dashboard from "./pages/Dashboard";
 import ServerMigration from "./pages/ServerMigration";
+import ServerMigration2 from "./pages/ServerMigration2";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,11 +29,15 @@ const App = () => (
           <Route path="/" element={<PreCheck />} />
           <Route path="/troubleshoot" element={<Index />} />
           <Route path="/failover" element={<FailoverConfig />} />
-          <Route path="/validate-architecture" element={<ValidateArchitecture />} />
+          <Route
+            path="/validate-architecture"
+            element={<ValidateArchitecture />}
+          />
           <Route path="/test" element={<Test />} />
           <Route path="/standby" element={<StandbyPage />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/server-migration" element={<ServerMigration />} />
+          <Route path="/server-migration2" element={<ServerMigration2 />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
