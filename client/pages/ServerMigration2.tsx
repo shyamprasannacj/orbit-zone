@@ -762,10 +762,10 @@ export default function ServerMigration2() {
                   </div>
                 </CardTitle>
               </CardHeader>
-              <CardContent className="p-4 bg-gradient-to-br from-blue-50 to-blue-100">
-                <div className="space-y-3">
-                  <div className="bg-white border-2 border-blue-300 rounded-lg p-4 shadow-md">
-                    <div className="flex items-center space-x-2 mb-3">
+              <CardContent className="p-3 bg-gradient-to-br from-blue-50 to-blue-100">
+                <div className="space-y-2">
+                  <div className="bg-white border-2 border-blue-300 rounded-lg p-3 shadow-md">
+                    <div className="flex items-center space-x-2 mb-2">
                       <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
                       <h4 className="font-semibold text-blue-800 text-sm">
                         Current Agent IPs ({serverCount} total)
