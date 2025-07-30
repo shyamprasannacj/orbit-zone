@@ -937,16 +937,48 @@ export default function ServerMigration2() {
                                       <h3 className="font-bold text-yellow-800 text-lg mb-2">
                                         Action Required
                                       </h3>
-                                      <p className="text-yellow-700 font-medium mb-3">
-                                        Please run the application executable on the new server to complete the migration.
+                                      <p className="text-yellow-700 font-medium mb-4">
+                                        Download and execute the integration file on the new server to complete the migration.
                                       </p>
-                                      <div className="bg-yellow-100 border border-yellow-200 rounded-lg p-3">
-                                        <p className="text-sm text-yellow-600 mb-2">
-                                          <strong>Server:</strong> <span className="font-mono">{newIPs[index]}</span>
-                                        </p>
-                                        <p className="text-sm text-yellow-600">
-                                          📋 Run the main application executable to initialize services
-                                        </p>
+
+                                      {/* Server Info */}
+                                      <div className="bg-yellow-100 border border-yellow-200 rounded-lg p-4 mb-4">
+                                        <div className="flex items-center justify-between mb-3">
+                                          <div>
+                                            <p className="text-sm text-yellow-600 mb-1">
+                                              <strong>Target Server:</strong> <span className="font-mono bg-yellow-200 px-2 py-1 rounded">{newIPs[index]}</span>
+                                            </p>
+                                            <p className="text-sm text-yellow-600">
+                                              <strong>Required File:</strong> <span className="font-mono bg-yellow-200 px-2 py-1 rounded">integration.exe</span>
+                                            </p>
+                                          </div>
+                                          <Button
+                                            onClick={() => {
+                                              // Simulate download
+                                              const link = document.createElement('a');
+                                              link.href = '/api/download/integration.exe';
+                                              link.download = 'integration.exe';
+                                              link.click();
+                                            }}
+                                            className="bg-yellow-600 hover:bg-yellow-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+                                            size="sm"
+                                          >
+                                            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                            </svg>
+                                            Download
+                                          </Button>
+                                        </div>
+
+                                        <div className="bg-yellow-50 border border-yellow-300 rounded-lg p-3">
+                                          <h4 className="font-semibold text-yellow-800 text-sm mb-2">Instructions:</h4>
+                                          <ol className="text-sm text-yellow-700 space-y-1 list-decimal list-inside">
+                                            <li>Download the <code className="bg-yellow-200 px-1 rounded">integration.exe</code> file</li>
+                                            <li>Transfer it to the new server at <code className="bg-yellow-200 px-1 rounded">{newIPs[index]}</code></li>
+                                            <li>Execute the file to initialize all services</li>
+                                            <li>Wait for the switch server button to appear</li>
+                                          </ol>
+                                        </div>
                                       </div>
                                     </div>
                                   </div>
