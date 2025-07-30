@@ -428,11 +428,22 @@ export default function ServerMigration2() {
                       <div className="space-y-3">
                         <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden relative">
                           <div
-                            className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 h-3 rounded-full transition-all duration-500 ease-out relative"
-                            style={{ width: `${switchProgress}%` }}
+                            className={`h-3 rounded-full transition-all duration-500 ease-out relative ${
+                              switchComplete
+                                ? "bg-gradient-to-r from-green-500 via-emerald-500 to-green-600"
+                                : "bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600"
+                            }`}
+                            style={{ width: switchComplete ? "100%" : `${switchProgress}%` }}
                           >
-                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-40 animate-pulse"></div>
-                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300 to-transparent opacity-20 animate-ping"></div>
+                            {!switchComplete && (
+                              <>
+                                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-40 animate-pulse"></div>
+                                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300 to-transparent opacity-20 animate-ping"></div>
+                              </>
+                            )}
+                            {switchComplete && (
+                              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-300 to-transparent opacity-30 animate-pulse"></div>
+                            )}
                           </div>
                         </div>
                         <div className="flex items-center justify-center gap-3">
