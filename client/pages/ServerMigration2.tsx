@@ -682,9 +682,9 @@ export default function ServerMigration2() {
                       {Array.from({ length: serverCount }, (_, index) => (
                         <div
                           key={`server-${index}`}
-                          className="bg-gradient-to-r from-blue-100 to-blue-200 border-2 border-blue-300 rounded-lg p-3 shadow-sm"
+                          className="bg-gradient-to-r from-blue-100 to-blue-200 border-2 border-blue-300 rounded-lg p-2 shadow-sm"
                         >
-                          <div className="flex items-center gap-2 mb-3">
+                          <div className="flex items-center gap-2 mb-2">
                             <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
                             <span className="font-semibold text-blue-900 text-sm">
                               Server {index + 1}
