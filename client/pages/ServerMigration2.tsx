@@ -782,7 +782,7 @@ export default function ServerMigration2() {
                                 >
                                   {isCompleted
                                     ? "Migrated"
-                                    : "Awaiting Migration"}
+                                    : "yet to migrate"}
                                 </span>
                               </div>
                               <div className="flex justify-between items-center">
