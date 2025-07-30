@@ -673,7 +673,7 @@ export default function ServerMigration2() {
                   </div>
                 </CardTitle>
               </CardHeader>
-              <CardContent className="p-4 bg-gradient-to-br from-indigo-50 to-indigo-100">
+              <CardContent className="p-4 bg-gradient-to-br from-blue-50 to-blue-100">
                 <div className="space-y-3">
                   <div className="bg-white border-2 border-indigo-300 rounded-lg p-4 shadow-md">
                     <div className="flex items-center space-x-2 mb-3">
