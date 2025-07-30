@@ -819,7 +819,7 @@ export default function ServerMigration2() {
                         return (
                           <div
                             key={`status-${index}`}
-                            className="bg-gradient-to-r from-blue-100 to-blue-200 border-2 border-blue-300 rounded-lg p-3 shadow-sm"
+                            className="bg-gradient-to-r from-blue-100 to-blue-200 border-2 border-blue-300 rounded-lg p-2 shadow-sm"
                           >
                             <div className="text-xs space-y-1">
                               <div className="flex justify-between items-center">
