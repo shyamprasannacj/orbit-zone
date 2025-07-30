@@ -929,9 +929,9 @@ export default function ServerMigration2() {
                           }`}
                         />
 
-                        <div className="p-6 pl-8">
+                        <div className="p-4 pl-6">
                           {/* Header with server info and status */}
-                          <div className="flex items-center justify-between mb-4">
+                          <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-4">
                               <div
                                 className={`p-3 rounded-xl shadow-md ${
