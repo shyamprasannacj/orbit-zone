@@ -73,10 +73,10 @@ export default function ServerMigration2() {
   useEffect(() => {
     migrationSteps.forEach((step) => {
       if (step.status === 'ready-to-switch' && !exeExecutionStatus[step.id]) {
-        // Start exe execution simulation
-        setExeExecutionStatus(prev => ({ ...prev, [step.id]: 'executing' }));
+        // Set as pending initially
+        setExeExecutionStatus(prev => ({ ...prev, [step.id]: 'pending' }));
 
-        // Simulate 5-second exe execution
+        // Wait 5 seconds then show switch button
         setTimeout(() => {
           setExeExecutionStatus(prev => ({ ...prev, [step.id]: 'completed' }));
         }, 5000);
