@@ -14,6 +14,7 @@ import Test from "./pages/Test";
 import StandbyPage from "./pages/StandbyPage";
 import Dashboard from "./pages/Dashboard";
 import ServerMigration from "./pages/ServerMigration";
+import ServerMigration2 from "./pages/ServerMigration2";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
