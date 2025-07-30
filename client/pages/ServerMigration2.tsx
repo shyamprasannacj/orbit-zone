@@ -371,7 +371,7 @@ export default function ServerMigration2() {
                       <Server className="w-5 h-5 text-blue-600" />
                     </div>
                     <div>
-                      <span className="text-lg font-bold">Current Agent IPs</span>
+                      <span className="text-lg font-bold">Migration Server Details</span>
                       <p className="text-blue-100 text-sm font-normal">
                         Active server endpoints
                       </p>
