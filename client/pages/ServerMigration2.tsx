@@ -65,6 +65,8 @@ export default function ServerMigration2() {
   const [password, setPassword] = useState("");
   const [currentNode, setCurrentNode] = useState<string>("192.168.1.100");
   const [standbyNode, setStandbyNode] = useState<string>("192.168.1.101");
+  const [isSwitching, setIsSwitching] = useState(false);
+  const [switchProgress, setSwitchProgress] = useState(0);
 
   // Handle server count change
   const handleServerCountChange = (count: string) => {
