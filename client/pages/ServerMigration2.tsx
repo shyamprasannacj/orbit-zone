@@ -391,7 +391,10 @@ export default function ServerMigration2() {
                 </div>
               </CardContent>
             </Card>
+          </div>
 
+          {/* Remaining Sections */}
+          <div className="space-y-8">
             {/* Step 2: Agent Details Section */}
             <Card>
               <CardHeader>
