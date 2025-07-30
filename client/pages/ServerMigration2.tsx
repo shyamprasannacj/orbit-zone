@@ -934,7 +934,7 @@ export default function ServerMigration2() {
                           <div className="flex items-center justify-between mb-3">
                             <div className="flex items-center gap-4">
                               <div
-                                className={`p-3 rounded-xl shadow-md ${
+                                className={`p-2 rounded-xl shadow-md ${
                                   step.status === "completed"
                                     ? "bg-green-100"
                                     : step.status === "in-progress"
