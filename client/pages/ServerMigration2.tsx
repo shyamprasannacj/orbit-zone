@@ -502,7 +502,7 @@ export default function ServerMigration2() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm flex items-center justify-center font-semibold">
-                      4
+                      2
                     </span>
                     Migration Progress
                   </CardTitle>
