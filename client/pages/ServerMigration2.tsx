@@ -382,9 +382,18 @@ export default function ServerMigration2() {
                           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-20 animate-pulse"></div>
                         </div>
                       </div>
-                      <p className="text-center text-gray-600 text-xs font-medium">
-                        Switching server configuration... {switchProgress}%
-                      </p>
+                      <div className="flex items-center justify-center gap-2">
+                        <p className="text-center text-gray-600 text-xs font-medium">
+                          {showSwapping ? "Swapping servers..." : "Switching server configuration..."} {switchProgress}%
+                        </p>
+                        {showSwapping && (
+                          <div className="flex items-center gap-1">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></div>
+                            <div className="text-blue-600">⟷</div>
+                            <div className="w-2 h-2 bg-purple-500 rounded-full animate-bounce delay-100"></div>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
                 )}
