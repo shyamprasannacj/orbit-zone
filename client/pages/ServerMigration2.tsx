@@ -186,36 +186,57 @@ export default function ServerMigration2() {
     );
     if (stepIndex === -1) return;
 
-    // Update step status to completed
-    setMigrationSteps((prev) =>
-      prev.map((step) =>
-        step.id === activeStepForAuth
-          ? { ...step, status: "completed" as const }
-          : step,
-      ),
-    );
+    // Start switching process with progress bar
+    setIsSwitching(true);
+    setSwitchProgress(0);
 
-    // Update Current and Standby nodes based on switch logic
-    if (stepIndex === 0) {
-      // First switch: Current node -> new server IP, Standby remains old server 2
-      setCurrentNode(newIPs[0]);
-      if (serverCount > 1) {
-        setStandbyNode(oldIPs[1]); // Keep old server 2 as standby
-      }
-    } else if (stepIndex === 1) {
-      // Second switch: Current node -> new server 2, Standby -> new server 1
-      setCurrentNode(newIPs[1]);
-      setStandbyNode(newIPs[0]);
-    }
+    // Simulate switching progress
+    const progressInterval = setInterval(() => {
+      setSwitchProgress((prev) => {
+        const newProgress = prev + 10;
+        if (newProgress >= 100) {
+          clearInterval(progressInterval);
 
-    // Start next migration if available
-    const nextStepIndex = stepIndex + 1;
-    if (nextStepIndex < migrationSteps.length) {
-      const nextStep = migrationSteps[nextStepIndex];
-      if (nextStep.status === "pending") {
-        setTimeout(() => startStepMigration(nextStep.id), 1000);
-      }
-    }
+          // Complete the switch after progress reaches 100%
+          setTimeout(() => {
+            // Update step status to completed
+            setMigrationSteps((prev) =>
+              prev.map((step) =>
+                step.id === activeStepForAuth
+                  ? { ...step, status: "completed" as const }
+                  : step,
+              ),
+            );
+
+            // Update Current and Standby nodes based on switch logic
+            if (stepIndex === 0) {
+              // First switch: Current node -> new server IP, Standby remains old server 2
+              setCurrentNode(newIPs[0]);
+              if (serverCount > 1) {
+                setStandbyNode(oldIPs[1]); // Keep old server 2 as standby
+              }
+            } else if (stepIndex === 1) {
+              // Second switch: Current node -> new server 2, Standby -> new server 1
+              setCurrentNode(newIPs[1]);
+              setStandbyNode(newIPs[0]);
+            }
+
+            // Start next migration if available
+            const nextStepIndex = stepIndex + 1;
+            if (nextStepIndex < migrationSteps.length) {
+              const nextStep = migrationSteps[nextStepIndex];
+              if (nextStep.status === "pending") {
+                setTimeout(() => startStepMigration(nextStep.id), 1000);
+              }
+            }
+
+            setIsSwitching(false);
+            setSwitchProgress(0);
+          }, 500);
+        }
+        return newProgress;
+      });
+    }, 200);
 
     // Close dialog and reset form
     setShowAuthDialog(false);
