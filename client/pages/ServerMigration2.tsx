@@ -63,6 +63,8 @@ export default function ServerMigration2() {
   );
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [currentNode, setCurrentNode] = useState<string>("192.168.1.100");
+  const [standbyNode, setStandbyNode] = useState<string>("192.168.1.101");
 
   // Handle server count change
   const handleServerCountChange = (count: string) => {
@@ -75,6 +77,9 @@ export default function ServerMigration2() {
     setMigrationSteps([]);
     setCurrentAgentIPs(dummyOldIPs.slice(0, newCount));
     setMigrationStarted(false);
+    // Reset nodes to initial state
+    setCurrentNode("192.168.1.100");
+    setStandbyNode("192.168.1.101");
   };
 
   // Handle IP input changes
@@ -106,6 +111,12 @@ export default function ServerMigration2() {
     setMigrationSteps(steps);
     setCurrentAgentIPs([...oldIPs]);
     setMigrationStarted(true);
+
+    // Initialize nodes based on configured IPs
+    setCurrentNode(oldIPs[0]);
+    if (serverCount > 1) {
+      setStandbyNode(oldIPs[1]);
+    }
 
     // Start first migration automatically
     if (steps.length > 0) {
@@ -182,7 +193,18 @@ export default function ServerMigration2() {
       ),
     );
 
-    // Current agent IPs are already updated when migration completed
+    // Update Current and Standby nodes based on switch logic
+    if (stepIndex === 0) {
+      // First switch: Current node -> new server IP, Standby remains old server 2
+      setCurrentNode(newIPs[0]);
+      if (serverCount > 1) {
+        setStandbyNode(oldIPs[1]); // Keep old server 2 as standby
+      }
+    } else if (stepIndex === 1) {
+      // Second switch: Current node -> new server 2, Standby -> new server 1
+      setCurrentNode(newIPs[1]);
+      setStandbyNode(newIPs[0]);
+    }
 
     // Start next migration if available
     const nextStepIndex = stepIndex + 1;
@@ -258,6 +280,77 @@ export default function ServerMigration2() {
       {/* Main Content */}
       <div className="max-w-5xl mx-auto px-6 py-8">
         <div className="space-y-8">
+          {/* Current and Standby Nodes Display */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            {/* Current Node */}
+            <Card className="border-2 border-green-200 shadow-lg hover:shadow-xl transition-all duration-300">
+              <CardHeader className="bg-green-600 text-white rounded-t-lg">
+                <CardTitle className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="bg-green-100 p-2 rounded-lg">
+                      <Server className="w-5 h-5 text-green-600" />
+                    </div>
+                    <div>
+                      <span className="text-lg font-bold">Current Node</span>
+                      <p className="text-green-100 text-sm font-normal">
+                        Active server endpoint
+                      </p>
+                    </div>
+                  </div>
+                  <div className="bg-green-100 px-3 py-1 rounded-lg">
+                    <span className="text-green-600 font-bold text-sm">
+                      ACTIVE
+                    </span>
+                  </div>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 bg-green-50">
+                <div className="text-center">
+                  <div className="font-mono text-2xl font-bold text-green-700 mb-2">
+                    {currentNode}
+                  </div>
+                  <Badge className="bg-green-100 text-green-600">
+                    Primary Server
+                  </Badge>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Standby Node */}
+            <Card className="border-2 border-orange-200 shadow-lg hover:shadow-xl transition-all duration-300">
+              <CardHeader className="bg-orange-600 text-white rounded-t-lg">
+                <CardTitle className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="bg-orange-100 p-2 rounded-lg">
+                      <Server className="w-5 h-5 text-orange-600" />
+                    </div>
+                    <div>
+                      <span className="text-lg font-bold">Standby Node</span>
+                      <p className="text-orange-100 text-sm font-normal">
+                        Backup server endpoint
+                      </p>
+                    </div>
+                  </div>
+                  <div className="bg-orange-100 px-3 py-1 rounded-lg">
+                    <span className="text-orange-600 font-bold text-sm">
+                      STANDBY
+                    </span>
+                  </div>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 bg-orange-50">
+                <div className="text-center">
+                  <div className="font-mono text-2xl font-bold text-orange-700 mb-2">
+                    {standbyNode}
+                  </div>
+                  <Badge className="bg-orange-100 text-orange-600">
+                    Backup Server
+                  </Badge>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
           {/* Top Row: Server Count and Current Agent IPs */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Step 1: Server Count Selection with Details */}
