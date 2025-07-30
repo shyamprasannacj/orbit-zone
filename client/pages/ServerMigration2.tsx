@@ -68,7 +68,7 @@ export default function ServerMigration2() {
   const [isSwitching, setIsSwitching] = useState(false);
   const [switchProgress, setSwitchProgress] = useState(0);
   const [exeExecutionStatus, setExeExecutionStatus] = useState<{
-    [key: string]: "pending" | "completed";
+    [key: string]: "pending" | "setting-up" | "completed";
   }>({});
 
   // Auto-execute exe when migration step becomes ready-to-switch
