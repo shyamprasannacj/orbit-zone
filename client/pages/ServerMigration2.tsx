@@ -46,13 +46,21 @@ interface MigrationStep {
 
 export default function ServerMigration2() {
   const [serverCount, setServerCount] = useState<number>(1);
-  const [oldIPs, setOldIPs] = useState<string[]>(["192.168.1.100", "192.168.1.101"]);
+  const [oldIPs, setOldIPs] = useState<string[]>([
+    "192.168.1.100",
+    "192.168.1.101",
+  ]);
   const [newIPs, setNewIPs] = useState<string[]>(["", ""]);
   const [migrationSteps, setMigrationSteps] = useState<MigrationStep[]>([]);
-  const [currentAgentIPs, setCurrentAgentIPs] = useState<string[]>(["192.168.1.100", "192.168.1.101"]);
+  const [currentAgentIPs, setCurrentAgentIPs] = useState<string[]>([
+    "192.168.1.100",
+    "192.168.1.101",
+  ]);
   const [migrationStarted, setMigrationStarted] = useState(false);
   const [showAuthDialog, setShowAuthDialog] = useState(false);
-  const [activeStepForAuth, setActiveStepForAuth] = useState<string | null>(null);
+  const [activeStepForAuth, setActiveStepForAuth] = useState<string | null>(
+    null,
+  );
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -94,7 +102,7 @@ export default function ServerMigration2() {
         progress: 0,
       });
     }
-    
+
     setMigrationSteps(steps);
     setCurrentAgentIPs([...oldIPs]);
     setMigrationStarted(true);
@@ -107,28 +115,30 @@ export default function ServerMigration2() {
 
   // Start individual step migration
   const startStepMigration = (stepId: string) => {
-    setMigrationSteps(prev => 
-      prev.map(step => 
-        step.id === stepId 
-          ? { ...step, status: "in-progress" as const }
-          : step
-      )
+    setMigrationSteps((prev) =>
+      prev.map((step) =>
+        step.id === stepId ? { ...step, status: "in-progress" as const } : step,
+      ),
     );
 
     // Simulate migration progress
     const interval = setInterval(() => {
-      setMigrationSteps(prev => {
-        const updatedSteps = prev.map(step => {
+      setMigrationSteps((prev) => {
+        const updatedSteps = prev.map((step) => {
           if (step.id === stepId && step.status === "in-progress") {
-            const newProgress = Math.min(step.progress + Math.random() * 20 + 10, 100);
-            const newStatus: MigrationStep["status"] = newProgress >= 100 ? "ready-to-switch" : "in-progress";
+            const newProgress = Math.min(
+              step.progress + Math.random() * 20 + 10,
+              100,
+            );
+            const newStatus: MigrationStep["status"] =
+              newProgress >= 100 ? "ready-to-switch" : "in-progress";
             return { ...step, progress: newProgress, status: newStatus };
           }
           return step;
         });
 
         // Check if current step is ready to switch
-        const currentStep = updatedSteps.find(s => s.id === stepId);
+        const currentStep = updatedSteps.find((s) => s.id === stepId);
         if (currentStep?.status === "ready-to-switch") {
           clearInterval(interval);
         }
@@ -148,16 +158,18 @@ export default function ServerMigration2() {
   const handleAuthAndSwitch = () => {
     if (!activeStepForAuth) return;
 
-    const stepIndex = migrationSteps.findIndex(s => s.id === activeStepForAuth);
+    const stepIndex = migrationSteps.findIndex(
+      (s) => s.id === activeStepForAuth,
+    );
     if (stepIndex === -1) return;
 
     // Update step status to completed
-    setMigrationSteps(prev => 
-      prev.map(step => 
-        step.id === activeStepForAuth 
+    setMigrationSteps((prev) =>
+      prev.map((step) =>
+        step.id === activeStepForAuth
           ? { ...step, status: "completed" as const }
-          : step
-      )
+          : step,
+      ),
     );
 
     // Update current agent IPs
@@ -182,9 +194,11 @@ export default function ServerMigration2() {
   };
 
   const canStartMigration = () => {
-    return oldIPs.every(ip => ip.trim() !== "") && 
-           newIPs.every(ip => ip.trim() !== "") && 
-           !migrationStarted;
+    return (
+      oldIPs.every((ip) => ip.trim() !== "") &&
+      newIPs.every((ip) => ip.trim() !== "") &&
+      !migrationStarted
+    );
   };
 
   const getStepStatusBadge = (status: MigrationStep["status"]) => {
@@ -194,7 +208,11 @@ export default function ServerMigration2() {
       case "in-progress":
         return <Badge className="bg-blue-100 text-blue-600">In Progress</Badge>;
       case "ready-to-switch":
-        return <Badge className="bg-orange-100 text-orange-600">Ready to Switch</Badge>;
+        return (
+          <Badge className="bg-orange-100 text-orange-600">
+            Ready to Switch
+          </Badge>
+        );
       case "completed":
         return <Badge className="bg-green-100 text-green-600">Completed</Badge>;
     }
@@ -226,8 +244,6 @@ export default function ServerMigration2() {
                 </div>
               </div>
             </div>
-
-
           </div>
         </div>
       </div>
@@ -237,216 +253,219 @@ export default function ServerMigration2() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Left Side - Main Content */}
           <div className="lg:col-span-3 space-y-8">
-          {/* Step 1: Server Count Selection */}
-          <Card className="max-w-xs">
-            <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <span className="w-4 h-4 bg-blue-100 text-blue-600 rounded-full text-xs flex items-center justify-center font-semibold">
-                  1
-                </span>
-                Server Count
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-0">
-              <div className="space-y-2">
-                <Label htmlFor="server-count" className="text-xs">How many servers?</Label>
-                <Select
-                  value={serverCount.toString()}
-                  onValueChange={handleServerCountChange}
-                  disabled={migrationStarted}
-                >
-                  <SelectTrigger className="w-32">
-                    <SelectValue placeholder="Select server count" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="1">1 Server</SelectItem>
-                    <SelectItem value="2">2 Servers</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </CardContent>
-          </Card>
+            {/* Step 1: Server Count Selection */}
+            <Card className="max-w-xs">
+              <CardHeader className="pb-2">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <span className="w-4 h-4 bg-blue-100 text-blue-600 rounded-full text-xs flex items-center justify-center font-semibold">
+                    1
+                  </span>
+                  Server Count
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="pt-0">
+                <div className="space-y-2">
+                  <Label htmlFor="server-count" className="text-xs">
+                    How many servers?
+                  </Label>
+                  <Select
+                    value={serverCount.toString()}
+                    onValueChange={handleServerCountChange}
+                    disabled={migrationStarted}
+                  >
+                    <SelectTrigger className="w-32">
+                      <SelectValue placeholder="Select server count" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="1">1 Server</SelectItem>
+                      <SelectItem value="2">2 Servers</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </CardContent>
+            </Card>
 
-          {/* Step 2: Agent Details Section */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm flex items-center justify-center font-semibold">
-                  2
-                </span>
-                Agent Details (Old Server IPs)
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {serverCount === 1 ? (
-                  <div>
-                    <Label htmlFor="old-ip">Old Server IP</Label>
-                    <Input
-                      id="old-ip"
-                      type="text"
-                      placeholder="Enter old server IP"
-                      value={oldIPs[0]}
-                      onChange={(e) => handleOldIPChange(0, e.target.value)}
-                      disabled={migrationStarted}
-                    />
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Step 2: Agent Details Section */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm flex items-center justify-center font-semibold">
+                    2
+                  </span>
+                  Agent Details (Old Server IPs)
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {serverCount === 1 ? (
                     <div>
-                      <Label htmlFor="old-ip-1">Old Server IP 1</Label>
+                      <Label htmlFor="old-ip">Old Server IP</Label>
                       <Input
-                        id="old-ip-1"
+                        id="old-ip"
                         type="text"
-                        placeholder="Enter old server IP 1"
+                        placeholder="Enter old server IP"
                         value={oldIPs[0]}
                         onChange={(e) => handleOldIPChange(0, e.target.value)}
                         disabled={migrationStarted}
                       />
                     </div>
-                    <div>
-                      <Label htmlFor="old-ip-2">Old Server IP 2</Label>
-                      <Input
-                        id="old-ip-2"
-                        type="text"
-                        placeholder="Enter old server IP 2"
-                        value={oldIPs[1]}
-                        onChange={(e) => handleOldIPChange(1, e.target.value)}
-                        disabled={migrationStarted}
-                      />
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="old-ip-1">Old Server IP 1</Label>
+                        <Input
+                          id="old-ip-1"
+                          type="text"
+                          placeholder="Enter old server IP 1"
+                          value={oldIPs[0]}
+                          onChange={(e) => handleOldIPChange(0, e.target.value)}
+                          disabled={migrationStarted}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="old-ip-2">Old Server IP 2</Label>
+                        <Input
+                          id="old-ip-2"
+                          type="text"
+                          placeholder="Enter old server IP 2"
+                          value={oldIPs[1]}
+                          onChange={(e) => handleOldIPChange(1, e.target.value)}
+                          disabled={migrationStarted}
+                        />
+                      </div>
                     </div>
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
 
-          {/* Step 3: New Server Details Section */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm flex items-center justify-center font-semibold">
-                  3
-                </span>
-                New Server Details
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {serverCount === 1 ? (
-                  <div>
-                    <Label htmlFor="new-ip">New Server IP</Label>
-                    <Input
-                      id="new-ip"
-                      type="text"
-                      placeholder="Enter new server IP"
-                      value={newIPs[0]}
-                      onChange={(e) => handleNewIPChange(0, e.target.value)}
-                      disabled={migrationStarted}
-                    />
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Step 3: New Server Details Section */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm flex items-center justify-center font-semibold">
+                    3
+                  </span>
+                  New Server Details
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {serverCount === 1 ? (
                     <div>
-                      <Label htmlFor="new-ip-1">New Server IP 1</Label>
+                      <Label htmlFor="new-ip">New Server IP</Label>
                       <Input
-                        id="new-ip-1"
+                        id="new-ip"
                         type="text"
-                        placeholder="Enter new server IP 1"
+                        placeholder="Enter new server IP"
                         value={newIPs[0]}
                         onChange={(e) => handleNewIPChange(0, e.target.value)}
                         disabled={migrationStarted}
                       />
                     </div>
-                    <div>
-                      <Label htmlFor="new-ip-2">New Server IP 2</Label>
-                      <Input
-                        id="new-ip-2"
-                        type="text"
-                        placeholder="Enter new server IP 2"
-                        value={newIPs[1]}
-                        onChange={(e) => handleNewIPChange(1, e.target.value)}
-                        disabled={migrationStarted}
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Step 4: Migration Steps */}
-          {migrationStarted && (
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm flex items-center justify-center font-semibold">
-                    4
-                  </span>
-                  Migration Progress
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {migrationSteps.map((step, index) => (
-                    <div key={step.id} className="border rounded-lg p-4">
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-3">
-                          <Server className="w-5 h-5 text-blue-600" />
-                          <span className="font-medium">
-                            {oldIPs[index]} → {newIPs[index]}
-                          </span>
-                        </div>
-                        {getStepStatusBadge(step.status)}
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="new-ip-1">New Server IP 1</Label>
+                        <Input
+                          id="new-ip-1"
+                          type="text"
+                          placeholder="Enter new server IP 1"
+                          value={newIPs[0]}
+                          onChange={(e) => handleNewIPChange(0, e.target.value)}
+                          disabled={migrationStarted}
+                        />
                       </div>
-
-                      {step.status === "in-progress" && (
-                        <div className="space-y-2">
-                          <div className="w-full bg-gray-200 rounded-full h-2">
-                            <div 
-                              className="bg-blue-600 h-2 rounded-full transition-all duration-500"
-                              style={{ width: `${step.progress}%` }}
-                            />
-                          </div>
-                          <p className="text-sm text-gray-600">
-                            Migration in progress... {Math.round(step.progress)}%
-                          </p>
-                        </div>
-                      )}
-
-                      {step.status === "ready-to-switch" && (
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <CheckCircle className="w-4 h-4 text-green-600" />
-                            <span className="text-sm text-green-600">Migration complete</span>
-                          </div>
-                          <Button
-                            onClick={() => handleSwitchServer(step.id)}
-                            size="sm"
-                            className="flex items-center gap-2"
-                          >
-                            <Lock className="w-4 h-4" />
-                            Switch to {newIPs[index]}
-                          </Button>
-                        </div>
-                      )}
-
-                      {step.status === "completed" && (
-                        <div className="flex items-center gap-2">
-                          <CheckCircle className="w-4 h-4 text-green-600" />
-                          <span className="text-sm text-green-600">
-                            Successfully switched to {newIPs[index]}
-                          </span>
-                        </div>
-                      )}
+                      <div>
+                        <Label htmlFor="new-ip-2">New Server IP 2</Label>
+                        <Input
+                          id="new-ip-2"
+                          type="text"
+                          placeholder="Enter new server IP 2"
+                          value={newIPs[1]}
+                          onChange={(e) => handleNewIPChange(1, e.target.value)}
+                          disabled={migrationStarted}
+                        />
+                      </div>
                     </div>
-                  ))}
+                  )}
                 </div>
               </CardContent>
             </Card>
-          )}
 
+            {/* Step 4: Migration Steps */}
+            {migrationStarted && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm flex items-center justify-center font-semibold">
+                      4
+                    </span>
+                    Migration Progress
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {migrationSteps.map((step, index) => (
+                      <div key={step.id} className="border rounded-lg p-4">
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center gap-3">
+                            <Server className="w-5 h-5 text-blue-600" />
+                            <span className="font-medium">
+                              {oldIPs[index]} → {newIPs[index]}
+                            </span>
+                          </div>
+                          {getStepStatusBadge(step.status)}
+                        </div>
 
+                        {step.status === "in-progress" && (
+                          <div className="space-y-2">
+                            <div className="w-full bg-gray-200 rounded-full h-2">
+                              <div
+                                className="bg-blue-600 h-2 rounded-full transition-all duration-500"
+                                style={{ width: `${step.progress}%` }}
+                              />
+                            </div>
+                            <p className="text-sm text-gray-600">
+                              Migration in progress...{" "}
+                              {Math.round(step.progress)}%
+                            </p>
+                          </div>
+                        )}
+
+                        {step.status === "ready-to-switch" && (
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="text-sm text-green-600">
+                                Migration complete
+                              </span>
+                            </div>
+                            <Button
+                              onClick={() => handleSwitchServer(step.id)}
+                              size="sm"
+                              className="flex items-center gap-2"
+                            >
+                              <Lock className="w-4 h-4" />
+                              Switch to {newIPs[index]}
+                            </Button>
+                          </div>
+                        )}
+
+                        {step.status === "completed" && (
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-sm text-green-600">
+                              Successfully switched to {newIPs[index]}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
 
             {/* Start Migration Button */}
             {!migrationStarted && (
@@ -476,16 +495,20 @@ export default function ServerMigration2() {
               <CardContent>
                 <div className="space-y-2">
                   {currentAgentIPs.slice(0, serverCount).map((ip, index) => (
-                    <div key={index} className="flex items-center gap-2 p-2 bg-gray-50 rounded text-sm">
+                    <div
+                      key={index}
+                      className="flex items-center gap-2 p-2 bg-gray-50 rounded text-sm"
+                    >
                       <Server className="w-4 h-4 text-gray-600" />
                       <span className="font-mono text-xs">
                         {migrationSteps[index]?.status === "completed"
                           ? `${oldIPs[index]} → ${newIPs[index]}`
-                          : ip
-                        }
+                          : ip}
                       </span>
                       {migrationSteps[index]?.status === "completed" && (
-                        <Badge className="bg-green-100 text-green-600 text-xs">Updated</Badge>
+                        <Badge className="bg-green-100 text-green-600 text-xs">
+                          Updated
+                        </Badge>
                       )}
                     </div>
                   ))}
@@ -528,10 +551,7 @@ export default function ServerMigration2() {
             </div>
           </div>
           <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => setShowAuthDialog(false)}
-            >
+            <Button variant="outline" onClick={() => setShowAuthDialog(false)}>
               Cancel
             </Button>
             <Button

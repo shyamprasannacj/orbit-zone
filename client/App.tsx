@@ -29,7 +29,10 @@ const App = () => (
           <Route path="/" element={<PreCheck />} />
           <Route path="/troubleshoot" element={<Index />} />
           <Route path="/failover" element={<FailoverConfig />} />
-          <Route path="/validate-architecture" element={<ValidateArchitecture />} />
+          <Route
+            path="/validate-architecture"
+            element={<ValidateArchitecture />}
+          />
           <Route path="/test" element={<Test />} />
           <Route path="/standby" element={<StandbyPage />} />
           <Route path="/dashboard" element={<Dashboard />} />
