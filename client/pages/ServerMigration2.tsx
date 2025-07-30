@@ -523,11 +523,11 @@ export default function ServerMigration2() {
           {/* Server Configuration */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Step 1: Server Count Selection with Details */}
-            <Card className="border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
-              <CardHeader className="bg-gray-100 text-gray-700 rounded-t-lg">
+            <Card className="border-2 border-blue-200 shadow-lg hover:shadow-xl transition-all duration-300">
+              <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-t-lg">
                 <CardTitle className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="bg-blue-100 p-2 rounded-lg">
+                    <div className="bg-white p-2 rounded-lg">
                       <span className="w-4 h-4 bg-blue-600 text-white rounded-full text-xs flex items-center justify-center font-semibold">
                         1
                       </span>
@@ -548,7 +548,7 @@ export default function ServerMigration2() {
                   </div>
                 </CardTitle>
               </CardHeader>
-              <CardContent className="p-4 bg-blue-50">
+              <CardContent className="p-4 bg-gradient-to-br from-blue-50 to-blue-100">
                 <div className="space-y-4">
                   {/* Server Count Selection */}
                   <div className="bg-white border border-blue-200 rounded-lg p-3">
