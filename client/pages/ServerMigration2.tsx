@@ -411,7 +411,7 @@ export default function ServerMigration2() {
                             }
                             return newProgress;
                           });
-                        }, 200);
+                        }, 400);
                       }}
                       className="bg-orange-500 hover:bg-orange-600 text-white px-3 py-1 rounded-lg text-xs font-bold transition-all duration-200 shadow-md hover:shadow-lg"
                     >
