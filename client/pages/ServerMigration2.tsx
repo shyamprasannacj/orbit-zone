@@ -78,13 +78,21 @@ export default function ServerMigration2() {
         // Set as pending initially
         setExeExecutionStatus((prev) => ({ ...prev, [step.id]: "pending" }));
 
-        // Wait 5 seconds then show switch button
+        // After 3 seconds, start setting up
+        setTimeout(() => {
+          setExeExecutionStatus((prev) => ({
+            ...prev,
+            [step.id]: "setting-up",
+          }));
+        }, 3000);
+
+        // After 8 seconds total, show ready to switch
         setTimeout(() => {
           setExeExecutionStatus((prev) => ({
             ...prev,
             [step.id]: "completed",
           }));
-        }, 5000);
+        }, 8000);
       }
     });
   }, [migrationSteps, exeExecutionStatus]);
