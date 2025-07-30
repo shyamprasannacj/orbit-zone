@@ -465,32 +465,7 @@ export default function ServerMigration2() {
             </Card>
           )}
 
-          {/* Step 5: Agent Summary */}
-          {migrationStarted && (
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm flex items-center justify-center font-semibold">
-                    5
-                  </span>
-                  Current Agent IPs
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-2">
-                  {currentAgentIPs.map((ip, index) => (
-                    <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                      <Server className="w-4 h-4 text-gray-600" />
-                      <span className="font-mono text-sm">{ip}</span>
-                      {migrationSteps[index]?.status === "completed" && (
-                        <Badge className="bg-green-100 text-green-600 text-xs">Updated</Badge>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          )}
+
 
           {/* Start Migration Button */}
           {!migrationStarted && (
