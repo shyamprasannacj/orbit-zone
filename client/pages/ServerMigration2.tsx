@@ -67,18 +67,23 @@ export default function ServerMigration2() {
   const [standbyNode, setStandbyNode] = useState<string>("192.168.1.101");
   const [isSwitching, setIsSwitching] = useState(false);
   const [switchProgress, setSwitchProgress] = useState(0);
-  const [exeExecutionStatus, setExeExecutionStatus] = useState<{[key: string]: 'pending' | 'completed'}>({});
+  const [exeExecutionStatus, setExeExecutionStatus] = useState<{
+    [key: string]: "pending" | "completed";
+  }>({});
 
   // Auto-execute exe when migration step becomes ready-to-switch
   useEffect(() => {
     migrationSteps.forEach((step) => {
-      if (step.status === 'ready-to-switch' && !exeExecutionStatus[step.id]) {
+      if (step.status === "ready-to-switch" && !exeExecutionStatus[step.id]) {
         // Set as pending initially
-        setExeExecutionStatus(prev => ({ ...prev, [step.id]: 'pending' }));
+        setExeExecutionStatus((prev) => ({ ...prev, [step.id]: "pending" }));
 
         // Wait 5 seconds then show switch button
         setTimeout(() => {
-          setExeExecutionStatus(prev => ({ ...prev, [step.id]: 'completed' }));
+          setExeExecutionStatus((prev) => ({
+            ...prev,
+            [step.id]: "completed",
+          }));
         }, 5000);
       }
     });
@@ -398,9 +403,11 @@ export default function ServerMigration2() {
                             />
                           </div>
                           <div>
-                            <span className={`text-lg font-bold ${
-                              isSwitching ? "text-white" : "text-sky-800"
-                            }`}>
+                            <span
+                              className={`text-lg font-bold ${
+                                isSwitching ? "text-white" : "text-sky-800"
+                              }`}
+                            >
                               Current Node
                             </span>
                             <p
@@ -480,9 +487,11 @@ export default function ServerMigration2() {
                             />
                           </div>
                           <div>
-                            <span className={`text-lg font-bold ${
-                              isSwitching ? "text-white" : "text-purple-800"
-                            }`}>
+                            <span
+                              className={`text-lg font-bold ${
+                                isSwitching ? "text-white" : "text-purple-800"
+                              }`}
+                            >
                               Standby Node
                             </span>
                             <p
@@ -813,7 +822,9 @@ export default function ServerMigration2() {
                         </span>
                       </div>
                       <div>
-                        <span className="text-xl font-bold">Migration Progress</span>
+                        <span className="text-xl font-bold">
+                          Migration Progress
+                        </span>
                         <p className="text-blue-100 text-sm font-normal">
                           Server migration workflow status
                         </p>
@@ -821,7 +832,12 @@ export default function ServerMigration2() {
                     </div>
                     <div className="bg-blue-100 px-4 py-2 rounded-lg">
                       <span className="text-blue-600 font-bold text-sm">
-                        {migrationSteps.filter(step => step.status === "completed").length} / {migrationSteps.length} Complete
+                        {
+                          migrationSteps.filter(
+                            (step) => step.status === "completed",
+                          ).length
+                        }{" "}
+                        / {migrationSteps.length} Complete
                       </span>
                     </div>
                   </CardTitle>
@@ -835,36 +851,51 @@ export default function ServerMigration2() {
                           step.status === "completed"
                             ? "bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200"
                             : step.status === "in-progress"
-                            ? "bg-gradient-to-r from-blue-50 to-sky-50 border-2 border-blue-300 ring-2 ring-blue-200"
-                            : step.status === "ready-to-switch"
-                            ? "bg-gradient-to-r from-orange-50 to-amber-50 border-2 border-orange-300"
-                            : "bg-gradient-to-r from-gray-50 to-slate-50 border-2 border-gray-200"
+                              ? "bg-gradient-to-r from-blue-50 to-sky-50 border-2 border-blue-300 ring-2 ring-blue-200"
+                              : step.status === "ready-to-switch"
+                                ? "bg-gradient-to-r from-orange-50 to-amber-50 border-2 border-orange-300"
+                                : "bg-gradient-to-r from-gray-50 to-slate-50 border-2 border-gray-200"
                         }`}
                       >
                         {/* Progress indicator bar on left */}
-                        <div className={`absolute left-0 top-0 bottom-0 w-1 ${
-                          step.status === "completed" ? "bg-green-500"
-                          : step.status === "in-progress" ? "bg-blue-500"
-                          : step.status === "ready-to-switch" ? "bg-orange-500"
-                          : "bg-gray-300"
-                        }`} />
+                        <div
+                          className={`absolute left-0 top-0 bottom-0 w-1 ${
+                            step.status === "completed"
+                              ? "bg-green-500"
+                              : step.status === "in-progress"
+                                ? "bg-blue-500"
+                                : step.status === "ready-to-switch"
+                                  ? "bg-orange-500"
+                                  : "bg-gray-300"
+                          }`}
+                        />
 
                         <div className="p-6 pl-8">
                           {/* Header with server info and status */}
                           <div className="flex items-center justify-between mb-4">
                             <div className="flex items-center gap-4">
-                              <div className={`p-3 rounded-xl shadow-md ${
-                                step.status === "completed" ? "bg-green-100"
-                                : step.status === "in-progress" ? "bg-blue-100"
-                                : step.status === "ready-to-switch" ? "bg-orange-100"
-                                : "bg-gray-100"
-                              }`}>
-                                <Server className={`w-6 h-6 ${
-                                  step.status === "completed" ? "text-green-600"
-                                  : step.status === "in-progress" ? "text-blue-600"
-                                  : step.status === "ready-to-switch" ? "text-orange-600"
-                                  : "text-gray-600"
-                                }`} />
+                              <div
+                                className={`p-3 rounded-xl shadow-md ${
+                                  step.status === "completed"
+                                    ? "bg-green-100"
+                                    : step.status === "in-progress"
+                                      ? "bg-blue-100"
+                                      : step.status === "ready-to-switch"
+                                        ? "bg-orange-100"
+                                        : "bg-gray-100"
+                                }`}
+                              >
+                                <Server
+                                  className={`w-6 h-6 ${
+                                    step.status === "completed"
+                                      ? "text-green-600"
+                                      : step.status === "in-progress"
+                                        ? "text-blue-600"
+                                        : step.status === "ready-to-switch"
+                                          ? "text-orange-600"
+                                          : "text-gray-600"
+                                  }`}
+                                />
                               </div>
                               <div>
                                 <div className="flex items-center gap-3 mb-1">
@@ -927,7 +958,7 @@ export default function ServerMigration2() {
                           {step.status === "ready-to-switch" && (
                             <div className="space-y-4">
                               {/* Action Required Section */}
-                              {exeExecutionStatus[step.id] === 'pending' && (
+                              {exeExecutionStatus[step.id] === "pending" && (
                                 <div className="bg-gradient-to-r from-yellow-50 to-amber-50 border-2 border-yellow-300 rounded-lg p-5 shadow-lg">
                                   <div className="flex items-start gap-4">
                                     <div className="bg-yellow-500 p-3 rounded-full shadow-md">
@@ -938,7 +969,9 @@ export default function ServerMigration2() {
                                         Action Required
                                       </h3>
                                       <p className="text-yellow-700 font-medium mb-4">
-                                        Download and execute the integration file on the new server to complete the migration.
+                                        Download and execute the integration
+                                        file on the new server to complete the
+                                        migration.
                                       </p>
 
                                       {/* Server Info */}
@@ -946,37 +979,74 @@ export default function ServerMigration2() {
                                         <div className="flex items-center justify-between mb-3">
                                           <div>
                                             <p className="text-sm text-yellow-600 mb-1">
-                                              <strong>Target Server:</strong> <span className="font-mono bg-yellow-200 px-2 py-1 rounded">{newIPs[index]}</span>
+                                              <strong>Target Server:</strong>{" "}
+                                              <span className="font-mono bg-yellow-200 px-2 py-1 rounded">
+                                                {newIPs[index]}
+                                              </span>
                                             </p>
                                             <p className="text-sm text-yellow-600">
-                                              <strong>Required File:</strong> <span className="font-mono bg-yellow-200 px-2 py-1 rounded">integration.exe</span>
+                                              <strong>Required File:</strong>{" "}
+                                              <span className="font-mono bg-yellow-200 px-2 py-1 rounded">
+                                                integration.exe
+                                              </span>
                                             </p>
                                           </div>
                                           <Button
                                             onClick={() => {
                                               // Simulate download
-                                              const link = document.createElement('a');
-                                              link.href = '/api/download/integration.exe';
-                                              link.download = 'integration.exe';
+                                              const link =
+                                                document.createElement("a");
+                                              link.href =
+                                                "/api/download/integration.exe";
+                                              link.download = "integration.exe";
                                               link.click();
                                             }}
                                             className="bg-yellow-600 hover:bg-yellow-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
                                             size="sm"
                                           >
-                                            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                            <svg
+                                              className="w-4 h-4 mr-2"
+                                              fill="none"
+                                              stroke="currentColor"
+                                              viewBox="0 0 24 24"
+                                            >
+                                              <path
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth={2}
+                                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                              />
                                             </svg>
                                             Download
                                           </Button>
                                         </div>
 
                                         <div className="bg-yellow-50 border border-yellow-300 rounded-lg p-3">
-                                          <h4 className="font-semibold text-yellow-800 text-sm mb-2">Instructions:</h4>
+                                          <h4 className="font-semibold text-yellow-800 text-sm mb-2">
+                                            Instructions:
+                                          </h4>
                                           <ol className="text-sm text-yellow-700 space-y-1 list-decimal list-inside">
-                                            <li>Download the <code className="bg-yellow-200 px-1 rounded">integration.exe</code> file</li>
-                                            <li>Transfer it to the new server at <code className="bg-yellow-200 px-1 rounded">{newIPs[index]}</code></li>
-                                            <li>Execute the file to initialize all services</li>
-                                            <li>Wait for the switch server button to appear</li>
+                                            <li>
+                                              Download the{" "}
+                                              <code className="bg-yellow-200 px-1 rounded">
+                                                integration.exe
+                                              </code>{" "}
+                                              file
+                                            </li>
+                                            <li>
+                                              Transfer it to the new server at{" "}
+                                              <code className="bg-yellow-200 px-1 rounded">
+                                                {newIPs[index]}
+                                              </code>
+                                            </li>
+                                            <li>
+                                              Execute the file to initialize all
+                                              services
+                                            </li>
+                                            <li>
+                                              Wait for the switch server button
+                                              to appear
+                                            </li>
                                           </ol>
                                         </div>
                                       </div>
@@ -986,7 +1056,7 @@ export default function ServerMigration2() {
                               )}
 
                               {/* Switch Server Section (shown after exe execution) */}
-                              {exeExecutionStatus[step.id] === 'completed' && (
+                              {exeExecutionStatus[step.id] === "completed" && (
                                 <div className="bg-orange-100 border border-orange-200 rounded-lg p-4">
                                   <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-3">
@@ -998,12 +1068,15 @@ export default function ServerMigration2() {
                                           Ready to Switch Server
                                         </p>
                                         <p className="text-sm text-orange-600">
-                                          Application is running on new server. Switch to activate.
+                                          Application is running on new server.
+                                          Switch to activate.
                                         </p>
                                       </div>
                                     </div>
                                     <Button
-                                      onClick={() => handleSwitchServer(step.id)}
+                                      onClick={() =>
+                                        handleSwitchServer(step.id)
+                                      }
                                       className="bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all duration-200"
                                       size="sm"
                                     >
@@ -1028,7 +1101,11 @@ export default function ServerMigration2() {
                                     Migration Successfully Completed
                                   </p>
                                   <p className="text-sm text-green-600">
-                                    Server switched to <span className="font-mono bg-green-200 px-2 py-1 rounded">{newIPs[index]}</span> and is now active.
+                                    Server switched to{" "}
+                                    <span className="font-mono bg-green-200 px-2 py-1 rounded">
+                                      {newIPs[index]}
+                                    </span>{" "}
+                                    and is now active.
                                   </p>
                                 </div>
                               </div>
@@ -1047,7 +1124,8 @@ export default function ServerMigration2() {
                                     Waiting to Start Migration
                                   </p>
                                   <p className="text-sm text-gray-600">
-                                    This server migration will begin after previous steps complete.
+                                    This server migration will begin after
+                                    previous steps complete.
                                   </p>
                                 </div>
                               </div>
