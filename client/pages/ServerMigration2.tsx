@@ -411,10 +411,13 @@ export default function ServerMigration2() {
                     } ${showSwapping ? "animate-bounce" : ""}`}
                     style={{
                       transform: showSwapping
-                        ? "translateX(10px) rotate(2deg)"
+                        ? "translateX(calc(100% + 1rem)) scale(1.05) rotateY(360deg)"
                         : isSwitching
-                          ? "scale(1.05)"
-                          : "scale(1)"
+                          ? "scale(1.05) rotateX(2deg)"
+                          : "scale(1)",
+                      filter: showSwapping ? "drop-shadow(0 15px 25px rgba(59, 130, 246, 0.4))" : "none",
+                      zIndex: showSwapping ? 20 : 1,
+                      transition: "all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)"
                     }}
                   >
                     <div
