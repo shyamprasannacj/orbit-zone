@@ -442,7 +442,7 @@ export default function ServerMigration2() {
                     </div>
                   </div>
 
-                  {/* Server Statistics */}
+                  {/* Server Migration Status */}
                   <div className="bg-white border border-blue-200 rounded-lg p-3">
                     <div className="flex items-center space-x-2 mb-3">
                       <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
@@ -450,19 +450,45 @@ export default function ServerMigration2() {
                         Migration Status
                       </h4>
                     </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-2 text-center">
-                        <div className="text-lg font-bold text-blue-600">
-                          {migrationSteps.filter(step => step.status === "completed").length}
-                        </div>
-                        <div className="text-xs text-gray-600">Migrated</div>
-                      </div>
-                      <div className="bg-gray-50 border border-gray-200 rounded-lg p-2 text-center">
-                        <div className="text-lg font-bold text-gray-600">
-                          {serverCount - migrationSteps.filter(step => step.status === "completed").length}
-                        </div>
-                        <div className="text-xs text-gray-600">Pending</div>
-                      </div>
+                    <div className="space-y-2">
+                      {Array.from({ length: serverCount }, (_, index) => {
+                        const migrationStep = migrationSteps[index];
+                        const isCompleted = migrationStep?.status === "completed";
+
+                        return (
+                          <div key={`status-${index}`} className="bg-blue-50 border border-blue-200 rounded-lg p-2">
+                            <div className="text-xs space-y-1">
+                              <div className="flex justify-between items-center">
+                                <span className="text-gray-600">Old Server {index + 1}:</span>
+                                <span className={`font-semibold text-xs px-2 py-0.5 rounded ${
+                                  isCompleted
+                                    ? 'bg-green-100 text-green-600'
+                                    : 'bg-orange-100 text-orange-600'
+                                }`}>
+                                  {isCompleted ? 'Migrated' : 'Awaiting Migration'}
+                                </span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-gray-600">New Server {index + 1}:</span>
+                                <span className={`font-semibold text-xs px-2 py-0.5 rounded ${
+                                  isCompleted
+                                    ? 'bg-green-100 text-green-600'
+                                    : newIPs[index]?.trim()
+                                      ? 'bg-blue-100 text-blue-600'
+                                      : 'bg-gray-100 text-gray-600'
+                                }`}>
+                                  {isCompleted
+                                    ? 'Active'
+                                    : newIPs[index]?.trim()
+                                      ? 'Ready for Setup'
+                                      : 'Pending Configuration'
+                                  }
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
