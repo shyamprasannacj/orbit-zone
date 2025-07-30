@@ -712,10 +712,10 @@ export default function ServerMigration2() {
                   </div>
 
                   {/* Server Migration Status */}
-                  <div className="bg-white border border-blue-200 rounded-lg p-3">
+                  <div className="bg-white border-2 border-indigo-300 rounded-lg p-4 shadow-md">
                     <div className="flex items-center space-x-2 mb-3">
-                      <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                      <h4 className="font-medium text-blue-700 text-sm">
+                      <div className="w-3 h-3 bg-indigo-600 rounded-full"></div>
+                      <h4 className="font-semibold text-indigo-800 text-sm">
                         Migration Status
                       </h4>
                     </div>
@@ -728,7 +728,7 @@ export default function ServerMigration2() {
                         return (
                           <div
                             key={`status-${index}`}
-                            className="bg-blue-50 border border-blue-200 rounded-lg p-2"
+                            className="bg-gradient-to-r from-indigo-100 to-indigo-200 border-2 border-indigo-300 rounded-lg p-3 shadow-sm"
                           >
                             <div className="text-xs space-y-1">
                               <div className="flex justify-between items-center">
