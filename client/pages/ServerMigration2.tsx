@@ -395,8 +395,13 @@ export default function ServerMigration2() {
                                 setStandbyNode(tempNode);
 
                                 setIsSwitching(false);
-                                setSwitchProgress(0);
+                                setSwitchComplete(true);
                                 setShowSwapping(false);
+                                // Reset after 5 seconds
+                                setTimeout(() => {
+                                  setSwitchProgress(0);
+                                  setSwitchComplete(false);
+                                }, 5000);
                               }, 500);
                             }
                             return newProgress;
