@@ -650,8 +650,8 @@ export default function ServerMigration2() {
             </Card>
 
             {/* Current Agent IPs Section */}
-            <Card className="border-2 border-indigo-200 shadow-lg hover:shadow-xl transition-all duration-300">
-              <CardHeader className="bg-gradient-to-r from-indigo-600 to-indigo-700 text-white rounded-t-lg">
+            <Card className="border-2 border-blue-200 shadow-lg hover:shadow-xl transition-all duration-300">
+              <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-t-lg">
                 <CardTitle className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className="bg-white p-2 rounded-lg">
