@@ -637,8 +637,8 @@ export default function ServerMigration2() {
                   </div>
                 </CardTitle>
               </CardHeader>
-              <CardContent className="p-4 bg-gradient-to-br from-blue-50 to-blue-100">
-                <div className="space-y-4">
+              <CardContent className="p-3 bg-gradient-to-br from-blue-50 to-blue-100">
+                <div className="space-y-3">
                   {/* Server Count Selection */}
                   <div className="bg-white border-2 border-blue-300 rounded-lg p-4 shadow-md">
                     <div className="flex items-center space-x-2 mb-3">
