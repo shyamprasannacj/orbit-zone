@@ -650,30 +650,30 @@ export default function ServerMigration2() {
             </Card>
 
             {/* Current Agent IPs Section */}
-            <Card className="border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
-              <CardHeader className="bg-gray-100 text-gray-700 rounded-t-lg">
+            <Card className="border-2 border-indigo-200 shadow-lg hover:shadow-xl transition-all duration-300">
+              <CardHeader className="bg-gradient-to-r from-indigo-600 to-indigo-700 text-white rounded-t-lg">
                 <CardTitle className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="bg-blue-100 p-2 rounded-lg">
-                      <Server className="w-5 h-5 text-blue-600" />
+                    <div className="bg-white p-2 rounded-lg">
+                      <Server className="w-5 h-5 text-indigo-600" />
                     </div>
                     <div>
                       <span className="text-lg font-bold">
                         Migration Server Details
                       </span>
-                      <p className="text-blue-100 text-sm font-normal">
+                      <p className="text-indigo-100 text-sm font-normal">
                         Active server endpoints
                       </p>
                     </div>
                   </div>
-                  <div className="bg-blue-100 px-3 py-1 rounded-lg">
-                    <span className="text-blue-600 font-bold text-sm">
+                  <div className="bg-indigo-100 px-3 py-1 rounded-lg">
+                    <span className="text-indigo-600 font-bold text-sm">
                       {serverCount} Server{serverCount > 1 ? "s" : ""}
                     </span>
                   </div>
                 </CardTitle>
               </CardHeader>
-              <CardContent className="p-4 bg-blue-50">
+              <CardContent className="p-4 bg-gradient-to-br from-indigo-50 to-indigo-100">
                 <div className="space-y-3">
                   <div className="bg-white border border-blue-200 rounded-lg p-3">
                     <div className="flex items-center space-x-2 mb-3">
