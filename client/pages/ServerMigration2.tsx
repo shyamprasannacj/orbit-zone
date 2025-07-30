@@ -459,8 +459,8 @@ export default function ServerMigration2() {
                               switchComplete ? "text-green-700" : "text-gray-700"
                             }`}>
                               {switchComplete
-                                ? "✅ Switching Complete"
-                                : `⚡ Switching Configuration ${switchProgress}%`}
+                                ? "Switching Complete"
+                                : `Switching ${switchProgress}%`}
                             </p>
                           </div>
                         </div>
