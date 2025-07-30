@@ -182,10 +182,7 @@ export default function ServerMigration2() {
       ),
     );
 
-    // Update current agent IPs
-    const updatedAgentIPs = [...currentAgentIPs];
-    updatedAgentIPs[stepIndex] = migrationSteps[stepIndex].newIP;
-    setCurrentAgentIPs(updatedAgentIPs);
+    // Current agent IPs are already updated when migration completed
 
     // Start next migration if available
     const nextStepIndex = stepIndex + 1;
