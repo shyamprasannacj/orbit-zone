@@ -268,6 +268,7 @@ export default function ServerMigration2() {
 
             setIsSwitching(false);
             setSwitchProgress(0);
+            setShowSwapping(false);
           }, 500);
         }
         return newProgress;
