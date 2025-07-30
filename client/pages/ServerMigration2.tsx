@@ -238,18 +238,18 @@ export default function ServerMigration2() {
           {/* Left Side - Main Content */}
           <div className="lg:col-span-3 space-y-8">
           {/* Step 1: Server Count Selection */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm flex items-center justify-center font-semibold">
+          <Card className="max-w-md">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-lg">
+                <span className="w-5 h-5 bg-blue-100 text-blue-600 rounded-full text-xs flex items-center justify-center font-semibold">
                   1
                 </span>
                 Server Count Selection
               </CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <Label htmlFor="server-count">How many servers do you want to migrate?</Label>
+            <CardContent className="pt-0">
+              <div className="space-y-3">
+                <Label htmlFor="server-count" className="text-sm">How many servers do you want to migrate?</Label>
                 <Select
                   value={serverCount.toString()}
                   onValueChange={handleServerCountChange}
