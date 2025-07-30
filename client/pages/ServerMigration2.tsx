@@ -129,6 +129,7 @@ export default function ServerMigration2() {
     setMigrationSteps(steps);
     setCurrentAgentIPs([...oldIPs]);
     setMigrationStarted(true);
+    setExeExecutionStatus({});
 
     // Initialize nodes based on configured IPs
     setCurrentNode(oldIPs[0]);
