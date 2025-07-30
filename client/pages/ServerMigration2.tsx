@@ -221,6 +221,11 @@ export default function ServerMigration2() {
     setIsSwitching(true);
     setSwitchProgress(0);
 
+    // Show swapping animation at 30% progress
+    setTimeout(() => {
+      setShowSwapping(true);
+    }, 600);
+
     // Simulate switching progress
     const progressInterval = setInterval(() => {
       setSwitchProgress((prev) => {
