@@ -443,7 +443,7 @@ export default function ServerMigration2() {
             </div>
           </div>
 
-          {/* Top Row: Server Count and Current Agent IPs */}
+          {/* Server Configuration */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Step 1: Server Count Selection with Details */}
             <Card className="border-2 border-blue-200 shadow-lg hover:shadow-xl transition-all duration-300">
