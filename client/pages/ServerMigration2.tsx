@@ -465,87 +465,52 @@ export default function ServerMigration2() {
                       }}
                     >
                       <div
-                        className={`text-gray-700 rounded-t-lg p-3 transition-all duration-500 ${
-                          isSwitching
-                            ? "bg-gradient-to-r from-blue-500 to-blue-600"
-                            : "bg-sky-100"
-                        }`}
+                        className="text-gray-700 rounded-t-lg p-3 bg-sky-100"
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <div
-                              className={`p-1.5 rounded-lg transition-all duration-300 ${
-                                isSwitching
-                                  ? "bg-blue-100 scale-110"
-                                  : "bg-white"
-                              }`}
+                              className="p-1.5 rounded-lg bg-white"
                             >
                               <Server
-                                className={`w-4 h-4 transition-colors duration-300 ${
-                                  isSwitching ? "text-blue-600" : "text-sky-600"
-                                }`}
+                                className="w-4 h-4 text-sky-600"
                               />
                             </div>
                             <div>
                               <span
-                                className={`text-sm font-bold transition-colors duration-300 ${
-                                  isSwitching ? "text-white" : "text-sky-800"
-                                }`}
+                                className="text-sm font-bold text-sky-800"
                               >
                                 Current Node
                               </span>
                               <p
-                                className={`text-xs font-normal transition-colors duration-300 ${
-                                  isSwitching ? "text-blue-100" : "text-sky-600"
-                                }`}
+                                className="text-xs font-normal text-sky-600"
                               >
                                 Active server
                               </p>
                             </div>
                           </div>
                           <div
-                            className={`px-2 py-1 rounded-lg transition-all duration-300 ${
-                              isSwitching
-                                ? "bg-blue-100 animate-bounce"
-                                : "bg-white"
-                            }`}
+                            className="px-2 py-1 rounded-lg bg-white"
                           >
                             <span
-                              className={`font-bold text-xs transition-colors duration-300 ${
-                                isSwitching ? "text-blue-600" : "text-sky-600"
-                              }`}
+                              className="font-bold text-xs text-sky-600"
                             >
-                              {isSwitching ? "SWITCHING" : "ACTIVE"}
+                              ACTIVE
                             </span>
                           </div>
                         </div>
                       </div>
                       <div
-                        className={`p-4 transition-all duration-500 ${
-                          isSwitching ? "bg-blue-50" : "bg-sky-50"
-                        }`}
+                        className="p-4 bg-sky-50"
                       >
                         <div className="text-center">
                           <div
-                            className={`font-mono text-xl font-bold mb-2 transition-all duration-500 ${
-                              isSwitching
-                                ? "text-blue-700 animate-pulse"
-                                : "text-sky-700"
-                            } ${showSwapping ? "animate-ping" : ""}`}
-                            style={{
-                              transform: showSwapping
-                                ? "scale(1.1)"
-                                : "scale(1)",
-                            }}
+                            className="font-mono text-xl font-bold mb-2 text-sky-700"
                           >
                             {currentNode}
                           </div>
                           <Badge
-                            className={`transition-all duration-300 ${
-                              isSwitching
-                                ? "bg-blue-100 text-blue-600"
-                                : "bg-sky-100 text-sky-600"
-                            }`}
+                            className="bg-sky-100 text-sky-600"
                           >
                             Primary Server
                           </Badge>
