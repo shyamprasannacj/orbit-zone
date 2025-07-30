@@ -275,7 +275,7 @@ export default function ServerMigration2() {
               setSwitchProgress(0);
               setSwitchComplete(false);
             }, 5000);
-          }, 500);
+          }, 1000);
         }
         return newProgress;
       });
