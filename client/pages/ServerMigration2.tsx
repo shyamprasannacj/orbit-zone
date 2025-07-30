@@ -50,7 +50,7 @@ export default function ServerMigration2() {
     "192.168.1.100",
     "192.168.1.101",
   ]);
-  const [newIPs, setNewIPs] = useState<string[]>(["", ""]);
+  const [newIPs, setNewIPs] = useState<string[]>(["1.1.1.1", "2.2.2.2"]);
   const [migrationSteps, setMigrationSteps] = useState<MigrationStep[]>([]);
   const [currentAgentIPs, setCurrentAgentIPs] = useState<string[]>([
     "192.168.1.100",
