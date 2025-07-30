@@ -307,76 +307,52 @@ export default function ServerMigration2() {
                     </div>
                   </div>
 
-                  {/* Old Server Details */}
+                  {/* Server IP Configuration */}
                   <div className="bg-white border border-blue-200 rounded-lg p-3">
                     <div className="flex items-center space-x-2 mb-3">
                       <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
                       <h4 className="font-medium text-blue-700 text-sm">
-                        Old Server IPs ({serverCount} total)
+                        Server IP Configuration ({serverCount} total)
                       </h4>
                     </div>
-                    <div className="space-y-2">
+                    <div className="space-y-3">
                       {Array.from({ length: serverCount }, (_, index) => (
-                        <div key={`old-${index}`} className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-                          <div className="flex items-center justify-between mb-2">
-                            <div className="flex items-center gap-2">
-                              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                              <span className="font-semibold text-gray-800 text-sm">
-                                Server {index + 1}
-                              </span>
+                        <div key={`server-${index}`} className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-3">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                            <span className="font-semibold text-gray-800 text-sm">
+                              Server {index + 1}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                              <Label htmlFor={`old-ip-${index}`} className="text-xs text-gray-600 mb-1 block">
+                                Old Server IP
+                              </Label>
+                              <Input
+                                id={`old-ip-${index}`}
+                                type="text"
+                                placeholder="Enter old server IP"
+                                value={oldIPs[index] || ""}
+                                onChange={(e) => handleOldIPChange(index, e.target.value)}
+                                disabled={migrationStarted}
+                                className="text-xs h-8"
+                              />
                             </div>
-                          </div>
-                          <div className="space-y-2">
-                            <Label htmlFor={`old-ip-${index}`} className="text-xs text-gray-600">
-                              Old Server IP
-                            </Label>
-                            <Input
-                              id={`old-ip-${index}`}
-                              type="text"
-                              placeholder="Enter old server IP"
-                              value={oldIPs[index] || ""}
-                              onChange={(e) => handleOldIPChange(index, e.target.value)}
-                              disabled={migrationStarted}
-                              className="text-xs"
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* New Server Details */}
-                  <div className="bg-white border border-blue-200 rounded-lg p-3">
-                    <div className="flex items-center space-x-2 mb-3">
-                      <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                      <h4 className="font-medium text-blue-700 text-sm">
-                        New Server IPs ({serverCount} total)
-                      </h4>
-                    </div>
-                    <div className="space-y-2">
-                      {Array.from({ length: serverCount }, (_, index) => (
-                        <div key={`new-${index}`} className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-                          <div className="flex items-center justify-between mb-2">
-                            <div className="flex items-center gap-2">
-                              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                              <span className="font-semibold text-gray-800 text-sm">
-                                Server {index + 1}
-                              </span>
+                            <div>
+                              <Label htmlFor={`new-ip-${index}`} className="text-xs text-gray-600 mb-1 block">
+                                New Server IP
+                              </Label>
+                              <Input
+                                id={`new-ip-${index}`}
+                                type="text"
+                                placeholder="Enter new server IP"
+                                value={newIPs[index] || ""}
+                                onChange={(e) => handleNewIPChange(index, e.target.value)}
+                                disabled={migrationStarted}
+                                className="text-xs h-8"
+                              />
                             </div>
-                          </div>
-                          <div className="space-y-2">
-                            <Label htmlFor={`new-ip-${index}`} className="text-xs text-gray-600">
-                              New Server IP
-                            </Label>
-                            <Input
-                              id={`new-ip-${index}`}
-                              type="text"
-                              placeholder="Enter new server IP"
-                              value={newIPs[index] || ""}
-                              onChange={(e) => handleNewIPChange(index, e.target.value)}
-                              disabled={migrationStarted}
-                              className="text-xs"
-                            />
                           </div>
                         </div>
                       ))}
