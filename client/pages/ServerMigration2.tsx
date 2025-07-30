@@ -1002,6 +1002,26 @@ export default function ServerMigration2() {
                                 </div>
                               )}
 
+                              {/* Server Setting Up Section */}
+                              {exeExecutionStatus[step.id] === "setting-up" && (
+                                <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 shadow-sm">
+                                  <div className="text-center space-y-4">
+                                    <div className="flex items-center justify-center gap-3">
+                                      <RefreshCw className="w-5 h-5 text-blue-600 animate-spin" />
+                                      <p className="text-blue-800 text-base font-medium">
+                                        Server is setting up in the new location
+                                      </p>
+                                    </div>
+                                    <div className="w-full bg-blue-200 rounded-full h-2">
+                                      <div className="bg-blue-600 h-2 rounded-full animate-pulse" style={{ width: "75%" }}></div>
+                                    </div>
+                                    <p className="text-blue-600 text-sm">
+                                      Initializing services and configurations...
+                                    </p>
+                                  </div>
+                                </div>
+                              )}
+
                               {/* Switch Server Section (shown after exe execution) */}
                               {exeExecutionStatus[step.id] === "completed" && (
                                 <div className="bg-orange-100 border border-orange-200 rounded-lg p-4">
