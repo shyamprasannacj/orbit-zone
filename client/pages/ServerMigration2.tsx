@@ -119,7 +119,7 @@ export default function ServerMigration2() {
         const updatedSteps = prev.map(step => {
           if (step.id === stepId && step.status === "in-progress") {
             const newProgress = Math.min(step.progress + Math.random() * 20 + 10, 100);
-            const newStatus = newProgress >= 100 ? "ready-to-switch" : "in-progress";
+            const newStatus: MigrationStep["status"] = newProgress >= 100 ? "ready-to-switch" : "in-progress";
             return { ...step, progress: newProgress, status: newStatus };
           }
           return step;
