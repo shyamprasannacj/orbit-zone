@@ -69,6 +69,21 @@ export default function ServerMigration2() {
   const [switchProgress, setSwitchProgress] = useState(0);
   const [exeExecutionStatus, setExeExecutionStatus] = useState<{[key: string]: 'pending' | 'executing' | 'completed'}>({});
 
+  // Auto-execute exe when migration step becomes ready-to-switch
+  useEffect(() => {
+    migrationSteps.forEach((step) => {
+      if (step.status === 'ready-to-switch' && !exeExecutionStatus[step.id]) {
+        // Start exe execution simulation
+        setExeExecutionStatus(prev => ({ ...prev, [step.id]: 'executing' }));
+
+        // Simulate 5-second exe execution
+        setTimeout(() => {
+          setExeExecutionStatus(prev => ({ ...prev, [step.id]: 'completed' }));
+        }, 5000);
+      }
+    });
+  }, [migrationSteps, exeExecutionStatus]);
+
   // Handle server count change
   const handleServerCountChange = (count: string) => {
     const newCount = parseInt(count);
