@@ -786,71 +786,193 @@ export default function ServerMigration2() {
           <div className="space-y-8">
             {/* Migration Steps */}
             {migrationStarted && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full text-sm flex items-center justify-center font-semibold">
-                      2
-                    </span>
-                    Migration Progress
+              <Card className="border-2 border-purple-200 shadow-xl overflow-hidden">
+                <CardHeader className="bg-gradient-to-r from-purple-600 to-purple-700 text-white">
+                  <CardTitle className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="bg-white p-3 rounded-xl shadow-lg">
+                        <span className="w-6 h-6 bg-purple-600 text-white rounded-full text-sm flex items-center justify-center font-bold">
+                          2
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-xl font-bold">Migration Progress</span>
+                        <p className="text-purple-100 text-sm font-normal">
+                          Server migration workflow status
+                        </p>
+                      </div>
+                    </div>
+                    <div className="bg-purple-100 px-4 py-2 rounded-lg">
+                      <span className="text-purple-600 font-bold text-sm">
+                        {migrationSteps.filter(step => step.status === "completed").length} / {migrationSteps.length} Complete
+                      </span>
+                    </div>
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
+                <CardContent className="p-6 bg-gradient-to-br from-purple-50 to-purple-100">
+                  <div className="space-y-6">
                     {migrationSteps.map((step, index) => (
-                      <div key={step.id} className="border rounded-lg p-4">
-                        <div className="flex items-center justify-between mb-3">
-                          <div className="flex items-center gap-3">
-                            <Server className="w-5 h-5 text-blue-600" />
-                            <span className="font-medium">
-                              {oldIPs[index]} → {newIPs[index]}
-                            </span>
+                      <div
+                        key={step.id}
+                        className={`relative overflow-hidden rounded-xl shadow-lg transition-all duration-500 hover:shadow-xl ${
+                          step.status === "completed"
+                            ? "bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200"
+                            : step.status === "in-progress"
+                            ? "bg-gradient-to-r from-blue-50 to-sky-50 border-2 border-blue-300 ring-2 ring-blue-200"
+                            : step.status === "ready-to-switch"
+                            ? "bg-gradient-to-r from-orange-50 to-amber-50 border-2 border-orange-300"
+                            : "bg-gradient-to-r from-gray-50 to-slate-50 border-2 border-gray-200"
+                        }`}
+                      >
+                        {/* Progress indicator bar on left */}
+                        <div className={`absolute left-0 top-0 bottom-0 w-1 ${
+                          step.status === "completed" ? "bg-green-500"
+                          : step.status === "in-progress" ? "bg-blue-500"
+                          : step.status === "ready-to-switch" ? "bg-orange-500"
+                          : "bg-gray-300"
+                        }`} />
+
+                        <div className="p-6 pl-8">
+                          {/* Header with server info and status */}
+                          <div className="flex items-center justify-between mb-4">
+                            <div className="flex items-center gap-4">
+                              <div className={`p-3 rounded-xl shadow-md ${
+                                step.status === "completed" ? "bg-green-100"
+                                : step.status === "in-progress" ? "bg-blue-100"
+                                : step.status === "ready-to-switch" ? "bg-orange-100"
+                                : "bg-gray-100"
+                              }`}>
+                                <Server className={`w-6 h-6 ${
+                                  step.status === "completed" ? "text-green-600"
+                                  : step.status === "in-progress" ? "text-blue-600"
+                                  : step.status === "ready-to-switch" ? "text-orange-600"
+                                  : "text-gray-600"
+                                }`} />
+                              </div>
+                              <div>
+                                <div className="flex items-center gap-3 mb-1">
+                                  <span className="font-bold text-gray-800 text-lg">
+                                    Server {index + 1} Migration
+                                  </span>
+                                  {step.status === "in-progress" && (
+                                    <div className="flex items-center gap-1">
+                                      <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                                      <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse delay-75"></div>
+                                      <div className="w-2 h-2 bg-blue-300 rounded-full animate-pulse delay-150"></div>
+                                    </div>
+                                  )}
+                                </div>
+                                <div className="flex items-center gap-2 text-sm text-gray-600">
+                                  <span className="font-mono bg-gray-100 px-2 py-1 rounded border">
+                                    {oldIPs[index]}
+                                  </span>
+                                  <ArrowRight className="w-4 h-4 text-gray-400" />
+                                  <span className="font-mono bg-gray-100 px-2 py-1 rounded border">
+                                    {newIPs[index]}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              {getStepStatusBadge(step.status)}
+                            </div>
                           </div>
-                          {getStepStatusBadge(step.status)}
+
+                          {/* Progress bar for in-progress status */}
+                          {step.status === "in-progress" && (
+                            <div className="mb-4">
+                              <div className="flex justify-between items-center mb-2">
+                                <span className="text-sm font-medium text-blue-700">
+                                  Migration Progress
+                                </span>
+                                <span className="text-sm font-bold text-blue-700">
+                                  {Math.round(step.progress)}%
+                                </span>
+                              </div>
+                              <div className="relative">
+                                <div className="w-full bg-blue-200 rounded-full h-3 shadow-inner">
+                                  <div
+                                    className="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full transition-all duration-1000 ease-out shadow-lg relative overflow-hidden"
+                                    style={{ width: `${step.progress}%` }}
+                                  >
+                                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-30 -skew-x-12 animate-pulse"></div>
+                                  </div>
+                                </div>
+                              </div>
+                              <p className="text-sm text-blue-600 mt-2 flex items-center gap-2">
+                                <RefreshCw className="w-4 h-4 animate-spin" />
+                                Migrating server configuration and data...
+                              </p>
+                            </div>
+                          )}
+
+                          {/* Ready to switch status */}
+                          {step.status === "ready-to-switch" && (
+                            <div className="bg-orange-100 border border-orange-200 rounded-lg p-4 mb-4">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-3">
+                                  <div className="bg-orange-500 p-2 rounded-full">
+                                    <CheckCircle className="w-5 h-5 text-white" />
+                                  </div>
+                                  <div>
+                                    <p className="font-semibold text-orange-800">
+                                      Migration Complete - Ready to Switch
+                                    </p>
+                                    <p className="text-sm text-orange-600">
+                                      Server migration successful. Switch to activate new server.
+                                    </p>
+                                  </div>
+                                </div>
+                                <Button
+                                  onClick={() => handleSwitchServer(step.id)}
+                                  className="bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+                                  size="sm"
+                                >
+                                  <Lock className="w-4 h-4 mr-2" />
+                                  Switch Server
+                                </Button>
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Completed status */}
+                          {step.status === "completed" && (
+                            <div className="bg-green-100 border border-green-200 rounded-lg p-4">
+                              <div className="flex items-center gap-3">
+                                <div className="bg-green-500 p-2 rounded-full">
+                                  <CheckCircle className="w-5 h-5 text-white" />
+                                </div>
+                                <div>
+                                  <p className="font-semibold text-green-800">
+                                    Migration Successfully Completed
+                                  </p>
+                                  <p className="text-sm text-green-600">
+                                    Server switched to <span className="font-mono bg-green-200 px-2 py-1 rounded">{newIPs[index]}</span> and is now active.
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Pending status */}
+                          {step.status === "pending" && (
+                            <div className="bg-gray-100 border border-gray-200 rounded-lg p-4">
+                              <div className="flex items-center gap-3">
+                                <div className="bg-gray-400 p-2 rounded-full">
+                                  <AlertCircle className="w-5 h-5 text-white" />
+                                </div>
+                                <div>
+                                  <p className="font-semibold text-gray-700">
+                                    Waiting to Start Migration
+                                  </p>
+                                  <p className="text-sm text-gray-600">
+                                    This server migration will begin after previous steps complete.
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          )}
                         </div>
-
-                        {step.status === "in-progress" && (
-                          <div className="space-y-2">
-                            <div className="w-full bg-gray-200 rounded-full h-2">
-                              <div
-                                className="bg-blue-600 h-2 rounded-full transition-all duration-500"
-                                style={{ width: `${step.progress}%` }}
-                              />
-                            </div>
-                            <p className="text-sm text-gray-600">
-                              Migration in progress...{" "}
-                              {Math.round(step.progress)}%
-                            </p>
-                          </div>
-                        )}
-
-                        {step.status === "ready-to-switch" && (
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                              <CheckCircle className="w-4 h-4 text-green-600" />
-                              <span className="text-sm text-green-600">
-                                Migration complete
-                              </span>
-                            </div>
-                            <Button
-                              onClick={() => handleSwitchServer(step.id)}
-                              size="sm"
-                              className="flex items-center gap-2"
-                            >
-                              <Lock className="w-4 h-4" />
-                              Switch to {newIPs[index]}
-                            </Button>
-                          </div>
-                        )}
-
-                        {step.status === "completed" && (
-                          <div className="flex items-center gap-2">
-                            <CheckCircle className="w-4 h-4 text-green-600" />
-                            <span className="text-sm text-green-600">
-                              Successfully switched to {newIPs[index]}
-                            </span>
-                          </div>
-                        )}
                       </div>
                     ))}
                   </div>
