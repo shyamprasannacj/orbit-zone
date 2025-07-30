@@ -423,7 +423,7 @@ export default function ServerMigration2() {
               <CardContent className="p-4">
                 <div className="space-y-4">
                   {/* Switching Progress Bar */}
-                  {isSwitching && (
+                  {(isSwitching || switchComplete) && (
                     <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-4 transform transition-all duration-500">
                       <div className="space-y-3">
                         <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden relative">
