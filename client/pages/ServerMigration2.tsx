@@ -455,8 +455,12 @@ export default function ServerMigration2() {
                                 <div className="w-3 h-3 bg-gradient-to-r from-purple-500 to-pink-400 rounded-full animate-bounce delay-100 shadow-lg"></div>
                               </div>
                             )}
-                            <p className="text-center text-gray-700 text-sm font-semibold">
-                              ⚡ Switching Configuration {switchProgress}%
+                            <p className={`text-center text-sm font-semibold ${
+                              switchComplete ? "text-green-700" : "text-gray-700"
+                            }`}>
+                              {switchComplete
+                                ? "✅ Switching Complete"
+                                : `⚡ Switching Configuration ${switchProgress}%`}
                             </p>
                           </div>
                         </div>
