@@ -372,27 +372,30 @@ export default function ServerMigration2() {
               <div className="space-y-4">
                 {/* Switching Progress Bar */}
                 {isSwitching && (
-                  <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-3 transform transition-all duration-500 animate-pulse">
-                    <div className="space-y-2">
-                      <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                  <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-4 transform transition-all duration-500">
+                    <div className="space-y-3">
+                      <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden relative">
                         <div
-                          className="bg-gradient-to-r from-blue-500 to-indigo-600 h-2 rounded-full transition-all duration-300 ease-out relative"
+                          className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 h-3 rounded-full transition-all duration-500 ease-out relative"
                           style={{ width: `${switchProgress}%` }}
                         >
-                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-20 animate-pulse"></div>
+                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-40 animate-pulse"></div>
+                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300 to-transparent opacity-20 animate-ping"></div>
                         </div>
                       </div>
-                      <div className="flex items-center justify-center gap-2">
-                        <p className="text-center text-gray-600 text-xs font-medium">
-                          {showSwapping ? "Swapping servers..." : "Switching server configuration..."} {switchProgress}%
-                        </p>
-                        {showSwapping && (
-                          <div className="flex items-center gap-1">
-                            <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></div>
-                            <div className="text-blue-600">⟷</div>
-                            <div className="w-2 h-2 bg-purple-500 rounded-full animate-bounce delay-100"></div>
-                          </div>
-                        )}
+                      <div className="flex items-center justify-center gap-3">
+                        <div className="flex items-center gap-2">
+                          {showSwapping && (
+                            <div className="flex items-center gap-2 animate-pulse">
+                              <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-sky-400 rounded-full animate-bounce shadow-lg"></div>
+                              <div className="text-2xl animate-spin">🔄</div>
+                              <div className="w-3 h-3 bg-gradient-to-r from-purple-500 to-pink-400 rounded-full animate-bounce delay-100 shadow-lg"></div>
+                            </div>
+                          )}
+                          <p className="text-center text-gray-700 text-sm font-semibold">
+                            {showSwapping ? "🔄 SWAPPING SERVERS" : "⚡ Switching Configuration"} {switchProgress}%
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>
