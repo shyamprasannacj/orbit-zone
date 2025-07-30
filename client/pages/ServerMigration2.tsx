@@ -239,7 +239,12 @@ export default function ServerMigration2() {
                     {currentAgentIPs.map((ip, index) => (
                       <div key={index} className="flex items-center gap-1 px-2 py-1 bg-gray-100 rounded text-xs">
                         <Server className="w-3 h-3 text-gray-600" />
-                        <span className="font-mono">{ip}</span>
+                        <span className="font-mono">
+                          {migrationSteps[index]?.status === "completed"
+                            ? `${oldIPs[index]} → ${newIPs[index]}`
+                            : ip
+                          }
+                        </span>
                         {migrationSteps[index]?.status === "completed" && (
                           <Badge className="bg-green-100 text-green-600 text-xs ml-1 px-1 py-0">Updated</Badge>
                         )}
