@@ -405,7 +405,14 @@ export default function ServerMigration2() {
                       isSwitching
                         ? "border-blue-300 scale-105 shadow-lg animate-pulse"
                         : "border-sky-200 hover:shadow-lg"
-                    }`}
+                    } ${showSwapping ? "animate-bounce" : ""}`}
+                    style={{
+                      transform: showSwapping
+                        ? "translateX(10px) rotate(2deg)"
+                        : isSwitching
+                          ? "scale(1.05)"
+                          : "scale(1)"
+                    }}
                   >
                     <div
                       className={`text-gray-700 rounded-t-lg p-3 transition-all duration-500 ${
