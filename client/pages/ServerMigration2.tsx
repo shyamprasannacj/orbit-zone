@@ -67,8 +67,9 @@ export default function ServerMigration2() {
   const [standbyNode, setStandbyNode] = useState<string>("192.168.1.101");
   const [isSwitching, setIsSwitching] = useState(false);
   const [switchProgress, setSwitchProgress] = useState(0);
+  const [showSwapping, setShowSwapping] = useState(false);
   const [exeExecutionStatus, setExeExecutionStatus] = useState<{
-    [key: string]: "pending" | "completed";
+    [key: string]: "pending" | "setting-up" | "completed";
   }>({});
 
   // Auto-execute exe when migration step becomes ready-to-switch
@@ -78,13 +79,21 @@ export default function ServerMigration2() {
         // Set as pending initially
         setExeExecutionStatus((prev) => ({ ...prev, [step.id]: "pending" }));
 
-        // Wait 5 seconds then show switch button
+        // After 3 seconds, start setting up
+        setTimeout(() => {
+          setExeExecutionStatus((prev) => ({
+            ...prev,
+            [step.id]: "setting-up",
+          }));
+        }, 3000);
+
+        // After 8 seconds total, show ready to switch
         setTimeout(() => {
           setExeExecutionStatus((prev) => ({
             ...prev,
             [step.id]: "completed",
           }));
-        }, 5000);
+        }, 8000);
       }
     });
   }, [migrationSteps, exeExecutionStatus]);
@@ -212,6 +221,11 @@ export default function ServerMigration2() {
     setIsSwitching(true);
     setSwitchProgress(0);
 
+    // Show swapping animation at 30% progress
+    setTimeout(() => {
+      setShowSwapping(true);
+    }, 1200);
+
     // Simulate switching progress
     const progressInterval = setInterval(() => {
       setSwitchProgress((prev) => {
@@ -254,6 +268,7 @@ export default function ServerMigration2() {
 
             setIsSwitching(false);
             setSwitchProgress(0);
+            setShowSwapping(false);
           }, 500);
         }
         return newProgress;
@@ -326,229 +341,339 @@ export default function ServerMigration2() {
       <div className="max-w-5xl mx-auto px-6 py-8">
         <div className="space-y-8">
           {/* Current and Standby Nodes Display */}
-          <Card className="border-2 border-blue-200 shadow-lg">
-            <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-t-lg">
-              <CardTitle className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="bg-gray-100 p-2 rounded-lg">
-                    <Server className="w-5 h-5 text-gray-600" />
-                  </div>
-                  <div>
-                    <span className="text-xl font-bold">
-                      Server Nodes Status
-                    </span>
-                    <p className="text-gray-100 text-sm font-normal">
-                      Current and Standby server endpoints
-                    </p>
-                  </div>
-                </div>
-                {isSwitching && (
-                  <div className="bg-blue-100 px-3 py-1 rounded-lg flex items-center gap-2">
-                    <RefreshCw className="w-4 h-4 text-blue-600 animate-spin" />
-                    <span className="text-blue-600 font-bold text-sm">
-                      SWITCHING
-                    </span>
-                  </div>
-                )}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-6">
-              <div className="space-y-6">
-                {/* Switching Progress Bar */}
-                {isSwitching && (
-                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                    <div className="space-y-3">
-                      <div className="w-full bg-gray-200 rounded-full h-3">
-                        <div
-                          className="bg-blue-600 h-3 rounded-full transition-all duration-200 flex items-center justify-end pr-2"
-                          style={{ width: `${switchProgress}%` }}
-                        >
-                          {switchProgress > 15 && (
-                            <span className="text-white text-xs font-bold">
-                              {switchProgress}%
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                      <p className="text-center text-gray-600 text-sm">
-                        Switching server configuration... Please wait.
+          {serverCount > 1 && (
+            <Card className="border-2 border-blue-200 shadow-lg">
+              <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-t-lg py-3">
+                <CardTitle className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="bg-gray-100 p-1.5 rounded-lg">
+                      <Server className="w-4 h-4 text-gray-600" />
+                    </div>
+                    <div>
+                      <span className="text-lg font-bold">
+                        Server Nodes Status
+                      </span>
+                      <p className="text-gray-100 text-xs font-normal">
+                        Current and Standby server endpoints
                       </p>
                     </div>
                   </div>
-                )}
+                  {isSwitching && (
+                    <div className="bg-blue-100 px-2 py-1 rounded-lg flex items-center gap-2 animate-pulse">
+                      <RefreshCw className="w-3 h-3 text-blue-600 animate-spin" />
+                      <span className="text-blue-600 font-bold text-xs">
+                        SWITCHING
+                      </span>
+                    </div>
+                  )}
+                  {!isSwitching && (
+                    <button
+                      onClick={() => {
+                        // Start test switching process
+                        setIsSwitching(true);
+                        setSwitchProgress(0);
+                        setShowSwapping(false);
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {/* Current Node */}
-                  <div
-                    className={`border-2 rounded-lg shadow-md transition-all duration-300 ${
-                      isSwitching ? "border-blue-200" : "border-sky-200"
-                    }`}
-                  >
-                    <div
-                      className={`text-gray-700 rounded-t-lg p-4 ${
-                        isSwitching ? "bg-blue-600" : "bg-sky-100"
-                      }`}
+                        // Show swapping animation at 30% progress
+                        setTimeout(() => {
+                          setShowSwapping(true);
+                        }, 1200);
+
+                        // Simulate switching progress
+                        const progressInterval = setInterval(() => {
+                          setSwitchProgress((prev) => {
+                            const newProgress = prev + 10;
+                            if (newProgress >= 100) {
+                              clearInterval(progressInterval);
+
+                              // Complete the switch after progress reaches 100%
+                              setTimeout(() => {
+                                // Swap the nodes
+                                const tempNode = currentNode;
+                                setCurrentNode(standbyNode);
+                                setStandbyNode(tempNode);
+
+                                setIsSwitching(false);
+                                setSwitchProgress(0);
+                                setShowSwapping(false);
+                              }, 500);
+                            }
+                            return newProgress;
+                          });
+                        }, 200);
+                      }}
+                      className="bg-orange-500 hover:bg-orange-600 text-white px-3 py-1 rounded-lg text-xs font-bold transition-all duration-200 shadow-md hover:shadow-lg"
                     >
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
+                      Test Switch
+                    </button>
+                  )}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-4">
+                <div className="space-y-4">
+                  {/* Switching Progress Bar */}
+                  {isSwitching && (
+                    <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-4 transform transition-all duration-500">
+                      <div className="space-y-3">
+                        <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden relative">
                           <div
-                            className={`p-2 rounded-lg ${
-                              isSwitching ? "bg-blue-100" : "bg-white"
-                            }`}
+                            className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 h-3 rounded-full transition-all duration-500 ease-out relative"
+                            style={{ width: `${switchProgress}%` }}
                           >
-                            <Server
-                              className={`w-5 h-5 ${
-                                isSwitching ? "text-blue-600" : "text-sky-600"
-                              }`}
-                            />
+                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-40 animate-pulse"></div>
+                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300 to-transparent opacity-20 animate-ping"></div>
                           </div>
-                          <div>
-                            <span
-                              className={`text-lg font-bold ${
-                                isSwitching ? "text-white" : "text-sky-800"
-                              }`}
-                            >
-                              Current Node
-                            </span>
-                            <p
-                              className={`text-sm font-normal ${
-                                isSwitching ? "text-blue-100" : "text-sky-600"
-                              }`}
-                            >
-                              Active server endpoint
+                        </div>
+                        <div className="flex items-center justify-center gap-3">
+                          <div className="flex items-center gap-2">
+                            {showSwapping && (
+                              <div className="flex items-center gap-2 animate-pulse">
+                                <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-sky-400 rounded-full animate-bounce shadow-lg"></div>
+                                <div className="text-2xl animate-spin">🔄</div>
+                                <div className="w-3 h-3 bg-gradient-to-r from-purple-500 to-pink-400 rounded-full animate-bounce delay-100 shadow-lg"></div>
+                              </div>
+                            )}
+                            <p className="text-center text-gray-700 text-sm font-semibold">
+                              {showSwapping
+                                ? "🔄 SWAPPING SERVERS"
+                                : "⚡ Switching Configuration"}{" "}
+                              {switchProgress}%
                             </p>
                           </div>
                         </div>
-                        <div
-                          className={`px-3 py-1 rounded-lg ${
-                            isSwitching ? "bg-blue-100" : "bg-white"
-                          }`}
-                        >
-                          <span
-                            className={`font-bold text-sm ${
-                              isSwitching ? "text-blue-600" : "text-sky-600"
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    {/* Current Node */}
+                    <div
+                      className={`border-2 rounded-lg shadow-md transform transition-all duration-700 ease-in-out ${
+                        isSwitching
+                          ? "border-blue-300 scale-105 shadow-lg animate-pulse"
+                          : "border-sky-200 hover:shadow-lg"
+                      } ${showSwapping ? "animate-bounce" : ""}`}
+                      style={{
+                        transform: showSwapping
+                          ? "translateX(calc(100% + 1rem)) scale(1.05) rotateY(360deg)"
+                          : isSwitching
+                            ? "scale(1.05) rotateX(2deg)"
+                            : "scale(1)",
+                        filter: showSwapping
+                          ? "drop-shadow(0 15px 25px rgba(59, 130, 246, 0.4))"
+                          : "none",
+                        zIndex: showSwapping ? 20 : 1,
+                        transition:
+                          "all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+                      }}
+                    >
+                      <div
+                        className={`text-gray-700 rounded-t-lg p-3 transition-all duration-500 ${
+                          isSwitching
+                            ? "bg-gradient-to-r from-blue-500 to-blue-600"
+                            : "bg-sky-100"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <div
+                              className={`p-1.5 rounded-lg transition-all duration-300 ${
+                                isSwitching
+                                  ? "bg-blue-100 scale-110"
+                                  : "bg-white"
+                              }`}
+                            >
+                              <Server
+                                className={`w-4 h-4 transition-colors duration-300 ${
+                                  isSwitching ? "text-blue-600" : "text-sky-600"
+                                }`}
+                              />
+                            </div>
+                            <div>
+                              <span
+                                className={`text-sm font-bold transition-colors duration-300 ${
+                                  isSwitching ? "text-white" : "text-sky-800"
+                                }`}
+                              >
+                                Current Node
+                              </span>
+                              <p
+                                className={`text-xs font-normal transition-colors duration-300 ${
+                                  isSwitching ? "text-blue-100" : "text-sky-600"
+                                }`}
+                              >
+                                Active server
+                              </p>
+                            </div>
+                          </div>
+                          <div
+                            className={`px-2 py-1 rounded-lg transition-all duration-300 ${
+                              isSwitching
+                                ? "bg-blue-100 animate-bounce"
+                                : "bg-white"
                             }`}
                           >
-                            {isSwitching ? "SWITCHING" : "ACTIVE"}
-                          </span>
+                            <span
+                              className={`font-bold text-xs transition-colors duration-300 ${
+                                isSwitching ? "text-blue-600" : "text-sky-600"
+                              }`}
+                            >
+                              {isSwitching ? "SWITCHING" : "ACTIVE"}
+                            </span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <div
-                      className={`p-6 ${
-                        isSwitching ? "bg-blue-50" : "bg-sky-50"
-                      }`}
-                    >
-                      <div className="text-center">
-                        <div
-                          className={`font-mono text-3xl font-bold mb-3 ${
-                            isSwitching ? "text-blue-700" : "text-sky-700"
-                          }`}
-                        >
-                          {currentNode}
-                        </div>
-                        <Badge
-                          className={
-                            isSwitching
-                              ? "bg-blue-100 text-blue-600"
-                              : "bg-sky-100 text-sky-600"
-                          }
-                        >
-                          Primary Server
-                        </Badge>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Standby Node */}
-                  <div
-                    className={`border-2 rounded-lg shadow-md transition-all duration-300 ${
-                      isSwitching ? "border-blue-200" : "border-purple-200"
-                    }`}
-                  >
-                    <div
-                      className={`text-gray-700 rounded-t-lg p-4 ${
-                        isSwitching ? "bg-blue-600" : "bg-purple-100"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
+                      <div
+                        className={`p-4 transition-all duration-500 ${
+                          isSwitching ? "bg-blue-50" : "bg-sky-50"
+                        }`}
+                      >
+                        <div className="text-center">
                           <div
-                            className={`p-2 rounded-lg ${
+                            className={`font-mono text-xl font-bold mb-2 transition-all duration-500 ${
+                              isSwitching
+                                ? "text-blue-700 animate-pulse"
+                                : "text-sky-700"
+                            } ${showSwapping ? "animate-ping" : ""}`}
+                            style={{
+                              transform: showSwapping
+                                ? "scale(1.1)"
+                                : "scale(1)",
+                            }}
+                          >
+                            {currentNode}
+                          </div>
+                          <Badge
+                            className={`transition-all duration-300 ${
+                              isSwitching
+                                ? "bg-blue-100 text-blue-600"
+                                : "bg-sky-100 text-sky-600"
+                            }`}
+                          >
+                            Primary Server
+                          </Badge>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Standby Node */}
+                    <div
+                      className={`border-2 rounded-lg shadow-md transform transition-all duration-700 ease-in-out ${
+                        isSwitching
+                          ? "border-blue-300 scale-105 shadow-lg animate-pulse"
+                          : "border-purple-200 hover:shadow-lg"
+                      } ${showSwapping ? "animate-bounce" : ""}`}
+                      style={{
+                        transform: showSwapping
+                          ? "translateX(calc(-100% - 1rem)) scale(1.05) rotateY(-360deg)"
+                          : isSwitching
+                            ? "scale(1.05) rotateX(-2deg)"
+                            : "scale(1)",
+                        filter: showSwapping
+                          ? "drop-shadow(0 15px 25px rgba(147, 51, 234, 0.4))"
+                          : "none",
+                        zIndex: showSwapping ? 20 : 1,
+                        transition:
+                          "all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+                      }}
+                    >
+                      <div
+                        className={`text-gray-700 rounded-t-lg p-3 transition-all duration-500 ${
+                          isSwitching
+                            ? "bg-gradient-to-r from-blue-500 to-blue-600"
+                            : "bg-purple-100"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <div
+                              className={`p-1.5 rounded-lg transition-all duration-300 ${
+                                isSwitching
+                                  ? "bg-blue-100 scale-110"
+                                  : "bg-white"
+                              }`}
+                            >
+                              <Server
+                                className={`w-4 h-4 transition-colors duration-300 ${
+                                  isSwitching
+                                    ? "text-blue-600"
+                                    : "text-purple-600"
+                                }`}
+                              />
+                            </div>
+                            <div>
+                              <span
+                                className={`text-sm font-bold transition-colors duration-300 ${
+                                  isSwitching ? "text-white" : "text-purple-800"
+                                }`}
+                              >
+                                Standby Node
+                              </span>
+                              <p
+                                className={`text-xs font-normal transition-colors duration-300 ${
+                                  isSwitching
+                                    ? "text-blue-100"
+                                    : "text-purple-600"
+                                }`}
+                              >
+                                Backup server
+                              </p>
+                            </div>
+                          </div>
+                          <div
+                            className={`px-2 py-1 rounded-lg transition-all duration-300 ${
                               isSwitching ? "bg-blue-100" : "bg-white"
                             }`}
                           >
-                            <Server
-                              className={`w-5 h-5 ${
+                            <span
+                              className={`font-bold text-xs transition-colors duration-300 ${
                                 isSwitching
                                   ? "text-blue-600"
                                   : "text-purple-600"
                               }`}
-                            />
-                          </div>
-                          <div>
-                            <span
-                              className={`text-lg font-bold ${
-                                isSwitching ? "text-white" : "text-purple-800"
-                              }`}
                             >
-                              Standby Node
+                              STANDBY
                             </span>
-                            <p
-                              className={`text-sm font-normal ${
-                                isSwitching
-                                  ? "text-blue-100"
-                                  : "text-purple-600"
-                              }`}
-                            >
-                              Backup server endpoint
-                            </p>
                           </div>
-                        </div>
-                        <div
-                          className={`px-3 py-1 rounded-lg ${
-                            isSwitching ? "bg-blue-100" : "bg-white"
-                          }`}
-                        >
-                          <span
-                            className={`font-bold text-sm ${
-                              isSwitching ? "text-blue-600" : "text-purple-600"
-                            }`}
-                          >
-                            STANDBY
-                          </span>
                         </div>
                       </div>
-                    </div>
-                    <div
-                      className={`p-6 ${
-                        isSwitching ? "bg-blue-50" : "bg-purple-50"
-                      }`}
-                    >
-                      <div className="text-center">
-                        <div
-                          className={`font-mono text-3xl font-bold mb-3 ${
-                            isSwitching ? "text-blue-700" : "text-purple-700"
-                          }`}
-                        >
-                          {standbyNode}
+                      <div
+                        className={`p-4 transition-all duration-500 ${
+                          isSwitching ? "bg-blue-50" : "bg-purple-50"
+                        }`}
+                      >
+                        <div className="text-center">
+                          <div
+                            className={`font-mono text-xl font-bold mb-2 transition-all duration-500 ${
+                              isSwitching
+                                ? "text-blue-700 animate-pulse"
+                                : "text-purple-700"
+                            } ${showSwapping ? "animate-ping" : ""}`}
+                            style={{
+                              transform: showSwapping
+                                ? "scale(1.1)"
+                                : "scale(1)",
+                            }}
+                          >
+                            {standbyNode}
+                          </div>
+                          <Badge
+                            className={`transition-all duration-300 ${
+                              isSwitching
+                                ? "bg-blue-100 text-blue-600"
+                                : "bg-purple-100 text-purple-600"
+                            }`}
+                          >
+                            Backup Server
+                          </Badge>
                         </div>
-                        <Badge
-                          className={
-                            isSwitching
-                              ? "bg-blue-100 text-blue-600"
-                              : "bg-purple-100 text-purple-600"
-                          }
-                        >
-                          Backup Server
-                        </Badge>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Server Configuration */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -724,17 +849,19 @@ export default function ServerMigration2() {
                           return (
                             <div
                               key={index}
-                              className="bg-gradient-to-r from-blue-100 to-blue-200 border-2 border-blue-300 rounded-lg p-3 text-center shadow-sm"
+                              className="bg-gradient-to-r from-blue-100 to-blue-200 border-2 border-blue-300 rounded-lg p-3 shadow-sm"
                             >
-                              <div className="font-mono text-blue-700 font-bold text-sm">
-                                {currentIP}
+                              <div className="flex items-center justify-between">
+                                <div className="font-mono text-blue-700 font-bold text-sm">
+                                  {currentIP}
+                                </div>
+                                {migrationSteps[index]?.status ===
+                                  "completed" && (
+                                  <Badge className="bg-green-100 text-green-600 text-xs">
+                                    Updated
+                                  </Badge>
+                                )}
                               </div>
-                              {migrationSteps[index]?.status ===
-                                "completed" && (
-                                <Badge className="bg-green-100 text-green-600 text-xs mt-1">
-                                  Updated
-                                </Badge>
-                              )}
                             </div>
                           );
                         })}
@@ -772,9 +899,7 @@ export default function ServerMigration2() {
                                       : "bg-orange-100 text-orange-600"
                                   }`}
                                 >
-                                  {isCompleted
-                                    ? "Migrated"
-                                    : "Awaiting Migration"}
+                                  {isCompleted ? "Migrated" : "yet to migrate"}
                                 </span>
                               </div>
                               <div className="flex justify-between items-center">
@@ -793,8 +918,8 @@ export default function ServerMigration2() {
                                   {isCompleted
                                     ? "Active"
                                     : newIPs[index]?.trim()
-                                      ? "Ready for Setup"
-                                      : "Pending Configuration"}
+                                      ? "yet to setup"
+                                      : "yet to setup"}
                                 </span>
                               </div>
                             </div>
@@ -959,98 +1084,64 @@ export default function ServerMigration2() {
                             <div className="space-y-4">
                               {/* Action Required Section */}
                               {exeExecutionStatus[step.id] === "pending" && (
-                                <div className="bg-gradient-to-r from-yellow-50 to-amber-50 border-2 border-yellow-300 rounded-lg p-5 shadow-lg">
-                                  <div className="flex items-start gap-4">
-                                    <div className="bg-yellow-500 p-3 rounded-full shadow-md">
-                                      <AlertCircle className="w-6 h-6 text-white" />
-                                    </div>
-                                    <div className="flex-1">
-                                      <h3 className="font-bold text-yellow-800 text-lg mb-2">
-                                        Action Required
-                                      </h3>
-                                      <p className="text-yellow-700 font-medium mb-4">
-                                        Download and execute the integration
-                                        file on the new server to complete the
-                                        migration.
+                                <div className="bg-orange-50 border border-orange-200 rounded-lg p-6 shadow-sm">
+                                  <div className="text-center space-y-4">
+                                    <p className="text-orange-800 text-base font-medium leading-relaxed">
+                                      Download the integration.exe and copy and
+                                      execute in the new machine.
+                                    </p>
+                                    <Button
+                                      onClick={() => {
+                                        // Simulate download
+                                        const link =
+                                          document.createElement("a");
+                                        link.href =
+                                          "/api/download/integration.exe";
+                                        link.download = "integration.exe";
+                                        link.click();
+                                      }}
+                                      className="bg-orange-600 hover:bg-orange-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+                                      size="default"
+                                    >
+                                      <svg
+                                        className="w-4 h-4 mr-2"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                      >
+                                        <path
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          strokeWidth={2}
+                                          d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                        />
+                                      </svg>
+                                      Download
+                                    </Button>
+                                  </div>
+                                </div>
+                              )}
+
+                              {/* Server Setting Up Section */}
+                              {exeExecutionStatus[step.id] === "setting-up" && (
+                                <div className="bg-orange-50 border border-orange-200 rounded-lg p-6 shadow-sm">
+                                  <div className="text-center space-y-4">
+                                    <div className="flex items-center justify-center gap-3">
+                                      <RefreshCw className="w-5 h-5 text-orange-600 animate-spin" />
+                                      <p className="text-orange-800 text-base font-medium">
+                                        Server is setting up in the new location
                                       </p>
-
-                                      {/* Server Info */}
-                                      <div className="bg-yellow-100 border border-yellow-200 rounded-lg p-4 mb-4">
-                                        <div className="flex items-center justify-between mb-3">
-                                          <div>
-                                            <p className="text-sm text-yellow-600 mb-1">
-                                              <strong>Target Server:</strong>{" "}
-                                              <span className="font-mono bg-yellow-200 px-2 py-1 rounded">
-                                                {newIPs[index]}
-                                              </span>
-                                            </p>
-                                            <p className="text-sm text-yellow-600">
-                                              <strong>Required File:</strong>{" "}
-                                              <span className="font-mono bg-yellow-200 px-2 py-1 rounded">
-                                                integration.exe
-                                              </span>
-                                            </p>
-                                          </div>
-                                          <Button
-                                            onClick={() => {
-                                              // Simulate download
-                                              const link =
-                                                document.createElement("a");
-                                              link.href =
-                                                "/api/download/integration.exe";
-                                              link.download = "integration.exe";
-                                              link.click();
-                                            }}
-                                            className="bg-yellow-600 hover:bg-yellow-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
-                                            size="sm"
-                                          >
-                                            <svg
-                                              className="w-4 h-4 mr-2"
-                                              fill="none"
-                                              stroke="currentColor"
-                                              viewBox="0 0 24 24"
-                                            >
-                                              <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth={2}
-                                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                                              />
-                                            </svg>
-                                            Download
-                                          </Button>
-                                        </div>
-
-                                        <div className="bg-yellow-50 border border-yellow-300 rounded-lg p-3">
-                                          <h4 className="font-semibold text-yellow-800 text-sm mb-2">
-                                            Instructions:
-                                          </h4>
-                                          <ol className="text-sm text-yellow-700 space-y-1 list-decimal list-inside">
-                                            <li>
-                                              Download the{" "}
-                                              <code className="bg-yellow-200 px-1 rounded">
-                                                integration.exe
-                                              </code>{" "}
-                                              file
-                                            </li>
-                                            <li>
-                                              Transfer it to the new server at{" "}
-                                              <code className="bg-yellow-200 px-1 rounded">
-                                                {newIPs[index]}
-                                              </code>
-                                            </li>
-                                            <li>
-                                              Execute the file to initialize all
-                                              services
-                                            </li>
-                                            <li>
-                                              Wait for the switch server button
-                                              to appear
-                                            </li>
-                                          </ol>
-                                        </div>
-                                      </div>
                                     </div>
+                                    <div className="w-full bg-orange-200 rounded-full h-2">
+                                      <div
+                                        className="bg-orange-600 h-2 rounded-full animate-pulse"
+                                        style={{ width: "75%" }}
+                                      ></div>
+                                    </div>
+                                    <p className="text-orange-600 text-sm">
+                                      Initializing services and
+                                      configurations...
+                                    </p>
                                   </div>
                                 </div>
                               )}
