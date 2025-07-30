@@ -250,9 +250,9 @@ export default function ServerMigration2() {
 
       {/* Main Content */}
       <div className="max-w-5xl mx-auto px-6 py-8">
-        <div className="grid grid-cols-1 gap-8">
-          {/* Main Content */}
-          <div className="space-y-8">
+        <div className="space-y-8">
+          {/* Top Row: Server Count and Current Agent IPs */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Step 1: Server Count Selection */}
             <Card className="max-w-xs">
               <CardHeader className="pb-2">
