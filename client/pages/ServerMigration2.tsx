@@ -434,10 +434,7 @@ export default function ServerMigration2() {
                               </div>
                             )}
                             <p className="text-center text-gray-700 text-sm font-semibold">
-                              {showSwapping
-                                ? "🔄 SWAPPING SERVERS"
-                                : "⚡ Switching Configuration"}{" "}
-                              {switchProgress}%
+                              ⚡ Switching Configuration {switchProgress}%
                             </p>
                           </div>
                         </div>
