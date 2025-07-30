@@ -453,7 +453,7 @@ export default function ServerMigration2() {
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {/* Current Node */}
                     <div
                       className={`border-2 rounded-lg shadow-md transform transition-all duration-700 ease-in-out ${
