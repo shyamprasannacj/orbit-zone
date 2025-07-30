@@ -279,7 +279,7 @@ export default function ServerMigration2() {
         }
         return newProgress;
       });
-    }, 200);
+    }, 400);
 
     // Close dialog and reset form
     setShowAuthDialog(false);
