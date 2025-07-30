@@ -334,6 +334,7 @@ export default function ServerMigration2() {
       <div className="max-w-5xl mx-auto px-6 py-8">
         <div className="space-y-8">
           {/* Current and Standby Nodes Display */}
+          {serverCount > 1 && (
           <Card className="border-2 border-blue-200 shadow-lg">
             <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-t-lg py-3">
               <CardTitle className="flex items-center justify-between">
@@ -557,6 +558,7 @@ export default function ServerMigration2() {
               </div>
             </CardContent>
           </Card>
+          )}
 
           {/* Server Configuration */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
