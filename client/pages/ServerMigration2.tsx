@@ -65,7 +65,7 @@ export default function ServerMigration2() {
     setOldIPs(dummyOldIPs.slice(0, newCount));
     setNewIPs(Array(newCount).fill(""));
     setMigrationSteps([]);
-    setCurrentAgentIPs([]);
+    setCurrentAgentIPs(dummyOldIPs.slice(0, newCount));
     setMigrationStarted(false);
   };
 
