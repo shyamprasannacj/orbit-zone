@@ -927,55 +927,27 @@ export default function ServerMigration2() {
                           {step.status === "ready-to-switch" && (
                             <div className="space-y-4">
                               {/* Action Required Section */}
-                              {(!exeExecutionStatus[step.id] || exeExecutionStatus[step.id] === 'executing') && (
+                              {exeExecutionStatus[step.id] === 'pending' && (
                                 <div className="bg-gradient-to-r from-yellow-50 to-amber-50 border-2 border-yellow-300 rounded-lg p-5 shadow-lg">
                                   <div className="flex items-start gap-4">
                                     <div className="bg-yellow-500 p-3 rounded-full shadow-md">
                                       <AlertCircle className="w-6 h-6 text-white" />
                                     </div>
                                     <div className="flex-1">
-                                      <div className="flex items-center gap-2 mb-2">
-                                        <h3 className="font-bold text-yellow-800 text-lg">
-                                          Action Required
-                                        </h3>
-                                        {exeExecutionStatus[step.id] === 'executing' && (
-                                          <div className="flex items-center gap-1">
-                                            <div className="w-2 h-2 bg-yellow-500 rounded-full animate-pulse"></div>
-                                            <div className="w-2 h-2 bg-yellow-400 rounded-full animate-pulse delay-75"></div>
-                                            <div className="w-2 h-2 bg-yellow-300 rounded-full animate-pulse delay-150"></div>
-                                          </div>
-                                        )}
-                                      </div>
+                                      <h3 className="font-bold text-yellow-800 text-lg mb-2">
+                                        Action Required
+                                      </h3>
                                       <p className="text-yellow-700 font-medium mb-3">
-                                        {exeExecutionStatus[step.id] === 'executing'
-                                          ? "Executing application on the new server..."
-                                          : "Please run the application executable on the new server to complete the migration."}
+                                        Please run the application executable on the new server to complete the migration.
                                       </p>
                                       <div className="bg-yellow-100 border border-yellow-200 rounded-lg p-3">
                                         <p className="text-sm text-yellow-600 mb-2">
                                           <strong>Server:</strong> <span className="font-mono">{newIPs[index]}</span>
                                         </p>
                                         <p className="text-sm text-yellow-600">
-                                          {exeExecutionStatus[step.id] === 'executing'
-                                            ? "⏳ Application is starting up on the new server..."
-                                            : "📋 Run the main application executable to initialize services"}
+                                          📋 Run the main application executable to initialize services
                                         </p>
                                       </div>
-                                      {exeExecutionStatus[step.id] === 'executing' && (
-                                        <div className="mt-4">
-                                          <div className="flex justify-between items-center mb-2">
-                                            <span className="text-sm font-medium text-yellow-700">
-                                              Execution Progress
-                                            </span>
-                                            <span className="text-sm font-bold text-yellow-700">
-                                              Starting...
-                                            </span>
-                                          </div>
-                                          <div className="w-full bg-yellow-200 rounded-full h-2">
-                                            <div className="bg-yellow-500 h-2 rounded-full w-full animate-pulse"></div>
-                                          </div>
-                                        </div>
-                                      )}
                                     </div>
                                   </div>
                                 </div>
