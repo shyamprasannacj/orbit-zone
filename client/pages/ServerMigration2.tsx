@@ -45,8 +45,8 @@ interface MigrationStep {
 }
 
 export default function ServerMigration2() {
-  const [serverCount, setServerCount] = useState<number>(2);
-  const [oldIPs, setOldIPs] = useState<string[]>(["", ""]);
+  const [serverCount, setServerCount] = useState<number>(1);
+  const [oldIPs, setOldIPs] = useState<string[]>(["192.168.1.100", "192.168.1.101"]);
   const [newIPs, setNewIPs] = useState<string[]>(["", ""]);
   const [migrationSteps, setMigrationSteps] = useState<MigrationStep[]>([]);
   const [currentAgentIPs, setCurrentAgentIPs] = useState<string[]>([]);
