@@ -440,13 +440,6 @@ export default function ServerMigration2() {
                         </div>
                         <div className="flex items-center justify-center gap-3">
                           <div className="flex items-center gap-2">
-                            {showSwapping && (
-                              <div className="flex items-center gap-2 animate-pulse">
-                                <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-sky-400 rounded-full animate-bounce shadow-lg"></div>
-                                <div className="text-2xl animate-spin">🔄</div>
-                                <div className="w-3 h-3 bg-gradient-to-r from-purple-500 to-pink-400 rounded-full animate-bounce delay-100 shadow-lg"></div>
-                              </div>
-                            )}
                             <p className={`text-center text-sm font-semibold ${
                               switchComplete ? "text-green-700" : "text-gray-700"
                             }`}>
