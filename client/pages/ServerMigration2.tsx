@@ -801,8 +801,8 @@ export default function ServerMigration2() {
                                   {isCompleted
                                     ? "Active"
                                     : newIPs[index]?.trim()
-                                      ? "Ready for Setup"
-                                      : "Pending Configuration"}
+                                      ? "yet to setup"
+                                      : "yet to setup"}
                                 </span>
                               </div>
                             </div>
