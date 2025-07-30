@@ -582,10 +582,10 @@ export default function ServerMigration2() {
                   </div>
 
                   {/* Server IP Configuration */}
-                  <div className="bg-white border border-blue-200 rounded-lg p-3">
+                  <div className="bg-white border-2 border-blue-300 rounded-lg p-4 shadow-md">
                     <div className="flex items-center space-x-2 mb-3">
-                      <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                      <h4 className="font-medium text-blue-700 text-sm">
+                      <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
+                      <h4 className="font-semibold text-blue-800 text-sm">
                         Server IP Configuration ({serverCount} total)
                       </h4>
                     </div>
@@ -593,11 +593,11 @@ export default function ServerMigration2() {
                       {Array.from({ length: serverCount }, (_, index) => (
                         <div
                           key={`server-${index}`}
-                          className="bg-blue-50 border border-blue-200 rounded-lg p-3"
+                          className="bg-gradient-to-r from-blue-100 to-blue-200 border-2 border-blue-300 rounded-lg p-3 shadow-sm"
                         >
                           <div className="flex items-center gap-2 mb-3">
-                            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                            <span className="font-semibold text-gray-800 text-sm">
+                            <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                            <span className="font-semibold text-blue-900 text-sm">
                               Server {index + 1}
                             </span>
                           </div>
