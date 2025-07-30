@@ -901,7 +901,7 @@ export default function ServerMigration2() {
                     </div>
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="p-6 bg-gradient-to-br from-blue-50 to-blue-100">
+                <CardContent className="p-4 bg-gradient-to-br from-blue-50 to-blue-100">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {migrationSteps.map((step, index) => (
                       <div
