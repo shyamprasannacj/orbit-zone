@@ -366,6 +366,47 @@ export default function ServerMigration2() {
                     </span>
                   </div>
                 )}
+                {!isSwitching && (
+                  <button
+                    onClick={() => {
+                      // Start test switching process
+                      setIsSwitching(true);
+                      setSwitchProgress(0);
+                      setShowSwapping(false);
+
+                      // Show swapping animation at 30% progress
+                      setTimeout(() => {
+                        setShowSwapping(true);
+                      }, 1200);
+
+                      // Simulate switching progress
+                      const progressInterval = setInterval(() => {
+                        setSwitchProgress((prev) => {
+                          const newProgress = prev + 10;
+                          if (newProgress >= 100) {
+                            clearInterval(progressInterval);
+
+                            // Complete the switch after progress reaches 100%
+                            setTimeout(() => {
+                              // Swap the nodes
+                              const tempNode = currentNode;
+                              setCurrentNode(standbyNode);
+                              setStandbyNode(tempNode);
+
+                              setIsSwitching(false);
+                              setSwitchProgress(0);
+                              setShowSwapping(false);
+                            }, 500);
+                          }
+                          return newProgress;
+                        });
+                      }, 200);
+                    }}
+                    className="bg-orange-500 hover:bg-orange-600 text-white px-3 py-1 rounded-lg text-xs font-bold transition-all duration-200 shadow-md hover:shadow-lg"
+                  >
+                    Test Switch
+                  </button>
+                )}
               </CardTitle>
             </CardHeader>
             <CardContent className="p-4">
