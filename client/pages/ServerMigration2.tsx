@@ -925,30 +925,90 @@ export default function ServerMigration2() {
 
                           {/* Ready to switch status */}
                           {step.status === "ready-to-switch" && (
-                            <div className="bg-orange-100 border border-orange-200 rounded-lg p-4 mb-4">
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-3">
-                                  <div className="bg-orange-500 p-2 rounded-full">
-                                    <CheckCircle className="w-5 h-5 text-white" />
-                                  </div>
-                                  <div>
-                                    <p className="font-semibold text-orange-800">
-                                      Migration Complete - Ready to Switch
-                                    </p>
-                                    <p className="text-sm text-orange-600">
-                                      Server migration successful. Switch to activate new server.
-                                    </p>
+                            <div className="space-y-4">
+                              {/* Action Required Section */}
+                              {(!exeExecutionStatus[step.id] || exeExecutionStatus[step.id] === 'executing') && (
+                                <div className="bg-gradient-to-r from-yellow-50 to-amber-50 border-2 border-yellow-300 rounded-lg p-5 shadow-lg">
+                                  <div className="flex items-start gap-4">
+                                    <div className="bg-yellow-500 p-3 rounded-full shadow-md">
+                                      <AlertCircle className="w-6 h-6 text-white" />
+                                    </div>
+                                    <div className="flex-1">
+                                      <div className="flex items-center gap-2 mb-2">
+                                        <h3 className="font-bold text-yellow-800 text-lg">
+                                          Action Required
+                                        </h3>
+                                        {exeExecutionStatus[step.id] === 'executing' && (
+                                          <div className="flex items-center gap-1">
+                                            <div className="w-2 h-2 bg-yellow-500 rounded-full animate-pulse"></div>
+                                            <div className="w-2 h-2 bg-yellow-400 rounded-full animate-pulse delay-75"></div>
+                                            <div className="w-2 h-2 bg-yellow-300 rounded-full animate-pulse delay-150"></div>
+                                          </div>
+                                        )}
+                                      </div>
+                                      <p className="text-yellow-700 font-medium mb-3">
+                                        {exeExecutionStatus[step.id] === 'executing'
+                                          ? "Executing application on the new server..."
+                                          : "Please run the application executable on the new server to complete the migration."}
+                                      </p>
+                                      <div className="bg-yellow-100 border border-yellow-200 rounded-lg p-3">
+                                        <p className="text-sm text-yellow-600 mb-2">
+                                          <strong>Server:</strong> <span className="font-mono">{newIPs[index]}</span>
+                                        </p>
+                                        <p className="text-sm text-yellow-600">
+                                          {exeExecutionStatus[step.id] === 'executing'
+                                            ? "⏳ Application is starting up on the new server..."
+                                            : "📋 Run the main application executable to initialize services"}
+                                        </p>
+                                      </div>
+                                      {exeExecutionStatus[step.id] === 'executing' && (
+                                        <div className="mt-4">
+                                          <div className="flex justify-between items-center mb-2">
+                                            <span className="text-sm font-medium text-yellow-700">
+                                              Execution Progress
+                                            </span>
+                                            <span className="text-sm font-bold text-yellow-700">
+                                              Starting...
+                                            </span>
+                                          </div>
+                                          <div className="w-full bg-yellow-200 rounded-full h-2">
+                                            <div className="bg-yellow-500 h-2 rounded-full w-full animate-pulse"></div>
+                                          </div>
+                                        </div>
+                                      )}
+                                    </div>
                                   </div>
                                 </div>
-                                <Button
-                                  onClick={() => handleSwitchServer(step.id)}
-                                  className="bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all duration-200"
-                                  size="sm"
-                                >
-                                  <Lock className="w-4 h-4 mr-2" />
-                                  Switch Server
-                                </Button>
-                              </div>
+                              )}
+
+                              {/* Switch Server Section (shown after exe execution) */}
+                              {exeExecutionStatus[step.id] === 'completed' && (
+                                <div className="bg-orange-100 border border-orange-200 rounded-lg p-4">
+                                  <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-3">
+                                      <div className="bg-orange-500 p-2 rounded-full">
+                                        <CheckCircle className="w-5 h-5 text-white" />
+                                      </div>
+                                      <div>
+                                        <p className="font-semibold text-orange-800">
+                                          Ready to Switch Server
+                                        </p>
+                                        <p className="text-sm text-orange-600">
+                                          Application is running on new server. Switch to activate.
+                                        </p>
+                                      </div>
+                                    </div>
+                                    <Button
+                                      onClick={() => handleSwitchServer(step.id)}
+                                      className="bg-orange-500 hover:bg-orange-600 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+                                      size="sm"
+                                    >
+                                      <Lock className="w-4 h-4 mr-2" />
+                                      Switch Server
+                                    </Button>
+                                  </div>
+                                </div>
+                              )}
                             </div>
                           )}
 
