@@ -959,11 +959,37 @@ export default function ServerMigration2() {
                             <div className="space-y-4">
                               {/* Action Required Section */}
                               {exeExecutionStatus[step.id] === "pending" && (
-                                <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 shadow-sm">
-                                  <div className="text-center">
-                                    <p className="text-gray-700 text-sm">
+                                <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 shadow-sm">
+                                  <div className="text-center space-y-4">
+                                    <p className="text-gray-800 text-base font-medium leading-relaxed">
                                       Download the integration.exe and copy and execute in the new machine.
                                     </p>
+                                    <Button
+                                      onClick={() => {
+                                        // Simulate download
+                                        const link = document.createElement("a");
+                                        link.href = "/api/download/integration.exe";
+                                        link.download = "integration.exe";
+                                        link.click();
+                                      }}
+                                      className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+                                      size="default"
+                                    >
+                                      <svg
+                                        className="w-4 h-4 mr-2"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                      >
+                                        <path
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          strokeWidth={2}
+                                          d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                        />
+                                      </svg>
+                                      Download
+                                    </Button>
                                   </div>
                                 </div>
                               )}
