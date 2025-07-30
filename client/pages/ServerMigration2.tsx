@@ -587,7 +587,7 @@ export default function ServerMigration2() {
                         </div>
                       </div>
                       <div
-                        className="p-4 bg-purple-50"
+                        className="p-3 bg-purple-50"
                       >
                         <div className="text-center">
                           <div
