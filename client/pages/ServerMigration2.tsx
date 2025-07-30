@@ -312,7 +312,9 @@ export default function ServerMigration2() {
                     <Server className="w-5 h-5 text-gray-600" />
                   </div>
                   <div>
-                    <span className="text-xl font-bold">Server Nodes Status</span>
+                    <span className="text-xl font-bold">
+                      Server Nodes Status
+                    </span>
                     <p className="text-gray-100 text-sm font-normal">
                       Current and Standby server endpoints
                     </p>
@@ -355,51 +357,77 @@ export default function ServerMigration2() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* Current Node */}
-                  <div className={`border-2 rounded-lg shadow-md transition-all duration-300 ${
-                    isSwitching ? 'border-blue-200' : 'border-green-200'
-                  }`}>
-                    <div className={`text-white rounded-t-lg p-4 ${
-                      isSwitching ? 'bg-blue-600' : 'bg-green-600'
-                    }`}>
+                  <div
+                    className={`border-2 rounded-lg shadow-md transition-all duration-300 ${
+                      isSwitching ? "border-blue-200" : "border-green-200"
+                    }`}
+                  >
+                    <div
+                      className={`text-white rounded-t-lg p-4 ${
+                        isSwitching ? "bg-blue-600" : "bg-green-600"
+                      }`}
+                    >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <div className={`p-2 rounded-lg ${
-                            isSwitching ? 'bg-blue-100' : 'bg-green-100'
-                          }`}>
-                            <Server className={`w-5 h-5 ${
-                              isSwitching ? 'text-blue-600' : 'text-green-600'
-                            }`} />
+                          <div
+                            className={`p-2 rounded-lg ${
+                              isSwitching ? "bg-blue-100" : "bg-green-100"
+                            }`}
+                          >
+                            <Server
+                              className={`w-5 h-5 ${
+                                isSwitching ? "text-blue-600" : "text-green-600"
+                              }`}
+                            />
                           </div>
                           <div>
-                            <span className="text-lg font-bold">Current Node</span>
-                            <p className={`text-sm font-normal ${
-                              isSwitching ? 'text-blue-100' : 'text-green-100'
-                            }`}>
+                            <span className="text-lg font-bold">
+                              Current Node
+                            </span>
+                            <p
+                              className={`text-sm font-normal ${
+                                isSwitching ? "text-blue-100" : "text-green-100"
+                              }`}
+                            >
                               Active server endpoint
                             </p>
                           </div>
                         </div>
-                        <div className={`px-3 py-1 rounded-lg ${
-                          isSwitching ? 'bg-blue-100' : 'bg-green-100'
-                        }`}>
-                          <span className={`font-bold text-sm ${
-                            isSwitching ? 'text-blue-600' : 'text-green-600'
-                          }`}>
-                            {isSwitching ? 'SWITCHING' : 'ACTIVE'}
+                        <div
+                          className={`px-3 py-1 rounded-lg ${
+                            isSwitching ? "bg-blue-100" : "bg-green-100"
+                          }`}
+                        >
+                          <span
+                            className={`font-bold text-sm ${
+                              isSwitching ? "text-blue-600" : "text-green-600"
+                            }`}
+                          >
+                            {isSwitching ? "SWITCHING" : "ACTIVE"}
                           </span>
                         </div>
                       </div>
                     </div>
-                    <div className={`p-6 ${
-                      isSwitching ? 'bg-blue-50' : 'bg-green-50'
-                    }`}>
+                    <div
+                      className={`p-6 ${
+                        isSwitching ? "bg-blue-50" : "bg-green-50"
+                      }`}
+                    >
                       <div className="text-center">
-                        <div className={`font-mono text-3xl font-bold mb-3 ${
-                          isSwitching ? 'text-blue-700' : 'text-green-700'
-                        }`}>
+                        <div
+                          className={`font-mono text-3xl font-bold mb-3 ${
+                            isSwitching ? "text-blue-700" : "text-green-700"
+                          }`}
+                        >
                           {currentNode}
                         </div>
-                        <Badge className={isSwitching ? 'bg-blue-100 text-blue-600' : 'bg-green-100 text-green-600'}>
+                        <Badge
+                          className={
+                            isSwitching
+                              ? "bg-blue-100 text-blue-600"
+                              : "bg-green-100 text-green-600"
+                          }
+                        >
                           Primary Server
                         </Badge>
                       </div>
@@ -407,51 +435,81 @@ export default function ServerMigration2() {
                   </div>
 
                   {/* Standby Node */}
-                  <div className={`border-2 rounded-lg shadow-md transition-all duration-300 ${
-                    isSwitching ? 'border-blue-200' : 'border-orange-200'
-                  }`}>
-                    <div className={`text-white rounded-t-lg p-4 ${
-                      isSwitching ? 'bg-blue-600' : 'bg-orange-600'
-                    }`}>
+                  <div
+                    className={`border-2 rounded-lg shadow-md transition-all duration-300 ${
+                      isSwitching ? "border-blue-200" : "border-orange-200"
+                    }`}
+                  >
+                    <div
+                      className={`text-white rounded-t-lg p-4 ${
+                        isSwitching ? "bg-blue-600" : "bg-orange-600"
+                      }`}
+                    >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <div className={`p-2 rounded-lg ${
-                            isSwitching ? 'bg-blue-100' : 'bg-orange-100'
-                          }`}>
-                            <Server className={`w-5 h-5 ${
-                              isSwitching ? 'text-blue-600' : 'text-orange-600'
-                            }`} />
+                          <div
+                            className={`p-2 rounded-lg ${
+                              isSwitching ? "bg-blue-100" : "bg-orange-100"
+                            }`}
+                          >
+                            <Server
+                              className={`w-5 h-5 ${
+                                isSwitching
+                                  ? "text-blue-600"
+                                  : "text-orange-600"
+                              }`}
+                            />
                           </div>
                           <div>
-                            <span className="text-lg font-bold">Standby Node</span>
-                            <p className={`text-sm font-normal ${
-                              isSwitching ? 'text-blue-100' : 'text-orange-100'
-                            }`}>
+                            <span className="text-lg font-bold">
+                              Standby Node
+                            </span>
+                            <p
+                              className={`text-sm font-normal ${
+                                isSwitching
+                                  ? "text-blue-100"
+                                  : "text-orange-100"
+                              }`}
+                            >
                               Backup server endpoint
                             </p>
                           </div>
                         </div>
-                        <div className={`px-3 py-1 rounded-lg ${
-                          isSwitching ? 'bg-blue-100' : 'bg-orange-100'
-                        }`}>
-                          <span className={`font-bold text-sm ${
-                            isSwitching ? 'text-blue-600' : 'text-orange-600'
-                          }`}>
+                        <div
+                          className={`px-3 py-1 rounded-lg ${
+                            isSwitching ? "bg-blue-100" : "bg-orange-100"
+                          }`}
+                        >
+                          <span
+                            className={`font-bold text-sm ${
+                              isSwitching ? "text-blue-600" : "text-orange-600"
+                            }`}
+                          >
                             STANDBY
                           </span>
                         </div>
                       </div>
                     </div>
-                    <div className={`p-6 ${
-                      isSwitching ? 'bg-blue-50' : 'bg-orange-50'
-                    }`}>
+                    <div
+                      className={`p-6 ${
+                        isSwitching ? "bg-blue-50" : "bg-orange-50"
+                      }`}
+                    >
                       <div className="text-center">
-                        <div className={`font-mono text-3xl font-bold mb-3 ${
-                          isSwitching ? 'text-blue-700' : 'text-orange-700'
-                        }`}>
+                        <div
+                          className={`font-mono text-3xl font-bold mb-3 ${
+                            isSwitching ? "text-blue-700" : "text-orange-700"
+                          }`}
+                        >
                           {standbyNode}
                         </div>
-                        <Badge className={isSwitching ? 'bg-blue-100 text-blue-600' : 'bg-orange-100 text-orange-600'}>
+                        <Badge
+                          className={
+                            isSwitching
+                              ? "bg-blue-100 text-blue-600"
+                              : "bg-orange-100 text-orange-600"
+                          }
+                        >
                           Backup Server
                         </Badge>
                       </div>
