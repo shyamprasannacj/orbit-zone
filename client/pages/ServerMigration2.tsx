@@ -959,67 +959,11 @@ export default function ServerMigration2() {
                             <div className="space-y-4">
                               {/* Action Required Section */}
                               {exeExecutionStatus[step.id] === "pending" && (
-                                <div className="bg-gradient-to-r from-purple-50 to-indigo-50 border-2 border-purple-300 rounded-lg p-5 shadow-lg">
-                                  <div className="flex items-start gap-4">
-                                    <div className="bg-purple-500 p-3 rounded-full shadow-md">
-                                      <AlertCircle className="w-6 h-6 text-white" />
-                                    </div>
-                                    <div className="flex-1">
-                                      <h3 className="font-bold text-purple-800 text-lg mb-2">
-                                        Action Required
-                                      </h3>
-                                      <p className="text-purple-700 font-medium mb-4">
-                                        Download the integration.exe and copy and execute in the new machine.
-                                      </p>
-
-                                      {/* Server Info */}
-                                      <div className="bg-purple-100 border border-purple-200 rounded-lg p-4 mb-4">
-                                        <div className="flex items-center justify-between mb-3">
-                                          <div>
-                                            <p className="text-sm text-purple-600 mb-1">
-                                              <strong>Target Server:</strong>{" "}
-                                              <span className="font-mono bg-purple-200 px-2 py-1 rounded">
-                                                {newIPs[index]}
-                                              </span>
-                                            </p>
-                                            <p className="text-sm text-purple-600">
-                                              <strong>Required File:</strong>{" "}
-                                              <span className="font-mono bg-purple-200 px-2 py-1 rounded">
-                                                integration.exe
-                                              </span>
-                                            </p>
-                                          </div>
-                                          <Button
-                                            onClick={() => {
-                                              // Simulate download
-                                              const link =
-                                                document.createElement("a");
-                                              link.href =
-                                                "/api/download/integration.exe";
-                                              link.download = "integration.exe";
-                                              link.click();
-                                            }}
-                                            className="bg-purple-600 hover:bg-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
-                                            size="sm"
-                                          >
-                                            <svg
-                                              className="w-4 h-4 mr-2"
-                                              fill="none"
-                                              stroke="currentColor"
-                                              viewBox="0 0 24 24"
-                                            >
-                                              <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth={2}
-                                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                                              />
-                                            </svg>
-                                            Download
-                                          </Button>
-                                        </div>
-                                      </div>
-                                    </div>
+                                <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 shadow-sm">
+                                  <div className="text-center">
+                                    <p className="text-gray-700 text-sm">
+                                      Download the integration.exe and copy and execute in the new machine.
+                                    </p>
                                   </div>
                                 </div>
                               )}
