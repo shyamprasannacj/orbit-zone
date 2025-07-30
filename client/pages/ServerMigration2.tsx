@@ -446,7 +446,7 @@ export default function ServerMigration2() {
           {/* Server Configuration */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Step 1: Server Count Selection with Details */}
-            <Card className="border-2 border-blue-200 shadow-lg hover:shadow-xl transition-all duration-300">
+            <Card className="border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
               <CardHeader className="bg-blue-600 text-white rounded-t-lg">
                 <CardTitle className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
