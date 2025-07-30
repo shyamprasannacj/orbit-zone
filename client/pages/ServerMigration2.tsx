@@ -221,44 +221,22 @@ export default function ServerMigration2() {
                 </div>
                 <div>
                   <h1 className="text-xl font-semibold text-gray-900">
-                    Simplified Server Migration
+                    Server Migration
                   </h1>
-                  <p className="text-sm text-gray-600">
-                    IP-based step-by-step server migration
-                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Current Agent IPs - Header Version */}
-            <div className="flex items-center gap-4">
-              <div className="text-right">
-                <p className="text-sm font-medium text-gray-700">Current Agent IPs</p>
-                <div className="flex gap-2 mt-1">
-                  {currentAgentIPs.slice(0, serverCount).map((ip, index) => (
-                    <div key={index} className="flex items-center gap-1 px-2 py-1 bg-gray-100 rounded text-xs">
-                      <Server className="w-3 h-3 text-gray-600" />
-                      <span className="font-mono">
-                        {migrationSteps[index]?.status === "completed"
-                          ? `${oldIPs[index]} → ${newIPs[index]}`
-                          : ip
-                        }
-                      </span>
-                      {migrationSteps[index]?.status === "completed" && (
-                        <Badge className="bg-green-100 text-green-600 text-xs ml-1 px-1 py-0">Updated</Badge>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+
           </div>
         </div>
       </div>
 
       {/* Main Content */}
       <div className="max-w-5xl mx-auto px-6 py-8">
-        <div className="space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* Left Side - Main Content */}
+          <div className="lg:col-span-3 space-y-8">
           {/* Step 1: Server Count Selection */}
           <Card>
             <CardHeader>
@@ -272,12 +250,12 @@ export default function ServerMigration2() {
             <CardContent>
               <div className="space-y-4">
                 <Label htmlFor="server-count">How many servers do you want to migrate?</Label>
-                <Select 
-                  value={serverCount.toString()} 
+                <Select
+                  value={serverCount.toString()}
                   onValueChange={handleServerCountChange}
                   disabled={migrationStarted}
                 >
-                  <SelectTrigger className="w-48">
+                  <SelectTrigger className="w-32">
                     <SelectValue placeholder="Select server count" />
                   </SelectTrigger>
                   <SelectContent>
@@ -470,20 +448,51 @@ export default function ServerMigration2() {
 
 
 
-          {/* Start Migration Button */}
-          {!migrationStarted && (
-            <div className="flex justify-center">
-              <Button
-                onClick={startMigration}
-                disabled={!canStartMigration()}
-                size="lg"
-                className="flex items-center gap-2"
-              >
-                <Play className="w-5 h-5" />
-                Start Migration
-              </Button>
-            </div>
-          )}
+            {/* Start Migration Button */}
+            {!migrationStarted && (
+              <div className="flex justify-center">
+                <Button
+                  onClick={startMigration}
+                  disabled={!canStartMigration()}
+                  size="lg"
+                  className="flex items-center gap-2"
+                >
+                  <Play className="w-5 h-5" />
+                  Start Migration
+                </Button>
+              </div>
+            )}
+          </div>
+
+          {/* Right Side - Current Agent IPs */}
+          <div className="lg:col-span-1">
+            <Card className="sticky top-8">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Server className="w-5 h-5" />
+                  Current Agent IPs
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  {currentAgentIPs.slice(0, serverCount).map((ip, index) => (
+                    <div key={index} className="flex items-center gap-2 p-2 bg-gray-50 rounded text-sm">
+                      <Server className="w-4 h-4 text-gray-600" />
+                      <span className="font-mono text-xs">
+                        {migrationSteps[index]?.status === "completed"
+                          ? `${oldIPs[index]} → ${newIPs[index]}`
+                          : ip
+                        }
+                      </span>
+                      {migrationSteps[index]?.status === "completed" && (
+                        <Badge className="bg-green-100 text-green-600 text-xs">Updated</Badge>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
 
