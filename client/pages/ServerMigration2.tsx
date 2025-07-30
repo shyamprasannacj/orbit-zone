@@ -433,16 +433,22 @@ export default function ServerMigration2() {
                                 ? "bg-gradient-to-r from-green-500 via-emerald-500 to-green-600"
                                 : "bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600"
                             }`}
-                            style={{ width: switchComplete ? "100%" : `${switchProgress}%` }}
-                          >
-
-                          </div>
+                            style={{
+                              width: switchComplete
+                                ? "100%"
+                                : `${switchProgress}%`,
+                            }}
+                          ></div>
                         </div>
                         <div className="flex items-center justify-center gap-3">
                           <div className="flex items-center gap-2">
-                            <p className={`text-center text-sm font-semibold ${
-                              switchComplete ? "text-green-700" : "text-gray-700"
-                            }`}>
+                            <p
+                              className={`text-center text-sm font-semibold ${
+                                switchComplete
+                                  ? "text-green-700"
+                                  : "text-gray-700"
+                              }`}
+                            >
                               {switchComplete
                                 ? "Switching Complete"
                                 : `Switching ${switchProgress}%`}
@@ -475,54 +481,34 @@ export default function ServerMigration2() {
                           "all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
                       }}
                     >
-                      <div
-                        className="text-gray-700 rounded-t-lg p-3 bg-sky-100"
-                      >
+                      <div className="text-gray-700 rounded-t-lg p-3 bg-sky-100">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <div
-                              className="p-1.5 rounded-lg bg-white"
-                            >
-                              <Server
-                                className="w-4 h-4 text-sky-600"
-                              />
+                            <div className="p-1.5 rounded-lg bg-white">
+                              <Server className="w-4 h-4 text-sky-600" />
                             </div>
                             <div>
-                              <span
-                                className="text-sm font-bold text-sky-800"
-                              >
+                              <span className="text-sm font-bold text-sky-800">
                                 Current Node
                               </span>
-                              <p
-                                className="text-xs font-normal text-sky-600"
-                              >
+                              <p className="text-xs font-normal text-sky-600">
                                 Active server
                               </p>
                             </div>
                           </div>
-                          <div
-                            className="px-2 py-1 rounded-lg bg-white"
-                          >
-                            <span
-                              className="font-bold text-xs text-sky-600"
-                            >
+                          <div className="px-2 py-1 rounded-lg bg-white">
+                            <span className="font-bold text-xs text-sky-600">
                               ACTIVE
                             </span>
                           </div>
                         </div>
                       </div>
-                      <div
-                        className="p-3 bg-sky-50"
-                      >
+                      <div className="p-3 bg-sky-50">
                         <div className="text-center">
-                          <div
-                            className="font-mono text-xl font-bold mb-2 text-sky-700"
-                          >
+                          <div className="font-mono text-xl font-bold mb-2 text-sky-700">
                             {currentNode}
                           </div>
-                          <Badge
-                            className="bg-sky-100 text-sky-600"
-                          >
+                          <Badge className="bg-sky-100 text-sky-600">
                             Primary Server
                           </Badge>
                         </div>
@@ -550,54 +536,34 @@ export default function ServerMigration2() {
                           "all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)",
                       }}
                     >
-                      <div
-                        className="text-gray-700 rounded-t-lg p-3 bg-purple-100"
-                      >
+                      <div className="text-gray-700 rounded-t-lg p-3 bg-purple-100">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <div
-                              className="p-1.5 rounded-lg bg-white"
-                            >
-                              <Server
-                                className="w-4 h-4 text-purple-600"
-                              />
+                            <div className="p-1.5 rounded-lg bg-white">
+                              <Server className="w-4 h-4 text-purple-600" />
                             </div>
                             <div>
-                              <span
-                                className="text-sm font-bold text-purple-800"
-                              >
+                              <span className="text-sm font-bold text-purple-800">
                                 Standby Node
                               </span>
-                              <p
-                                className="text-xs font-normal text-purple-600"
-                              >
+                              <p className="text-xs font-normal text-purple-600">
                                 Backup server
                               </p>
                             </div>
                           </div>
-                          <div
-                            className="px-2 py-1 rounded-lg bg-white"
-                          >
-                            <span
-                              className="font-bold text-xs text-purple-600"
-                            >
+                          <div className="px-2 py-1 rounded-lg bg-white">
+                            <span className="font-bold text-xs text-purple-600">
                               STANDBY
                             </span>
                           </div>
                         </div>
                       </div>
-                      <div
-                        className="p-3 bg-purple-50"
-                      >
+                      <div className="p-3 bg-purple-50">
                         <div className="text-center">
-                          <div
-                            className="font-mono text-xl font-bold mb-2 text-purple-700"
-                          >
+                          <div className="font-mono text-xl font-bold mb-2 text-purple-700">
                             {standbyNode}
                           </div>
-                          <Badge
-                            className="bg-purple-100 text-purple-600"
-                          >
+                          <Badge className="bg-purple-100 text-purple-600">
                             Backup Server
                           </Badge>
                         </div>
