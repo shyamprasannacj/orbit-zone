@@ -271,7 +271,9 @@ export default function ServerMigration2() {
                       </span>
                     </div>
                     <div>
-                      <span className="text-lg font-bold">Server Configuration</span>
+                      <span className="text-lg font-bold">
+                        Server Configuration
+                      </span>
                       <p className="text-blue-100 text-sm font-normal">
                         Migration server details
                       </p>
@@ -279,7 +281,7 @@ export default function ServerMigration2() {
                   </div>
                   <div className="bg-blue-100 px-3 py-1 rounded-lg">
                     <span className="text-blue-600 font-bold text-sm">
-                      {serverCount} Server{serverCount > 1 ? 's' : ''}
+                      {serverCount} Server{serverCount > 1 ? "s" : ""}
                     </span>
                   </div>
                 </CardTitle>
@@ -295,7 +297,10 @@ export default function ServerMigration2() {
                       </h4>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="server-count" className="text-xs text-gray-600">
+                      <Label
+                        htmlFor="server-count"
+                        className="text-xs text-gray-600"
+                      >
                         How many servers?
                       </Label>
                       <Select
@@ -324,7 +329,10 @@ export default function ServerMigration2() {
                     </div>
                     <div className="space-y-3">
                       {Array.from({ length: serverCount }, (_, index) => (
-                        <div key={`server-${index}`} className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div
+                          key={`server-${index}`}
+                          className="bg-blue-50 border border-blue-200 rounded-lg p-3"
+                        >
                           <div className="flex items-center gap-2 mb-3">
                             <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
                             <span className="font-semibold text-gray-800 text-sm">
@@ -333,7 +341,10 @@ export default function ServerMigration2() {
                           </div>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
-                              <Label htmlFor={`old-ip-${index}`} className="text-xs text-gray-600 mb-1 block">
+                              <Label
+                                htmlFor={`old-ip-${index}`}
+                                className="text-xs text-gray-600 mb-1 block"
+                              >
                                 Old Server IP
                               </Label>
                               <Input
@@ -341,13 +352,18 @@ export default function ServerMigration2() {
                                 type="text"
                                 placeholder="Enter old server IP"
                                 value={oldIPs[index] || ""}
-                                onChange={(e) => handleOldIPChange(index, e.target.value)}
+                                onChange={(e) =>
+                                  handleOldIPChange(index, e.target.value)
+                                }
                                 disabled={migrationStarted}
                                 className="text-xs h-8"
                               />
                             </div>
                             <div>
-                              <Label htmlFor={`new-ip-${index}`} className="text-xs text-gray-600 mb-1 block">
+                              <Label
+                                htmlFor={`new-ip-${index}`}
+                                className="text-xs text-gray-600 mb-1 block"
+                              >
                                 New Server IP
                               </Label>
                               <Input
@@ -355,7 +371,9 @@ export default function ServerMigration2() {
                                 type="text"
                                 placeholder="Enter new server IP"
                                 value={newIPs[index] || ""}
-                                onChange={(e) => handleNewIPChange(index, e.target.value)}
+                                onChange={(e) =>
+                                  handleNewIPChange(index, e.target.value)
+                                }
                                 disabled={migrationStarted}
                                 className="text-xs h-8"
                               />
@@ -378,7 +396,9 @@ export default function ServerMigration2() {
                       <Server className="w-5 h-5 text-blue-600" />
                     </div>
                     <div>
-                      <span className="text-lg font-bold">Migration Server Details</span>
+                      <span className="text-lg font-bold">
+                        Migration Server Details
+                      </span>
                       <p className="text-blue-100 text-sm font-normal">
                         Active server endpoints
                       </p>
@@ -386,7 +406,7 @@ export default function ServerMigration2() {
                   </div>
                   <div className="bg-blue-100 px-3 py-1 rounded-lg">
                     <span className="text-blue-600 font-bold text-sm">
-                      {serverCount} Server{serverCount > 1 ? 's' : ''}
+                      {serverCount} Server{serverCount > 1 ? "s" : ""}
                     </span>
                   </div>
                 </CardTitle>
@@ -401,27 +421,31 @@ export default function ServerMigration2() {
                       </h4>
                     </div>
                     <div className="space-y-2">
-                      {currentAgentIPs.slice(0, serverCount).map((ip, index) => {
-                        const currentIP = migrationSteps[index]?.status === "completed"
-                          ? newIPs[index]
-                          : ip;
+                      {currentAgentIPs
+                        .slice(0, serverCount)
+                        .map((ip, index) => {
+                          const currentIP =
+                            migrationSteps[index]?.status === "completed"
+                              ? newIPs[index]
+                              : ip;
 
-                        return (
-                          <div
-                            key={index}
-                            className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-center"
-                          >
-                            <div className="font-mono text-blue-600 font-semibold text-sm">
-                              {currentIP}
+                          return (
+                            <div
+                              key={index}
+                              className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-center"
+                            >
+                              <div className="font-mono text-blue-600 font-semibold text-sm">
+                                {currentIP}
+                              </div>
+                              {migrationSteps[index]?.status ===
+                                "completed" && (
+                                <Badge className="bg-green-100 text-green-600 text-xs mt-1">
+                                  Updated
+                                </Badge>
+                              )}
                             </div>
-                            {migrationSteps[index]?.status === "completed" && (
-                              <Badge className="bg-green-100 text-green-600 text-xs mt-1">
-                                Updated
-                              </Badge>
-                            )}
-                          </div>
-                        );
-                      })}
+                          );
+                        })}
                     </div>
                   </div>
 
@@ -436,36 +460,49 @@ export default function ServerMigration2() {
                     <div className="space-y-2">
                       {Array.from({ length: serverCount }, (_, index) => {
                         const migrationStep = migrationSteps[index];
-                        const isCompleted = migrationStep?.status === "completed";
+                        const isCompleted =
+                          migrationStep?.status === "completed";
 
                         return (
-                          <div key={`status-${index}`} className="bg-blue-50 border border-blue-200 rounded-lg p-2">
+                          <div
+                            key={`status-${index}`}
+                            className="bg-blue-50 border border-blue-200 rounded-lg p-2"
+                          >
                             <div className="text-xs space-y-1">
                               <div className="flex justify-between items-center">
-                                <span className="text-gray-600">Old Server {index + 1}:</span>
-                                <span className={`font-semibold text-xs px-2 py-0.5 rounded ${
-                                  isCompleted
-                                    ? 'bg-green-100 text-green-600'
-                                    : 'bg-orange-100 text-orange-600'
-                                }`}>
-                                  {isCompleted ? 'Migrated' : 'Awaiting Migration'}
+                                <span className="text-gray-600">
+                                  Old Server {index + 1}:
+                                </span>
+                                <span
+                                  className={`font-semibold text-xs px-2 py-0.5 rounded ${
+                                    isCompleted
+                                      ? "bg-green-100 text-green-600"
+                                      : "bg-orange-100 text-orange-600"
+                                  }`}
+                                >
+                                  {isCompleted
+                                    ? "Migrated"
+                                    : "Awaiting Migration"}
                                 </span>
                               </div>
                               <div className="flex justify-between items-center">
-                                <span className="text-gray-600">New Server {index + 1}:</span>
-                                <span className={`font-semibold text-xs px-2 py-0.5 rounded ${
-                                  isCompleted
-                                    ? 'bg-green-100 text-green-600'
-                                    : newIPs[index]?.trim()
-                                      ? 'bg-blue-100 text-blue-600'
-                                      : 'bg-gray-100 text-gray-600'
-                                }`}>
+                                <span className="text-gray-600">
+                                  New Server {index + 1}:
+                                </span>
+                                <span
+                                  className={`font-semibold text-xs px-2 py-0.5 rounded ${
+                                    isCompleted
+                                      ? "bg-green-100 text-green-600"
+                                      : newIPs[index]?.trim()
+                                        ? "bg-blue-100 text-blue-600"
+                                        : "bg-gray-100 text-gray-600"
+                                  }`}
+                                >
                                   {isCompleted
-                                    ? 'Active'
+                                    ? "Active"
                                     : newIPs[index]?.trim()
-                                      ? 'Ready for Setup'
-                                      : 'Pending Configuration'
-                                  }
+                                      ? "Ready for Setup"
+                                      : "Pending Configuration"}
                                 </span>
                               </div>
                             </div>
