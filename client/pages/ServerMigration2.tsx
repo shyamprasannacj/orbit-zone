@@ -435,15 +435,7 @@ export default function ServerMigration2() {
                             }`}
                             style={{ width: switchComplete ? "100%" : `${switchProgress}%` }}
                           >
-                            {!switchComplete && (
-                              <>
-                                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-40 animate-pulse"></div>
-                                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300 to-transparent opacity-20 animate-ping"></div>
-                              </>
-                            )}
-                            {switchComplete && (
-                              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-300 to-transparent opacity-30 animate-pulse"></div>
-                            )}
+
                           </div>
                         </div>
                         <div className="flex items-center justify-center gap-3">
