@@ -655,19 +655,19 @@ export default function ServerMigration2() {
                 <CardTitle className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className="bg-white p-2 rounded-lg">
-                      <Server className="w-5 h-5 text-indigo-600" />
+                      <Server className="w-5 h-5 text-blue-600" />
                     </div>
                     <div>
                       <span className="text-lg font-bold">
                         Migration Server Details
                       </span>
-                      <p className="text-indigo-100 text-sm font-normal">
+                      <p className="text-blue-100 text-sm font-normal">
                         Active server endpoints
                       </p>
                     </div>
                   </div>
-                  <div className="bg-indigo-100 px-3 py-1 rounded-lg">
-                    <span className="text-indigo-600 font-bold text-sm">
+                  <div className="bg-blue-100 px-3 py-1 rounded-lg">
+                    <span className="text-blue-600 font-bold text-sm">
                       {serverCount} Server{serverCount > 1 ? "s" : ""}
                     </span>
                   </div>
