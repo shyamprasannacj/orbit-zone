@@ -473,7 +473,10 @@ export default function ServerMigration2() {
                         <div
                           className={`font-mono text-xl font-bold mb-2 transition-all duration-500 ${
                             isSwitching ? "text-blue-700 animate-pulse" : "text-sky-700"
-                          }`}
+                          } ${showSwapping ? "animate-ping" : ""}`}
+                          style={{
+                            transform: showSwapping ? "scale(1.1)" : "scale(1)"
+                          }}
                         >
                           {currentNode}
                         </div>
